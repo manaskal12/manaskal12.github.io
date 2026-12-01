@@ -544,6 +544,10 @@ details.more > :not(summary) { margin-top: 8px; }
       hello: '可愛小物都在這裡！',
       lines: ['歡迎來到「小怡飾品」！我是欣怡。', '這裡有精緻可愛的髮夾、髮飾、鑰匙圈和各種小物。', '還有玩偶小包包，慢慢挑，一定有你喜歡的！', BAG_LINE],
       items: [{ n: '髮夾', d: LATER, c: 0 }, { n: '包包', d: LATER, c: 0 }, { n: '美甲', d: LATER, c: 0 }] }],
+    ['bread', '梅你不行', '欣萍', '現烤星星小蛋糕・文玩小物', 6, { deco: ['starcake'], look: lk('pony', 'flower', 'none', 2, 0, 1),
+      hello: '現烤星星小蛋糕，來一個！',
+      lines: ['歡迎來到「梅你不行」！我是欣萍。', '今天有現烤的星星造型小蛋糕，原味、巧克力、抹茶都有。', '另外還有文玩飾品、特色小物和趣味商品，來挑挑看！', CUP_LINE],
+      items: [{ n: '星星小蛋糕', d: '$50・原味／巧克力／抹茶', c: 0 }, { n: '文玩小物', d: '$80', c: 0 }] }],
     ['bread', '芷渝手作甜點', '芷渝', '手作甜點', 1, { look: lk('bun', 'toque', 'none', 0, 0, 0),
       hello: '手作甜點，一份 50！',
       lines: ['歡迎來到「芷渝手作甜點」！我是芷渝。', '今天帶來手作的蛋糕和小點心。', '每一份都是 50 元，挑一份嚐嚐看吧！', CUP_LINE],
@@ -552,8 +556,10 @@ details.more > :not(summary) { margin-top: 8px; }
       hello: '來看看一針一線的溫度！',
       lines: ['歡迎來到「Jolie’s手作」！我是裘莉。', '我很喜歡鉤織時屬於自己的寧靜時光，會仔細揣摩腦海裡的每一個想法。', '每件作品，都是我和自己相處最美好的時光。在這裡，可以遇見與眾不同的溫度。', '今天有鉤織吊飾、達摩擺飾，還有手作包包。', BAG_LINE],
       items: [{ n: '七色小花吊飾', d: '$580／$680', c: 0 }, { n: '達摩擺飾', d: '$450', c: 0 }, { n: '手作包包', d: LATER, c: 0 }] }],
-    ['meal', '邀請中攤位', '邀請中', '', 6, { invite: true, look: lk('short', 'cap', 'mask', 0, 0, 0), role: '攤位邀請中', statusText: '邀請中', tip: '先記住這個位置',
-      hello: '這個攤位正在邀請中，敬請期待！', lines: ['這裡是預留的攤位，正在邀請中。', '確定之後會在這裡公布，敬請期待！'] }],
+    ['drink', '珍康普茶', '杜寶', '康普茶調飲', 6, { deco: ['kombu'], look: lk('long', 'band', 'none', 0, 3, 1),
+      hello: '台灣山茶的發酵新風味！',
+      lines: ['歡迎來到「珍康普茶」！我是杜寶。', '我們以台灣原生山茶為基底，透過天然菌種和時間慢慢發酵。', '再結合在地水果、花草和布農族特色香料，調成酸甜清爽、充滿層次的氣泡飲。', '每一杯都是山茶、土地和創意的風味碰撞，讓原生山茶變成好喝又有特色的日常飲品！', CUP_LINE],
+      items: [{ n: '經典原味康普茶', d: '$80', c: 0 }, { n: '海鹽青檸康普茶', d: '$100', c: 0 }, { n: '鮮橙果感康普茶', d: '$100', c: 0 }] }],
     ['craft', '糸糸縫', '芳蘭', '刺繡・手作小物', 2, { deco: ['plush', 'embroidery'], look: lk('bun', 'none', 'glasses', 2, 2, 3),
       hello: '來看看一針一線的小創作！',
       lines: ['歡迎來到「糸糸縫」！我是芳蘭。', '我們的刺繡用的是一般的縫衣線，一針一線，微小而且緩慢。', '求的不是精美的技巧，而是縫出小蝸牛、小貓、香菇花生人這些微小的創作。', '每一件都是用雙手誕生，讓人療癒又開心的作品。', '今天有手作別針、手作吊飾和手作束口袋。', BAG_LINE],
@@ -562,10 +568,6 @@ details.more > :not(summary) { margin-top: 8px; }
       hello: '來一碗仙草，消暑又解渴！',
       lines: ['歡迎來到「花酵」！我是俊英姐。', '花酵在美濃的花樹下，以發酵為主體。', '我們結合客庄的漬物和發酵工藝，食材取之於自然、用之於土地，一切都回歸地方。', '用時間醞釀出最好的味道，用味覺感受自然的奧妙。', '今天帶來仙草和仙草凍，晚上的月亮晚會我們也還在喔！', CUP_LINE],
       items: [{ n: '仙草', d: '$60', c: 0 }, { n: '仙草凍', d: '$60', c: 0 }] }],
-    ['drink', '悠綠客檸檬', '存存', '凍檸茶・檸檬爆米花', 1, { deco: ['lemon'], look: lk('curly', 'cap', 'none', 2, 1, 2),
-      hello: '自家種的檸檬，來一杯！',
-      lines: ['歡迎來到「悠綠客檸檬」！我是存存。', '我們用的是自家種的優利卡黃檸檬，產地直送。', '凍檸茶現做現榨，果香清爽回甘、不會死甜。', '還有獨家的黃檸檬爆米花，酥脆裡帶著清新檸香，一口接一口停不下來！', '來杯凍檸茶配爆米花，嚐嚐檸檬的好滋味。', CUP_LINE],
-      items: [{ n: '凍檸茶', d: '$70・現做，清爽不死甜', c: 0 }, { n: '黃檸檬爆米花', d: '$120／包・6 包 $500', c: 0 }] }],
     ['meal', '芋見米好cinavu', '溫雅玲', '小米吉拿富', 7, { deco: ['cinavu'], look: lk('pony', 'band', 'none', 0, 0, 3), tip: '嚐嚐部落美食吉拿富',
       hello: '來嚐嚐小米吉拿富！',
       lines: ['歡迎來到「芋見米好 cinavu」！我是溫雅玲。', '我們傳承部落美食「吉拿富」。', '今天有小米豬肉粽和芋頭豬肉粽，兩種口味都可以嚐嚐！', '晚上的月亮晚會，我們也還在這裡喔。', CUP_LINE],
@@ -582,10 +584,10 @@ details.more > :not(summary) { margin-top: 8px; }
       hello: '來動手做一個木作！',
       lines: ['歡迎來到「拾物 ShiWood」！我是阿倪。', '拾物 ShiWood 不只是一個木作品牌，更是一個半木半農的樸門生活實踐。', '今天有 100 元的木作自由創作體驗，還有小招牌和木托盤。', BAG_LINE],
       items: [{ n: '木作自由創作體驗', d: '$100', c: 0 }, { n: '小招牌', d: '約 $400', c: 0 }, { n: '木托盤', d: '$950', c: 0 }] }],
-    ['fried', '日光小林黃金香腸', '攤主', '黃金香腸', 2, { look: lk('buzz', 'band', 'none', 0, 0, 2),
-      hello: '來一根黃金香腸！',
-      lines: ['歡迎來到「日光小林黃金香腸」！', '我們賣的就是黃金香腸，逛累了來一根吧！', CUP_LINE],
-      items: [{ n: '黃金香腸', d: LATER, c: 0 }] }],
+    ['fried', '黃金香腸', '日光小林', '烤香腸・薑黃粉', 2, { look: lk('buzz', 'band', 'none', 0, 0, 2),
+      hello: '金黃色的黃金香腸，來一根！',
+      lines: ['歡迎來到「黃金香腸」！我們是日光小林社區。', '這是高雄市杉林區日光小林社區的黃金香腸，由大武壠族居民自己做。', '加入社區自種的無毒薑黃，所以有金黃的顏色和濃濃的香氣。', '它承載著小林村重要的農業記憶，是市集和遊客都很喜歡的人氣美食！', '今天也有賣薑黃粉喔。', CUP_LINE],
+      items: [{ n: '黃金香腸', d: LATER, c: 0 }, { n: '薑黃粉', d: LATER, c: 0 }] }],
     ['drink', '美濃草高高', '文相', '愛玉飲料', 0, { deco: ['aiyu'], look: lk('short', 'straw', 'none', 0, 2, 1) }],
     ['craft', '邊畫邊話', '美辰', '畫畫體驗', 3, { cat: 'life', action: '想去', deco: ['easel'], look: lk('bob', 'none', 'none', 1, 1, 0),
       hello: '來畫畫、休息一下吧！',
@@ -869,7 +871,7 @@ details.more > :not(summary) { margin-top: 8px; }
     long: { label: '長髮花飾', owner: 'flower', style: 'long', hair: '#2a2030' },
     mask: { label: '派對面具', owner: 'mask', style: 'short', hair: '#3a2a20' },
   };
-  const PROPS = { balloon: '氣球', lantern: '紅燈籠', millet: '小米穗', seeds: '種子吊飾', signplush: '招牌布偶', bunting: '彩旗串', fern: '蕨類吊盆', surf: '衝浪板', easel: '畫架', cat: '招財貓', flag: '攤位大旗', board: '手寫看板', mega: '大聲公', basket: '試吃籃', plant: '盆栽' };
+  const PROPS = { balloon: '氣球', lantern: '紅燈籠', millet: '小米穗', seeds: '種子吊飾', signplush: '招牌布偶', bunting: '彩旗串', fern: '蕨類吊盆', surf: '衝浪板', easel: '畫架', cat: '招財貓', flag: '攤位大旗', board: '手寫看板', mega: '大聲公', basket: '試吃籃', plant: '盆栽', lemons: '一堆檸檬', popcorn: '爆米花木碗' };
   // 道具小圖：每個道具在攤位上的位置 [左, 上, 寬, 高]，用來裁出小圖
   const PROP_FOCUS = { balloon: [-178, 84, 110, 92], lantern: [-112, 176, 224, 64], millet: [-136, 186, 52, 54], seeds: [-150, 226, 130, 104], signplush: [-150, 128, 110, 92], bunting: [-132, 330, 264, 50], fern: [-160, 220, 110, 92],
     surf: [72, 262, 140, 180], easel: [-215, 290, 125, 150], cat: [96, 336, 100, 104], flag: [92, 46, 90, 75], board: [-200, 352, 100, 90], mega: [-70, 268, 110, 92], basket: [42, 340, 82, 68], plant: [-122, 340, 82, 100] };
@@ -1766,6 +1768,19 @@ details.more > :not(summary) { margin-top: 8px; }
         ctx.strokeStyle = 'rgba(110,70,36,.45)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(bx - 22, 377); ctx.lineTo(bx + 22, 377); ctx.stroke();
         label(pk.basket, bx, 385, `700 ${pk.basket.length > 2 ? 11 : 13}px ${UI}`, INK);
       }
+      // 從悠綠客檸檬留下來的兩樣道具：櫃台右邊一堆青、黃檸檬（有一片切開的），攤主前面一個裝滿爆米花的木碗
+      if (has('lemons')) {
+        const lem = (x, yy, col, rot) => { ctx.save(); ctx.translate(x, yy); ctx.rotate(rot); ctx.beginPath(); ctx.ellipse(0, 0, 7, 5.4, 0, 0, 6.2832); fs(col, INK, 1.4); ctx.beginPath(); ctx.ellipse(7.2, 0, 1.8, 1.4, 0, 0, 6.2832); fs(col, INK, 1); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.ellipse(-2.5, -2, 2.4, 1.3, -.3, 0, 6.2832); ctx.fill(); ctx.restore(); };
+        lem(100, 344, '#8cc63f', .1); lem(114, 345, '#f2d43a', -.1); lem(107, 336, '#f2d43a', .3); lem(121, 337, '#8cc63f', -.4);
+        circle(94, 335, 4.6); fs('#f2d43a', INK, 1); circle(94, 335, 3); fs('#fbefa0');
+      }
+      if (has('popcorn')) {
+        const bx = -14, rim = 336;
+        for (const [k, n] of [[.25, 2], [.6, 4], [1, 7]]) for (let i = 0; i <= n; i++) { const a = Math.PI * i / n, dx = -Math.cos(a) * 18 * k, dy = 2 - Math.sin(a) * 12 * k; for (const [ox, oy, r] of [[0, 0, 3.2], [2.2, -1.6, 2.4], [-2.2, -1.6, 2.4]]) { circle(bx + dx + ox, rim + dy + oy, r); fs('#fdf3c2', INK, .8); } circle(bx + dx, rim + dy - 1, 1.2); fs('#f2d43a'); }
+        ctx.beginPath(); ctx.moveTo(bx - 22, rim); ctx.quadraticCurveTo(bx - 20, 349, bx - 7, 349); ctx.lineTo(bx + 7, 349); ctx.quadraticCurveTo(bx + 20, 349, bx + 22, rim); ctx.closePath(); fs('#b98048', INK, 1.8);
+        ctx.strokeStyle = 'rgba(90,50,24,.45)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(bx - 18, rim + 5); ctx.quadraticCurveTo(bx, rim + 8, bx + 18, rim + 5); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(bx, rim, 22, 2.4, 0, 0, Math.PI); ctx.strokeStyle = '#7a4a2a'; ctx.lineWidth = 2; ctx.stroke();
+      }
       if (has('plant')) {
         const px = -82, sway = reduced ? 0 : Math.sin(t * 1.3) * 2, kind = (PROP_KIND[st.kind] || PROP_KIND.coffee).plant;
         const leaf = (ang, len, col) => { ctx.save(); ctx.translate(px, 410); ctx.rotate(ang + sway * .012); ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-11, -len * .55, 0, -len); ctx.quadraticCurveTo(11, -len * .55, 0, 0); ctx.closePath(); fs(col, INK, 1.6); ctx.strokeStyle = INK; ctx.lineWidth = .9; ctx.beginPath(); ctx.moveTo(0, -3); ctx.lineTo(0, -len + 6); ctx.stroke(); ctx.restore(); };
@@ -2037,6 +2052,18 @@ details.more > :not(summary) { margin-top: 8px; }
       rr(102, y - 4, 18, 4, 2); fs('#8a5a3c', INK, 1.2); cup(111, y - 4, 6, 12, '#e9dcc4', '#7fa7b8');
       return;
     }
+    if (st.deco && st.deco.includes('starcake')) {
+      // 梅你不行：左邊烤盤上一排現烤星星小蛋糕（原味、巧克力、抹茶），右邊一個小盤子放文玩：佛珠手串、小木雕、一個小葫蘆
+      rr(-118, y - 6, 80, 6, 2); fs('#6c7088', INK, 1.6);
+      const star = (sx, sy, r, col) => { ctx.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr2 = k % 2 ? r * .5 : r; ctx.lineTo(sx + Math.cos(a) * rr2, sy + Math.sin(a) * rr2); } ctx.closePath(); ctx.lineJoin = 'round'; fs(col, INK, 1.5); ctx.fillStyle = 'rgba(255,255,255,.35)'; circle(sx - r * .25, sy - r * .25, r * .18); ctx.fill(); };
+      [['#f0c070', -108], ['#7a4a30', -92], ['#8fbf5a', -76], ['#f0c070', -60], ['#7a4a30', -100], ['#8fbf5a', -84], ['#f0c070', -68]].forEach(([col, sx], k) => star(sx, k < 4 ? y - 13 : y - 26, 8.5, col));
+      steam(-92, y - 34, t, 3, 6, 24); steam(-68, y - 34, t + 1.1, 3, 6, 26);
+      ctx.beginPath(); ctx.ellipse(70, y - 4, 40, 6, 0, 0, 6.2832); fs('#8a5a3c', INK, 1.8);
+      for (let k = 0; k < 12; k++) { const a = k / 12 * 6.2832; circle(48 + Math.cos(a) * 9, y - 12 + Math.sin(a) * 4, 2.6); fs(k % 3 ? '#7a3f2a' : '#c9a15f', INK, .8); }
+      rr(64, y - 22, 12, 16, 4); fs('#c48f58', INK, 1.4); circle(70, y - 26, 5); fs('#c48f58', INK, 1.3); ctx.fillStyle = INK; circle(68.3, y - 26.5, .8); ctx.fill(); circle(71.7, y - 26.5, .8); ctx.fill();
+      circle(94, y - 10, 6); fs('#d9a03a', INK, 1.4); circle(94, y - 19, 4); fs('#d9a03a', INK, 1.3); ctx.strokeStyle = '#c23b2e'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(90.5, y - 15); ctx.lineTo(97.5, y - 15); ctx.stroke(); rr(93, y - 25, 2, 3, 1); fs('#6b4a2e');
+      return;
+    }
     if (st.deco && st.deco.includes('trinket')) {
       // 小怡飾品：左邊一張髮夾展示卡（蝴蝶結和小髮夾），中間幾瓶指甲油，右邊鑰匙圈小架和一個玩偶小包包
       rr(-116, y - 36, 54, 36, 4); fs('#fff8ee', INK, 2);
@@ -2264,9 +2291,28 @@ details.more > :not(summary) { margin-top: 8px; }
       });
     } else if (st.kind === 'drink') {
       // two glass dispensers on the left, filled cups on the right（愛玉攤：飲料是金黃色的，裡面有一塊塊愛玉凍）
-      const aiyu = !!(st.deco && st.deco.includes('aiyu')), coco = !!(st.deco && st.deco.includes('coconut'));
+      const aiyu = !!(st.deco && st.deco.includes('aiyu')), coco = !!(st.deco && st.deco.includes('coconut')), kombu = !!(st.deco && st.deco.includes('kombu'));
+      if (kombu) {
+        // 珍康普茶：左邊兩個發酵中的大玻璃罐（琥珀色山茶、上面一層菌膜、布蓋綁繩），右邊三杯氣泡康普茶：原味、海鹽青檸、鮮橙
+        for (const [jx, h] of [[-96, 44], [-64, 38]]) {
+          rr(jx - 14, y - h, 28, h, 7); fs('rgba(235,245,250,.9)', INK, 2);
+          ctx.fillStyle = '#d99a3c'; ctx.fillRect(jx - 12, y - h + 12, 24, h - 15);
+          ctx.fillStyle = '#efe2c0'; ctx.fillRect(jx - 12, y - h + 10, 24, 4);
+          ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillRect(jx - 9, y - h + 16, 3, h - 22);
+          ctx.beginPath(); ctx.moveTo(jx - 15, y - h + 2); ctx.lineTo(jx + 15, y - h + 2); ctx.lineTo(jx + 12, y - h - 6); ctx.lineTo(jx - 12, y - h - 6); ctx.closePath(); fs('#f4e6c8', INK, 1.4);
+          ctx.strokeStyle = '#a8743e'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(jx - 14, y - h + 1); ctx.lineTo(jx + 14, y - h + 1); ctx.stroke();
+          ctx.fillStyle = 'rgba(255,240,200,.8)'; for (const [bx, by] of [[-4, 20], [3, 26], [-1, 32]]) { if (by < h - 4) { circle(jx + bx, y - h + by, 1.2); ctx.fill(); } }
+        }
+        for (const [cx, col, fruit] of [[34, '#e3a64a', null], [62, '#cfd86a', '#8cc63f'], [90, '#f0973a', '#f39a2a']]) {
+          ctx.beginPath(); ctx.moveTo(cx - 10, y - 30); ctx.lineTo(cx + 10, y - 30); ctx.lineTo(cx + 8, y); ctx.lineTo(cx - 8, y); ctx.closePath(); fs('rgba(235,245,250,.92)', INK, 1.8);
+          ctx.beginPath(); ctx.moveTo(cx - 9, y - 22); ctx.lineTo(cx + 9, y - 22); ctx.lineTo(cx + 7.4, y - 1.5); ctx.lineTo(cx - 7.4, y - 1.5); ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,.8)'; for (const [bx, by] of [[-4, -6], [2, -11], [-1, -16], [4, -5], [0, -19]]) { circle(cx + bx, y + by, 1.1); ctx.fill(); }
+          if (fruit) { ctx.beginPath(); ctx.arc(cx + 9, y - 30, 6, Math.PI * .5, Math.PI * 1.5); ctx.closePath(); fs(fruit, INK, 1.2); ctx.beginPath(); ctx.arc(cx + 9, y - 30, 4.2, Math.PI * .5, Math.PI * 1.5); ctx.closePath(); fs('rgba(255,250,220,.85)'); }
+          ctx.strokeStyle = INK; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx - 2, y - 26); ctx.lineTo(cx - 6, y - 42); ctx.stroke();
+        }
+      }
       const jelly = (x0, y0, w, h) => { ctx.fillStyle = 'rgba(255,248,215,.75)'; for (let k = 0; k < 4; k++) { const jx = x0 + 2 + (k * 7) % (w - 4), jy = y0 + h - 5 - Math.floor(k / 2) * 5; ctx.fillRect(jx, jy, 3.6, 3.2); } };
-      for (const [jx, col] of coco ? [] : aiyu ? [[-94, '#e3bd4a'], [-62, '#f0d77a']] : [[-94, '#c23b5a'], [-62, '#efc25a']]) {
+      for (const [jx, col] of coco || kombu ? [] : aiyu ? [[-94, '#e3bd4a'], [-62, '#f0d77a']] : [[-94, '#c23b5a'], [-62, '#efc25a']]) {
         rr(jx - 13, y - 46, 26, 40, 6); fs('rgba(230,240,250,.88)', INK, 2);
         ctx.fillStyle = col; ctx.fillRect(jx - 11, y - 32, 22, 24);
         ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(jx - 8, y - 42, 3, 30);
@@ -2309,7 +2355,7 @@ details.more > :not(summary) { margin-top: 8px; }
         ctx.strokeStyle = 'rgba(255,230,190,.45)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(bx - 26, rimY + 4); ctx.quadraticCurveTo(bx - 22, y - 5, bx - 12, y - 4); ctx.stroke();
         ctx.beginPath(); ctx.ellipse(bx, rimY, 34, 3.2, 0, 0, Math.PI); ctx.strokeStyle = '#7a4a2a'; ctx.lineWidth = 2.4; ctx.stroke();
       }
-      for (const [cx, col] of lemonStall || coco ? [] : aiyu ? [[30, '#e3bd4a'], [56, '#f0d77a'], [82, '#e3bd4a']] : [[30, '#c23b5a'], [56, '#9fd36a'], [82, '#efc25a']]) {
+      for (const [cx, col] of lemonStall || coco || kombu ? [] : aiyu ? [[30, '#e3bd4a'], [56, '#f0d77a'], [82, '#e3bd4a']] : [[30, '#c23b5a'], [56, '#9fd36a'], [82, '#efc25a']]) {
         ctx.beginPath(); ctx.moveTo(cx - 9, y - 28); ctx.lineTo(cx + 9, y - 28); ctx.lineTo(cx + 7, y); ctx.lineTo(cx - 7, y); ctx.closePath(); fs('rgba(235,245,250,.92)', INK, 1.8);
         ctx.beginPath(); ctx.moveTo(cx - 8, y - 19); ctx.lineTo(cx + 8, y - 19); ctx.lineTo(cx + 6.5, y - 1.5); ctx.lineTo(cx - 6.5, y - 1.5); ctx.closePath(); ctx.fillStyle = col; ctx.fill();
         if (aiyu) jelly(cx - 7, y - 18, 14, 16);

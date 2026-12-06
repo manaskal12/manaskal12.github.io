@@ -283,6 +283,66 @@ details.more > :not(summary) { margin-top: 8px; }
 .playbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 #shareBox img, #shareBox canvas { position: static; display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border: 2px solid var(--ink); border-radius: 12px; cursor: default; touch-action: auto; -webkit-touch-callout: default; user-select: auto; -webkit-user-select: auto; }
 @media (prefers-reduced-motion: reduce) { .hint i, .panel, .stagebar.hot, .stamppop { animation: none; } .ticker, .passbar i { transition: none; } }
+
+.menu button[aria-pressed="true"] { background: #e85d2f; color: #fff; font-weight: 700; }
+/* 大字模式：功能選單的「大字」打開時，介面上 11～17px 的字放大（最小 15px），街景和攤位大小不變 */
+html.big .brand span { font-size: 15px; }
+html.big .ticker em { font-size: 15px; }
+html.big .route button { font-size: 15px; }
+html.big .route button.fn b { font-size: 19px; }
+html.big .who span { font-size: 15px; }
+html.big .leave { font-size: 16px; }
+html.big .goods strong { font-size: 17px; }
+html.big .goods span { font-size: 15px; }
+html.big .want { font-size: 16px; }
+html.big .gone { font-size: 16px; }
+html.big .brand button { font-size: 15px; }
+html.big .sbtext em { font-size: 15px; }
+html.big .sbtext small { font-size: 15px; }
+html.big .sbbtns button { font-size: 15px; }
+html.big .menu p { font-size: 15px; }
+html.big .menu button { font-size: 16px; }
+html.big .menu button small { font-size: 15px; }
+html.big .seg button { font-size: 17px; }
+html.big .fields label, html.big .sect { font-size: 15px; }
+html.big .roles.mini b { font-size: 15px; }
+html.big .roles small { font-size: 15px; }
+html.big .chips button { font-size: 16px; }
+html.big .steptabs button { font-size: 16px; }
+html.big .steptabs b { font-size: 15px; }
+html.big .stepnav button { font-size: 17px; }
+html.big .prophead button { font-size: 15px; }
+html.big .propgrid button { font-size: 16px; }
+html.big .propgrid button[aria-pressed="true"]::after { font-size: 15px; }
+html.big .quickhead { font-size: 15px; }
+html.big details.more summary { font-size: 16px; }
+html.big .add { font-size: 17px; }
+html.big .err { font-size: 15px; }
+html.big .mygoods li { font-size: 16px; }
+html.big .mygoods small { font-size: 15px; }
+html.big .mygoods button { font-size: 15px; }
+html.big .statusrow span { font-size: 15px; }
+html.big .owntools .statusrow button { font-size: 15px; }
+html.big .owntools button { font-size: 16px; }
+html.big .note { font-size: 15px; }
+html.big .pact li { font-size: 16px; }
+html.big .pact li::before { font-size: 15px; }
+html.big .pactlead { font-size: 17px; }
+html.big .lotkick { font-size: 16px; }
+html.big .lotslip small { font-size: 15px; }
+html.big .lotslip span { font-size: 16px; }
+html.big .lotstall span { font-size: 15px; }
+html.big .lottip { font-size: 17px; }
+html.big .lotskip { font-size: 17px; }
+html.big .lotnote { font-size: 15px; }
+html.big .mapslot span { font-size: 15px; }
+html.big .flist span { font-size: 15px; }
+html.big .plist time { font-size: 15px; }
+html.big .phead button { font-size: 15px; }
+html.big .trees em { font-size: 15px; }
+html.big .trees span { font-size: 15px; }
+html.big .stamps button { font-size: 15px; }
+html.big .ringhud { font-size: 15px; }
 </style>
 
 <div id="app">
@@ -301,7 +361,7 @@ details.more > :not(summary) { margin-top: 8px; }
     <div class="hint" id="hint"><i aria-hidden="true">&larr;</i>左右滑動，沿街逛逛<i aria-hidden="true">&rarr;</i></div>
     <div class="menu" id="menu" hidden></div>
     <div class="menu fnmenu" id="showMenu" hidden><p>場地</p><button id="goStage">主舞台・市集中間</button><button id="goLawn">草地音樂會・最後面</button></div>
-    <div class="menu fnmenu" id="fnMenu" hidden><p>功能</p><button id="change">換角色</button><button id="timeBtn">切到傍晚</button><button id="shareBtn">做分享卡</button><button id="pactBtn">市集公約</button></div>
+    <div class="menu fnmenu" id="fnMenu" hidden><p>功能</p><button id="change">換角色</button><button id="timeBtn">切到傍晚</button><button id="shareBtn">做分享卡</button><button id="pactBtn">市集公約</button><button id="bigBtn" aria-pressed="false">大字</button></div>
     <div class="actions">
       <button class="enter off" id="enter" aria-hidden="true" tabindex="-1"></button>
       <button class="speak" id="draw" aria-label="試手氣：隨機推薦一個攤位給你"><span aria-hidden="true">🎲 </span>試手氣</button>
@@ -997,8 +1057,9 @@ details.more > :not(summary) { margin-top: 8px; }
   const stars = Array.from({ length: 46 }, () => [rnd(), rnd() * .3, rnd() * 6.3]);
   const crowd = [];
   for (let x = -600; x < END * 1.35 + 1200; x += 420 + rnd() * 380) crowd.push({ x, r: 30 + rnd() * 10, k: rnd() < .25 ? 'plant' : 'head', y: 590 + rnd() * 14 });
-  const walkers = Array.from({ length: 16 }, (_, i) => ({
-    x: -340 + rnd() * (END + 340), feet: i < 12 ? 462 + rnd() * 34 : 536 + rnd() * 12, u: .86 + rnd() * .14,
+  // 逛街的人：64 位，大部分走在攤位前面，少數走在前排
+  const walkers = Array.from({ length: 64 }, (_, i) => ({
+    x: -340 + rnd() * (END + 340), feet: i < 48 ? 462 + rnd() * 34 : 536 + rnd() * 12, u: .86 + rnd() * .14,
     speed: (rnd() < .5 ? -1 : 1) * (26 + rnd() * 26), phase: rnd() * 6, av: npcAv(),
     off: rnd() * 16, say: pick(CHATTER),
   }));
@@ -1006,6 +1067,14 @@ details.more > :not(summary) { margin-top: 8px; }
   const queue = Array.from({ length: 4 }, (_, i) => ({
     x: 98 + i * 47, feet: 479 + (i % 2) * 4, u: .86 + rnd() * .1, phase: rnd() * 6, av: npcAv(),
   }));
+  // 偶爾有人潮的攤位：每隔 25～40 秒換一次，隨機挑 4 攤，每攤 2～4 個人排隊（不掛燈箱）
+  const busy = new Map();
+  let busyNext = 0;
+  const pickBusy = () => {
+    busy.clear();
+    const pool = STALLS.filter(s => /^[GAB]\d/.test(s.id)).sort(() => Math.random() - .5).slice(0, 4);
+    for (const st of pool) busy.set(st, Array.from({ length: 2 + Math.floor(Math.random() * 3) }, (_, i) => ({ x: 98 + i * 47, feet: 479 + (i % 2) * 4, u: .86 + Math.random() * .1, phase: Math.random() * 6, av: npcAv() })));
+  };
   const audience = Array.from({ length: 9 }, (_, i) => ({
     x: STAGE.x - 124 + i * 31, feet: 462 + (i % 3) * 13, u: .9, phase: rnd() * 6, av: npcAv(),
   }));
@@ -1425,14 +1494,17 @@ details.more > :not(summary) { margin-top: 8px; }
       [1, 2, 3, 4].forEach((n, i) => label(String(n), x + 22, 465 + i * 37, `700 18px ${UI}`, P.line));
       ctx.fillStyle = P.line;
     }
-    if (b > LAWN_START) {
-      const x0 = Math.max(a, LAWN_START + 60);
-      const g = ctx.createLinearGradient(LAWN_START, 0, LAWN_START + 60, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, P.grass);
-      ctx.fillStyle = g; ctx.fillRect(LAWN_START, 440, 60, 160);
-      ctx.fillStyle = P.grass; ctx.fillRect(x0, 440, b - x0, 160);
+    if (b > LAWN_START - 60) {
+      // 跑道的盡頭：草地用一條斜斜的弧線蓋過跑道，邊上一條白色跑道邊線和幾叢小草，不用漸層
+      const x0 = LAWN_START, edge = () => { ctx.moveTo(x0 + 70, 432); ctx.bezierCurveTo(x0 + 26, 480, x0 + 64, 548, x0 - 14, 600); };
+      ctx.beginPath(); edge(); ctx.lineTo(b + 10, 600); ctx.lineTo(b + 10, 432); ctx.closePath(); ctx.fillStyle = P.grass; ctx.fill();
+      ctx.save(); ctx.translate(-5, 0); ctx.beginPath(); edge(); ctx.strokeStyle = P.line; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore();
       ctx.fillStyle = P.curb;
-      for (let x = Math.floor(Math.max(a, LAWN_START) / 37) * 37; x < b; x += 37) {
-        const y = 452 + ((x * 7919) % 131); if (x < LAWN_START + 20) continue;
+      for (const [ex, ey, k] of [[x0 + 58, 452, 1], [x0 + 44, 486, .8], [x0 + 52, 524, 1.1], [x0 + 34, 566, .9], [x0 + 6, 592, 1]]) {
+        ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + 3 * k, ey - 10 * k); ctx.lineTo(ex + 6 * k, ey); ctx.lineTo(ex + 9 * k, ey - 8 * k); ctx.lineTo(ex + 12 * k, ey); ctx.closePath(); ctx.fill();
+      }
+      for (let x = Math.floor(Math.max(a, x0) / 37) * 37; x < b; x += 37) {
+        const y = 452 + ((x * 7919) % 131); if (x < x0 + 90) continue;
         ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 3, y - 9); ctx.lineTo(x + 6, y); ctx.lineTo(x + 9, y - 7); ctx.lineTo(x + 12, y); ctx.closePath(); ctx.fill();
       }
     }
@@ -2981,6 +3053,11 @@ details.more > :not(summary) { margin-top: 8px; }
   $('goLawn').onclick = () => walkTo(LAWN);
   routeEl.append(passBtn, fnBtn);
   $('pactBtn').onclick = () => pactRouteBtn.onclick();
+  // 大字：介面的字放大，記在這支手機上
+  const BIG_STORE = 'market-bigtext-v1';
+  const setBig = on => { document.documentElement.classList.toggle('big', on); $('bigBtn').setAttribute('aria-pressed', on ? 'true' : 'false'); $('bigBtn').textContent = on ? '大字：開' : '大字'; try { localStorage.setItem(BIG_STORE, on ? '1' : ''); } catch (e) {} };
+  $('bigBtn').onclick = () => setBig(!document.documentElement.classList.contains('big'));
+  try { if (localStorage.getItem(BIG_STORE) === '1') setBig(true); } catch (e) {}
   routeEl.insertBefore(findBtn, showBtn);
   for (const s of [...STOPS]) s.btn = null;
 
@@ -3553,7 +3630,7 @@ details.more > :not(summary) { margin-top: 8px; }
   const rand = (a, b) => a + Math.random() * (b - a);
   const gCircle = (x, y, r) => { gx.beginPath(); gx.arc(x, y, r, 0, 6.2832); };
   const gFill = (f, s, w) => { gx.fillStyle = f; gx.fill(); if (s) { gx.strokeStyle = s; gx.lineWidth = w || 2; gx.stroke(); } };
-  const gText = (t, x, y, size, col, font) => { gx.font = `700 ${size}px ${font || FACE}`; gx.textAlign = 'center'; gx.textBaseline = 'middle'; gx.fillStyle = col; gx.fillText(t, x, y); };
+  const gText = (t, x, y, size, col, font) => { if (size < 15 && document.documentElement.classList.contains('big')) size += 2; gx.font = `700 ${size}px ${font || FACE}`; gx.textAlign = 'center'; gx.textBaseline = 'middle'; gx.fillStyle = col; gx.fillText(t, x, y); };
   const gBg = (top, bottom) => { const g = gx.createLinearGradient(0, 0, 0, GH); g.addColorStop(0, top); g.addColorStop(1, bottom); gx.fillStyle = g; gx.fillRect(0, 0, GW, GH); };
   const gRR = (x, y, w, h, r) => { gx.beginPath(); gx.roundRect(x, y, w, h, r); };
   // 共用的小圖
@@ -4483,6 +4560,7 @@ details.more > :not(summary) { margin-top: 8px; }
       const target = Math.abs(cam - s.x) < 118 && !inside ? 1 : 0;
       s.near = (s.near || 0) + (target - (s.near || 0)) * Math.min(1, dt * 7);
     }
+    if (t > busyNext) { pickBusy(); busyNext = t + 25 + Math.random() * 15; }
     if (!reduced) for (const k of walkers) {
       k.x += k.speed * dt; k.phase += Math.abs(k.speed) * dt * .105;
       if (k.x < -340) k.x = END; if (k.x > END) k.x = -340;
@@ -4532,9 +4610,10 @@ details.more > :not(summary) { margin-top: 8px; }
     const draws = [];
     for (const k of walkers) if (k.x > a - 40 && k.x < b + 40) draws.push({ y: k.feet, k, walk: true });
     for (const st of SHOPS) {
-      if (plateKey(st) !== 'queue') continue;
+      const line = plateKey(st) === 'queue' ? queue : busy.get(st);
+      if (!line) continue;
       const dx = st.x;
-      if (st.x + 280 > a && st.x - 170 < b) for (const k of queue) draws.push({ y: k.feet, k, dx, st });
+      if (st.x + 280 > a && st.x - 170 < b) for (const k of line) draws.push({ y: k.feet, k, dx, st });
     }
     if (stageLive && inside !== STAGE && audience[8].x > a && audience[0].x < b) for (const k of audience) draws.push({ y: k.feet, k, fan: true });
     if (me) draws.push({ y: 515, me: true });

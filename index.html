@@ -645,9 +645,9 @@ details.more > :not(summary) { margin-top: 8px; }
     ['Havutaz', '青剛櫟', '會結戴著小帽子的橡實，是松鼠和山豬愛吃的果實。', '穩穩的，把好東西分給大家', '四年級'],
     ['Halus', '羅氏鹽膚木', '果實外面有一層鹹鹹的結晶，以前在山上可以當鹽用。', '有你在，事情就有滋味', '五年級'],
     ['Hainunan', '赤楊木', '長得很快，常是崩塌地上最先長出來的樹，能讓土地變肥。', '衝第一個，帶大家往前走', '六年級'],
-    ['Tuhun', '松', '葉子細細的像針，會結松果。', '穩穩扎根，越長越高', '七年級'],
-    ['Banil', '檜', '木頭有特別的香氣，是台灣山上的大樹。', '散發好香氣，大家都喜歡你', '八年級'],
-    ['Saduh', '柏', '一年四季都綠綠的，葉子小小的像鱗片。', '四季常綠，精神滿滿', '九年級'],
+    ['Tuhun', '二葉松', '葉子細細的像針，會結松果。', '穩穩扎根，越長越高', '七年級'],
+    ['Banil', '檜木', '木頭有特別的香氣，是台灣山上的大樹。', '散發好香氣，大家都喜歡你', '八年級'],
+    ['Saduh', '玉山圓柏', '一年四季都綠綠的，葉子小小的像鱗片。', '四季常綠，精神滿滿', '九年級'],
     ['Dalah', '土地', '土地養育作物和森林，也承載著部落的生活。', '腳踏實地，大家都靠你', '十年級'],
   ];
   // 小遊戲名稱：數字是國小原本的遊戲，ring 是楓香套圈圈，sling、q8、q7、fire 是國高中的遊戲（七年級彈弓、八年級垃圾分類、九年級無塑是非快答、十年級祭典）
@@ -661,14 +661,14 @@ details.more > :not(summary) { margin-top: 8px; }
       items: [['檸檬紅茶', '$20・300ml'], ['遊戲', '一次 $30', '想玩']], sell: '檸檬紅茶，還有好玩的遊戲' },
     { cls: '二年孝班', tone: 7, look: lk('bob', 'none', 'none', 2, 4, 0), flag: '二年級', name: '要不要飯我們這一團？', kind: 'meal', trees: [1], game: 2, color: '#d9832f',
       items: [['海苔飯糰', LATER]], sell: '海苔飯糰' },
-    { cls: '中年級', tone: 5, look: lk('buzz', 'headband', 'none', 0, 1, 3), flag: '中年級', name: '土生土長Maun Haisin', kind: 'fried', trees: [2, 3], game: 'ring', color: '#4f9c5a',
+    { cls: '中年級', tone: 5, look: lk('buzz', 'headband', 'none', 0, 1, 3), flag: '中年級', name: '土生土長Maun Haisin', nameNote: '「Maun Haisin」是布農語「請用餐」的意思。', kind: 'fried', trees: [2, 3], game: 'ring', color: '#4f9c5a',
       items: [['搖搖薯條紅綠燈', LATER], ['Babu（叭噗）烤香腸', LATER], ['青蛙下蛋清涼飲', LATER, '想喝']],
       intro: ['搖搖薯條紅綠燈有三種口味：紅色梅粉、黃色薑黃咖哩、綠色刺蔥海苔，是最有原民味的搖搖薯條。', 'Babu（叭噗）烤香腸是古早味香腸，原味炭烤，多汁美味。', '青蛙下蛋清涼飲是天然降火的冬瓜茶加上酸甜檸檬，再加入富含膳食纖維的小紫蘇，清涼退火。'] },
     { cls: '五年忠班', tone: 2, look: lk('bun', 'none', 'none', 0, 2, 1), flag: '五年級', name: 'Halus讓你心動', kind: 'fried', trees: [4], game: 5, color: '#7a5ab0',
       items: [['洛神果凍', LATER], ['洛神氣泡飲', LATER, '想喝'], ['炸甜不辣', LATER]], sell: '洛神果凍、洛神氣泡飲、炸甜不辣和薯球' },
     { cls: '六年忠孝班', tone: 3, look: lk('curly', 'none', 'none', 2, 5, 2), flag: '六年級', name: '六六大順', kind: 'meal', trees: [5], game: 6, color: '#c85c9a',
       items: [['麻辣咖哩', LATER], ['巴斯克', LATER], ['抹茶可可牛奶', LATER, '想喝']], sell: '麻辣咖哩、巴斯克和抹茶可可牛奶' },
-    { cls: '七年松班', tone: 0, look: lk('long', 'none', 'none', 0, 4, 0), flag: '七年級', name: 'Min Uvaz', kind: 'play', trees: [6], game: 'sling', color: '#1f8a8a',
+    { cls: '七年松班', tone: 0, look: lk('long', 'none', 'none', 0, 4, 0), flag: '七年級', name: 'Min Uvaz', nameNote: '「Min Uvaz」是布農語「成為小孩」的意思，也就是童心未泯。', kind: 'play', trees: [6], game: 'sling', color: '#1f8a8a',
       items: [['射彈弓', LATER], ['古早味零食', LATER, '想吃'], ['烤棉花糖吐司', LATER, '想吃']], sell: '射彈弓、古早味零食和烤棉花糖吐司' },
     { cls: '八年檜班', tone: 4, look: lk('short', 'capback', 'none', 0, 0, 3), flag: '八年級', name: '檜來買包', kind: 'craft', trees: [7], game: 'q8', color: '#3f6fb0',
       items: [['飄帶', LATER], ['痛包', LATER], ['CD吊飾', LATER]], sell: '飄帶、痛包和 CD 吊飾' },
@@ -680,14 +680,14 @@ details.more > :not(summary) { margin-top: 8px; }
   ];
   // 名單若少了某一類大人攤，班級攤先借第一攤的外觀，不會畫不出來
   for (const c of CLASS_DATA) if (!CATS[c.kind]) CATS[c.kind] = { ...CATS[ADULT[0].kind], short: KIND_SHORT_ALL[c.kind] || '攤位' };
-  const treeLine = c => c.trees.length > 1 ? `我們的樹是 ${c.trees.map(k => `${TREES[k][0]}（${TREES[k][1]}）`).join('和')}。`
-    : TREES[c.trees[0]][1] === '土地' ? `我們班的布農語名字是 ${TREES[c.trees[0]][0]}，意思是「土地」。` : `我們的樹是 ${TREES[c.trees[0]][0]}（${TREES[c.trees[0]][1]}）。`;
+  // 攤位介紹的第二句：我們的班級名是 Tuhun，布農族語是「二葉松」的意思。
+  const treeLine = c => `我們的班級名是 ${c.trees.map(k => TREES[k][0]).join(' 和 ')}，布農族語是${c.trees.map(k => `「${TREES[k][1]}」`).join('和')}的意思。`;
   const CLASS = CLASS_DATA.map((c, i) => ({
     ...CATS[c.kind], ...(TONES[c.tone] ? { aw: TONES[c.tone].aw, cloth: TONES[c.tone].cloth, dark: TONES[c.tone].dark } : {}), look: c.look, kind: c.kind, grade: i + 1, gkey: c.game, trees: c.trees, flag: c.flag, color: c.color, cls: c.cls,
     id: `G${String(i + 1).padStart(2, '0')}`, name: c.name, owner: c.cls, role: c.cls, roleSet: c.cls,
     status: 'go', dot: '#2e9e6b', statusText: c.cls, tip: `去給${c.cls}加油`,
     hello: `歡迎來${c.cls}的攤位！`,
-    lines: [`歡迎來到「${c.name}」！我們是${c.cls}。`, treeLine(c), ...(c.intro || [`今天有${c.sell}。`]), `我們攤位有小遊戲「${GAME_TITLE[c.game]}」，按下面的按鈕來玩玩看！`, '市集當天歡迎來我們的攤位逛逛，給我們加油！'],
+    lines: [`歡迎來到「${c.name}」！我們是${c.cls}。`, ...(c.nameNote ? [c.nameNote] : []), treeLine(c), ...(c.intro || [`今天有${c.sell}。`]), `我們攤位有小遊戲「${GAME_TITLE[c.game]}」，按下面的按鈕來玩玩看！`, '市集當天歡迎來我們的攤位逛逛，給我們加油！'],
     thanks: '謝謝你！市集當天記得來找我們喔！', action: ACTION_BY_KIND[c.kind] || '想去', items: c.items.map(([n, d, a]) => ({ n, d, a, c: 0 })) }));
   CLASS.forEach(s => { s.zone = 'class'; });
   const HALF = Math.ceil(ADULT.length / 2);
@@ -3927,7 +3927,7 @@ details.more > :not(summary) { margin-top: 8px; }
       },
       draw: g => {
         gBg('#bfe6f4', '#e9f4e4');
-        // 兩邊的松樹（七年松班的樹 Tuhun）、遠處的草地、近處的草地
+        // 兩邊的松樹（七年松班的樹 Tuhun 二葉松）、遠處的草地、近處的草地
         gx.fillStyle = '#a8d67a'; gx.fillRect(0, 196, GW, 174);
         for (const [tx, k] of [[22, 1.15], [318, 1.05]]) { gx.fillStyle = '#6b4a30'; gx.fillRect(tx - 6, 150, 12, 60); for (let i = 0; i < 4; i++) { const yy = 180 - i * 42 * k, hw = (64 - i * 12) * k; gx.beginPath(); gx.moveTo(tx - hw, yy); gx.lineTo(tx, yy - 62 * k); gx.lineTo(tx + hw, yy); gx.closePath(); gFill(i % 2 ? '#3f7d4a' : '#356d40', INK, 1.6); } }
         gx.fillStyle = '#8fca62'; gx.beginPath(); gx.moveTo(0, 252); gx.quadraticCurveTo(170, 236, GW, 252); gx.lineTo(GW, GH); gx.lineTo(0, GH); gx.closePath(); gx.fill();

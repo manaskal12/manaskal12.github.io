@@ -289,7 +289,7 @@ details.more > :not(summary) { margin-top: 8px; }
   <canvas id="scene" tabindex="0" role="img" aria-label="布農族學校操場上的市集，後面有家屋、小米田、校舍和森林，可以用方向鍵或左右滑動往前逛，按 Enter 走進攤位"></canvas>
 
   <div class="top">
-    <div class="brand" id="brand"><div class="brandrow"><b>Manaskal</b></div><span>示範原型，內容皆為虛構</span><span id="countdown" hidden></span></div>
+    <div class="brand" id="brand"><div class="brandrow"><b>Manaskal</b></div><span>攤位佈置和位置以現場為主</span><span id="countdown" hidden></span></div>
     <div class="stagebar" id="stagebar" hidden>
       <div class="sbtext" aria-live="polite"><em id="sbTag">主舞台</em><strong id="sbText"></strong><small id="sbMeta"></small></div>
       <div class="sbbtns"><button id="sbRemind">提醒我</button><button id="sbGo">走去舞台</button></div>
@@ -417,7 +417,7 @@ details.more > :not(summary) { margin-top: 8px; }
   <div class="picker" id="program" role="dialog" aria-modal="true" aria-labelledby="programTitle" hidden>
     <div class="sheet finder">
       <h1 id="programTitle">今日節目單</h1>
-      <p class="note">示範內容，正式節目單確定後更新。按「提醒我」，快開始時會通知你。</p>
+      <p class="note">部分演出時間和節目內容尚未公布，確定後會更新。按「提醒我」，快開始時會通知你。</p>
       <div id="programList"></div>
       <button class="lotskip" id="programClose">關閉</button>
     </div>
@@ -440,7 +440,7 @@ details.more > :not(summary) { margin-top: 8px; }
       <h1 id="passTitle">我的市集護照</h1>
       <p class="note" id="passLead"></p>
       <div class="passbar" aria-hidden="true"><i id="passFill"></i></div>
-      <h2>布農樹名圖鑑<small>每個年級的攤位是一棵樹</small></h2>
+      <h2>布農樹名圖鑑<small>走進班級攤，認識每一班的布農語名字</small></h2>
       <div class="trees" id="passTrees"></div>
       <p class="note">樹的介紹是示範文字，正式版由老師確認。</p>
       <h2>攤位印章<small>點一下帶你走過去・♥ 是你想去的攤位</small></h2>
@@ -484,7 +484,7 @@ details.more > :not(summary) { margin-top: 8px; }
       <div><b id="whoName"></b><br><span id="whoStall"></span></div>
       <button class="leave" id="leave">回到街上</button>
     </div>
-    <div class="owntools" id="ownTools" hidden><div class="statusrow" id="statusRow"></div><button id="shout">喊出今日口號</button><button id="editStall">佈置我的攤位</button><button id="mineShare" hidden>做一張一日攤主卡</button></div>
+    <div class="owntools" id="ownTools" hidden><button id="shout">喊出今日口號</button><button id="editStall">佈置我的攤位</button><button id="mineShare" hidden>做一張一日攤主卡</button></div>
     <button class="say" id="say"><span id="sayText"></span><small id="sayMore"></small></button>
     <button class="playbtn" id="mineOpen" hidden>我要當攤主，開一攤</button>
     <button class="playbtn" id="ringPlay" hidden><span aria-hidden="true">🎯 </span>玩一局「楓香套圈圈」</button>
@@ -526,8 +526,8 @@ details.more > :not(summary) { margin-top: 8px; }
   const SHOP_LIST = [
     ['fried', '小森時光', '津君', '炸物・蜜餞小番茄', 5, { short: '炸物', look: lk('pony', 'straw', 'none', 2, 2, 1), tip: '嚐一口杉林的好滋味',
       hello: '嚐一口杉林的好滋味！',
-      lines: ['歡迎來到「小森時光」！我是津君。', '我們從高雄杉林出發，串起土地的故事、在地好物和人的溫度。', '以在地農產為起點，透過飲食、手作和低碳小旅行實踐地方創生，支持在地農業和青年留鄉。', '今天有小米甜甜圈和蔬菜炸物，還有蜜餞小番茄。', '從一口美味，認識杉林的風土和人情味！', CUP_LINE],
-      items: [{ n: '炸物（小米甜甜圈、蔬菜）', d: '$100／份', c: 0 }, { n: '蜜餞小番茄', d: LATER, c: 0 }] }],
+      lines: ['歡迎來到「小森時光」！我是津君。', '我們從高雄杉林出發，串起土地的故事、在地好物和人的溫度。', '以在地農產為起點，透過飲食、手作和低碳小旅行實踐地方創生，支持在地農業和青年留鄉。', '今天有蔬菜炸物，還有蜜餞小番茄。', '從一口美味，認識杉林的風土和人情味！', CUP_LINE],
+      items: [{ n: '蔬菜炸物', d: '$100／份', c: 0 }, { n: '蜜餞小番茄', d: LATER, c: 0 }] }],
     ['plant', '麒麟貓工作室', '廖桑', '植栽・手作體驗', 0, { deco: ['fern'], look: lk('short', 'none', 'both', 0, 3, 0), tip: '來做一盆自己的綠植',
       hello: '來做一盆自己的綠植！', action: '想體驗', thanks: '謝謝你！市集當天記得來找廖桑體驗喔！',
       lines: ['歡迎來到「麒麟貓工作室」！我是廖桑。', '我們用綠植設計，搭配水泥模造、玻璃藝術、真皮皮革、水晶選品和雷射雕刻，手造出獨一無二的作品。', '今天有多肉植物、觀葉植物、鹿角蕨和空氣鳳梨。', '還有手作體驗課程：多肉組盆、苔球、鹿角蕨上板，都可以來玩玩看！', '晚上的月亮晚會，我們也還在這裡喔。', BAG_LINE],
@@ -535,7 +535,7 @@ details.more > :not(summary) { margin-top: 8px; }
     ['coffee', '水邊坐坐 Cafe', 'mooi', '咖啡・世界選物', 4, { deco: ['surf', 'world'], look: lk('wavy', 'visor', 'none', 1, 5, 2), action: '想買',
       hello: '來水邊坐坐，喝杯咖啡！',
       lines: ['歡迎來到「水邊坐坐 Cafe」！我是 mooi。', '水邊坐坐是美濃溪前的咖啡藝文空間，店裡保留了基地前身「美濃第一大戲院」的故事。', '我們的創意特調結合在地小農的產品，讓你坐在水邊，也能探索這片土地的風味。', '還有世界「有」善選物：是我們到尼泊爾、泰北、泰緬邊境和不丹當海外志工時，從當地帶回來的特色選品。', '選物的部分收入會捐給國際慈善，投入需要的地方。', '旁邊是一起共攤的椰樓，也去看看喔！', CUP_LINE],
-      items: [{ n: '坐坐拿鐵', d: LATER, c: 0 }, { n: '尼泊爾香料茶葉包', d: '$300・世界「有」善選物', c: 0 }, { n: '手繪祝福圖騰', d: '$550・世界「有」善選物', c: 0 }] }],
+      items: [{ n: '坐坐拿鐵', d: LATER, c: 0, a: '想喝' }, { n: '尼泊爾香料茶葉包', d: '$300・世界「有」善選物', c: 0 }, { n: '手繪祝福圖騰', d: '$550・世界「有」善選物', c: 0 }] }],
     ['drink', '椰樓', '柏堯', '椰子水・剝殼椰子', 5, { deco: ['coconut'], look: lk('buzz', 'cap', 'none', 0, 2, 2),
       hello: '來一顆新鮮椰子！',
       lines: ['歡迎來到「椰樓」！我是柏堯。', '我們是來自杉林在地的椰子小農。', '想用品牌化的思維，賦予台灣椰子新的價值。', '今天有椰子水和剝殼椰子，我們跟水邊坐坐一起共攤喔！', CUP_LINE],
@@ -543,11 +543,11 @@ details.more > :not(summary) { margin-top: 8px; }
     ['craft', '小怡飾品', '欣怡', '髮飾・小物', 3, { deco: ['trinket'], look: lk('bob', 'flower', 'none', 2, 4, 1),
       hello: '可愛小物都在這裡！',
       lines: ['歡迎來到「小怡飾品」！我是欣怡。', '這裡有精緻可愛的髮夾、髮飾、鑰匙圈和各種小物。', '還有玩偶小包包，慢慢挑，一定有你喜歡的！', BAG_LINE],
-      items: [{ n: '髮夾', d: LATER, c: 0 }, { n: '包包', d: LATER, c: 0 }, { n: '美甲', d: LATER, c: 0 }] }],
+      items: [{ n: '髮夾', d: LATER, c: 0 }, { n: '包包', d: LATER, c: 0 }, { n: '美甲飾品', d: LATER, c: 0 }] }],
     ['bread', '梅你不行', '欣萍', '現烤星星小蛋糕・文玩小物', 6, { deco: ['starcake'], look: lk('pony', 'flower', 'none', 2, 0, 1),
       hello: '現烤星星小蛋糕，來一個！',
       lines: ['歡迎來到「梅你不行」！我是欣萍。', '今天有現烤的星星造型小蛋糕，原味、巧克力、抹茶都有。', '另外還有文玩飾品、特色小物和趣味商品，來挑挑看！', CUP_LINE],
-      items: [{ n: '星星小蛋糕', d: '$50・原味／巧克力／抹茶', c: 0 }, { n: '文玩小物', d: '$80', c: 0 }] }],
+      items: [{ n: '星星小蛋糕', d: '$50・原味／巧克力／抹茶', c: 0 }, { n: '文玩小物', d: '$80', c: 0, a: '想買' }] }],
     ['bread', '芷渝手作甜點', '芷渝', '手作甜點', 1, { look: lk('bun', 'toque', 'none', 0, 0, 0),
       hello: '手作甜點，一份 50！',
       lines: ['歡迎來到「芷渝手作甜點」！我是芷渝。', '今天帶來手作的蛋糕和小點心。', '每一份都是 50 元，挑一份嚐嚐看吧！', CUP_LINE],
@@ -567,7 +567,7 @@ details.more > :not(summary) { margin-top: 8px; }
     ['drink', '花酵', '俊英姐', '仙草', 3, { look: lk('long', 'flower', 'none', 0, 4, 0),
       hello: '來一碗仙草，消暑又解渴！',
       lines: ['歡迎來到「花酵」！我是俊英姐。', '花酵在美濃的花樹下，以發酵為主體。', '我們結合客庄的漬物和發酵工藝，食材取之於自然、用之於土地，一切都回歸地方。', '用時間醞釀出最好的味道，用味覺感受自然的奧妙。', '今天帶來仙草和仙草凍，晚上的月亮晚會我們也還在喔！', CUP_LINE],
-      items: [{ n: '仙草', d: '$60', c: 0 }, { n: '仙草凍', d: '$60', c: 0 }] }],
+      items: [{ n: '仙草', d: '$60', c: 0, a: '想吃' }, { n: '仙草凍', d: '$60', c: 0, a: '想吃' }] }],
     ['meal', '芋見米好cinavu', '溫雅玲', '小米吉拿富', 7, { deco: ['cinavu'], look: lk('pony', 'band', 'none', 0, 0, 3), tip: '嚐嚐部落美食吉拿富',
       hello: '來嚐嚐小米吉拿富！',
       lines: ['歡迎來到「芋見米好 cinavu」！我是溫雅玲。', '我們傳承部落美食「吉拿富」。', '今天有小米豬肉粽和芋頭豬肉粽，兩種口味都可以嚐嚐！', '晚上的月亮晚會，我們也還在這裡喔。', CUP_LINE],
@@ -576,23 +576,22 @@ details.more > :not(summary) { margin-top: 8px; }
       hello: '來找陪伴你的種子與陶！',
       lines: ['歡迎來到「種子與陶」！我是旺哥。', '每顆種子，都代表一個單純熱愛手作的希望；陶，則是和另一半相互支持、陪伴的心。', '我把各式種子依照外形搭配組合，做成小巧精緻的飾品，替生活的小角落添一點趣味。', '柴燒陶藝讓火、土、灰互相融合，燒出最原始天然的樣子。', '歡迎一起來尋找陪伴自己生活的種子與陶！', BAG_LINE],
       items: [{ n: '種子飾品', d: '$100–880', c: 0 }, { n: '柴燒陶器', d: '$300–8000', c: 0 }] }],
-    ['icecream', '小露吃 GELATO', '小豪', '義式冰淇淋', 4, { look: lk('curly', 'none', 'beard', 1, 3, 2),
+    ['icecream', '小露吃 GELATO', '小豪', '義式冰淇淋', 4, { look: lk('short', 'none', 'mask', 1, 3, 2),
       hello: '來一球義式冰淇淋！',
       lines: ['歡迎來到「小露吃 GELATO」！我是小豪。', '我們來自旗山，帶來超好吃的義式冰淇淋。', '今天是當季的秘密口味，市集當天才會揭曉喔！', CUP_LINE],
       items: [{ n: '義式冰淇淋', d: '$60・當季秘密口味，市集當天揭曉', c: 0 }] }],
     ['craft', '拾物 ShiWood', '阿倪', '木作體驗', 5, { cat: 'life', action: '想去', deco: ['wood'], look: lk('short', 'capback', 'glasses', 2, 3, 1),
       hello: '來動手做一個木作！',
       lines: ['歡迎來到「拾物 ShiWood」！我是阿倪。', '拾物 ShiWood 不只是一個木作品牌，更是一個半木半農的樸門生活實踐。', '今天有 100 元的木作自由創作體驗，還有小招牌和木托盤。', BAG_LINE],
-      items: [{ n: '木作自由創作體驗', d: '$100', c: 0 }, { n: '小招牌', d: '約 $400', c: 0 }, { n: '木托盤', d: '$950', c: 0 }] }],
+      items: [{ n: '木作自由創作體驗', d: '$100', c: 0, a: '想體驗' }, { n: '小招牌', d: '約 $400', c: 0, a: '想買' }, { n: '木托盤', d: '$950', c: 0, a: '想買' }] }],
     ['fried', '黃金香腸', '日光小林', '烤香腸・薑黃粉', 2, { look: lk('buzz', 'band', 'none', 0, 0, 2),
       hello: '金黃色的黃金香腸，來一根！',
       lines: ['歡迎來到「黃金香腸」！我們是日光小林社區。', '這是高雄市杉林區日光小林社區的黃金香腸，由大武壠族居民自己做。', '加入社區自種的無毒薑黃，所以有金黃的顏色和濃濃的香氣。', '它承載著小林村重要的農業記憶，是市集和遊客都很喜歡的人氣美食！', '今天也有賣薑黃粉喔。', CUP_LINE],
-      items: [{ n: '黃金香腸', d: LATER, c: 0 }, { n: '薑黃粉', d: LATER, c: 0 }] }],
-    ['drink', '美濃草高高', '文相', '愛玉飲料', 0, { deco: ['aiyu'], look: lk('short', 'straw', 'none', 0, 2, 1) }],
-    ['craft', '邊畫邊話', '美辰', '畫畫體驗', 3, { cat: 'life', action: '想去', deco: ['easel'], look: lk('bob', 'none', 'none', 1, 1, 0),
+      items: [{ n: '黃金香腸', d: LATER, c: 0 }, { n: '薑黃粉', d: LATER, c: 0, a: '想買' }] }],
+    ['craft', '邊畫邊話', '美辰', '畫畫體驗', 3, { cat: 'life', action: '想去', deco: ['easel', 'paint'], look: lk('bob', 'none', 'none', 1, 1, 0),
       hello: '來畫畫、休息一下吧！',
       lines: ['歡迎來到「邊畫邊話」！我是美辰。', '熱熱鬧鬧的人群裡，創作與發呆也可以是其中一攤。', '來我這邊休息，找到自己的呼吸吧！', '可以一對一畫畫互動，也可以在自由畫畫看書區慢慢待著。', BAG_LINE],
-      items: [{ n: '一對一畫畫互動', d: '$300／次', c: 0 }, { n: '節氣曆、小誌', d: '$150 起', c: 0 }, { n: '自由畫畫看書區', d: '$50／次', c: 0 }] }],
+      items: [{ n: '一對一畫畫互動', d: '$300／次', c: 0, a: '想體驗' }, { n: '節氣曆、小誌', d: '$150 起', c: 0, a: '想買' }, { n: '自由畫畫看書區', d: '$50／次', c: 0 }] }],
     ['hair', '剪單有品', '品品', '快剪', 4, { look: lk('pony', 'none', 'glasses', 3, 2, 0), tip: '剪一個清爽的髮型',
       hello: '來剪個清爽髮型！', action: '想剪', thanks: '謝謝你！市集當天記得來找品品剪喔！',
       lines: ['歡迎來到「剪單有品」！我是品品。', '現場快剪，幫你剪出帥哥、美女的髮型！', '男生剪髮 100 元、女生 150 元，只修劉海 50 元。', '剪個清清爽爽的髮型，再繼續逛市集！', BAG_LINE],
@@ -616,15 +615,16 @@ details.more > :not(summary) { margin-top: 8px; }
     { kind: 'stage', id: '舞台', short: '舞台', name: '主舞台', owner: '主持人小光', role: '今日節目',
       dot: '#5d5170', statusText: '今日節目',
       hello: '歡迎來到主舞台！',
-      lines: ['歡迎來到市集正中間的主舞台！我是主持人小光。', '今天每位攤主都會上台叫賣一分鐘，大家可以用手機投票。', '15:40 是巴楠花打擊樂表演，歡迎來舞台前一起打拍子。', '晚上 18:20 也在這裡，是月亮晚會，大家一起在星空下聽部落故事。'],
+      lines: ['歡迎來到市集正中間的主舞台！我是主持人小光。', '今天有勝利國小打擊樂、巴楠花打擊樂，還有巴楠花合唱團的演出，演出時間市集前公布。', '晚上 18:20 也在這裡，是月亮晚會，大家一起在星空下聽部落故事。'],
       thanks: '好，開始前提醒你！', action: '提醒我', actionOn: '已提醒',
-      items: [{ n: '勝利國小打擊樂表演', d: '14:30 到 14:42', c: 52, start: 870, end: 882 }, { n: '攤主叫賣大賽', d: '15:00 到 15:15', c: 96, start: 900, end: 915 }, { n: '巴楠花打擊樂表演', d: '15:40 到 15:55', c: 134, start: 940, end: 955 }, { n: '月亮晚會：星空下的部落故事', d: '18:20 到 19:50', c: 31, start: 1100, end: 1190 }] },
-    { kind: 'lawn', id: '草地', short: '草地', name: '草地音樂會：山林共聲', owner: '樂手阿布', role: '山林共聲・16:00–17:20',
+      // 確定的演出還沒排時間，寫「演出時間尚未公布」，沒有時間的節目不會出現提醒按鈕
+      items: [{ n: '勝利國小打擊樂表演', d: '演出時間尚未公布', c: 0 }, { n: '巴楠花打擊樂表演', d: '演出時間尚未公布', c: 0 }, { n: '巴楠花合唱團', d: '演出時間尚未公布', c: 0 }, { n: '月亮晚會：星空下的部落故事', d: '18:20 到 19:50', c: 31, start: 1100, end: 1190 }] },
+    { kind: 'lawn', id: '草地', short: '草地', name: '草地音樂會：山林共聲', owner: '草地音樂會', role: '山林共聲・16:00–17:20',
       dot: '#4c9a55', statusText: '草地音樂會：山林共聲',
       hello: '走累了嗎？來草地聽首歌吧！',
-      lines: ['歡迎來到市集最後面的大草地！這裡是「山林共聲」草地音樂會，16:00 到 17:20。我是阿布，今天負責彈吉他。', '這裡沒有舞台，大家直接坐在草地上聽就好，帶著野餐墊來最舒服。', '接著是部落青年的合唱，最後壓軸是大咖歌手演唱，千萬別錯過！'],
+      lines: ['歡迎來到市集最後面的大草地！這裡是「山林共聲」草地音樂會，16:00 到 17:20。', '這裡沒有舞台，大家直接坐在草地上聽就好，帶著野餐墊來最舒服。', '演出的節目內容還沒公布，市集前會更新，記得來聽！'],
       thanks: '好，快開始的時候提醒你！', action: '提醒我', actionOn: '已提醒',
-      items: [{ n: '木吉他自彈自唱', d: '16:00 到 16:20・阿布', c: 31 }, { n: '部落青年合唱', d: '16:30 到 16:50', c: 58 }, { n: '大咖歌手演唱', d: '17:00 到 17:20・壓軸', c: 44 }] },
+      items: [{ n: '音樂會演出', d: '16:00 到 17:20・節目內容尚未公布', c: 24 }] },
   ];
   const STAGE = RAW.find(s => s.kind === 'stage'), LAWN = RAW.find(s => s.kind === 'lawn');
   // 大人攤：照 SHOP_LIST 的順序排，前一半在主舞台前、後一半在主舞台後
@@ -635,22 +635,60 @@ details.more > :not(summary) { margin-top: 8px; }
   // 小森時光（第一攤）從手作改成炸物後，手作類（四年級班級攤、一日攤主的手作攤）仍沿用它原本的外觀，畫面不會跟著變
   { const s = ADULT[0]; CATS.craft = {}; for (const k of CAT_KEYS) CATS.craft[k] = s[k]; CATS.craft.short = KIND_SHORT_ALL.craft; }
   for (const s of ADULT) if (!CATS[s.kind]) { CATS[s.kind] = {}; for (const k of CAT_KEYS) CATS[s.kind][k] = s[k]; CATS[s.kind].short = KIND_SHORT_ALL[s.kind]; }
-  // 班級攤：一到六年級排在一起。品項還沒確定，類別先放示範，確定後改 CLASS_KINDS 和內容即可
-  const GRADES = ['一', '二', '三', '四', '五', '六'];
+  // 班級攤（學生攤）：國小到高中各班，依序排在一起
   const GRADE_COLORS = ['#e85d2f', '#e9b33b', '#4f9c5a', '#3f6fb0', '#7a5ab0', '#c85c9a'];
-  const CLASS_KINDS = ['drink', 'bread', 'play', 'craft', 'meal', 'icecream'];
-  // 正式名單若少了某一類大人攤，班級攤先借第一攤的外觀，不會畫不出來
-  { const KIND_SHORT = { drink: '飲品', bread: '點心', play: '玩樂', craft: '手作', meal: '餐點', icecream: '冰淇淋' }; for (const k of CLASS_KINDS) if (!CATS[k]) CATS[k] = { ...CATS[ADULT[0].kind], short: KIND_SHORT[k] }; }
-  // 各年級攤名：布農語的樹名
-  // 各年級的小遊戲名稱（三年級固定是套圈圈），遊戲內容在下面「班級攤小遊戲」
-  const GAME_TITLES = ['無患子戳泡泡', '構樹接果實', '楓香套圈圈', '松鼠找橡實', '鹽膚木翻翻牌', '赤楊木種樹趣'];
-  const CLASS_NAMES = [['DahuDahu', '無患子'], ['Huha', '構樹'], ['Dala', '楓香'], ['Havutaz', '青剛櫟'], ['Halus', '羅氏鹽膚木'], ['Hainunan', '赤楊木']];
-  const CLASS = GRADES.map((g, i) => ({
-    ...CATS[CLASS_KINDS[i]], kind: CLASS_KINDS[i], grade: i + 1, id: `G${i + 1}`, name: CLASS_NAMES[i][0], owner: `${g}年級全班`, role: `${g}年級班級攤・品項確認中`, roleSet: `${g}年級班級攤`,
-    status: 'go', dot: '#2e9e6b', statusText: '班級攤・品項確認中', tip: `去給${g}年級加油`,
-    hello: `這是${g}年級的攤位 ${CLASS_NAMES[i][0]}，歡迎來看看！`,
-    lines: [`我們是${g}年級，攤位叫 ${CLASS_NAMES[i][0]}，是布農語「${CLASS_NAMES[i][1]}」的意思！`, `我們攤位有小遊戲「${GAME_TITLES[i]}」，按下面的按鈕來玩玩看！`, '要賣什麼還在跟老師一起討論，市集前會公布喔。', '到時候歡迎來我們的攤位逛逛，給我們加油！'],
-    thanks: '謝謝你！', action: ACTION_BY_KIND[CLASS_KINDS[i]] || '想買', items: [] }));
+  // 布農語名字（國小是各年級的樹，國高中是各班的樹；十年級 Dalah 是「土地」）。介紹和分享卡那句話是示範文字，正式版請老師確認
+  const TREES = [
+    ['DahuDahu', '無患子', '果皮搓一搓會起泡，以前的人拿來洗手、洗衣服。', '清清爽爽，煩惱洗光光', '一年級'],
+    ['Huha', '構樹', '樹皮的纖維很強韌，可以做繩子和紙；葉子是鹿和羊愛吃的。', '韌性十足，什麼都難不倒你', '二年級'],
+    ['Dala', '楓香', '葉子像手掌，秋冬會變紅；樹幹常被拿來種香菇。', '熱情滿滿，走到哪紅到哪', '三年級'],
+    ['Havutaz', '青剛櫟', '會結戴著小帽子的橡實，是松鼠和山豬愛吃的果實。', '穩穩的，把好東西分給大家', '四年級'],
+    ['Halus', '羅氏鹽膚木', '果實外面有一層鹹鹹的結晶，以前在山上可以當鹽用。', '有你在，事情就有滋味', '五年級'],
+    ['Hainunan', '赤楊木', '長得很快，常是崩塌地上最先長出來的樹，能讓土地變肥。', '衝第一個，帶大家往前走', '六年級'],
+    ['Tuhun', '松', '葉子細細的像針，會結松果。', '穩穩扎根，越長越高', '七年級'],
+    ['Banil', '檜', '木頭有特別的香氣，是台灣山上的大樹。', '散發好香氣，大家都喜歡你', '八年級'],
+    ['Saduh', '柏', '一年四季都綠綠的，葉子小小的像鱗片。', '四季常綠，精神滿滿', '九年級'],
+    ['Dalah', '土地', '土地養育作物和森林，也承載著部落的生活。', '腳踏實地，大家都靠你', '十年級'],
+  ];
+  // 小遊戲名稱：數字是國小原本的遊戲，ring 是楓香套圈圈，sling、q8、q7、fire 是國高中的遊戲（七年級彈弓、八年級垃圾分類、九年級無塑是非快答、十年級祭典）
+  const GAME_TITLE = { 1: '無患子戳泡泡', 2: '構樹接果實', ring: '楓香套圈圈', 4: '松鼠找橡實', 5: '鹽膚木翻翻牌', 6: '赤楊木種樹趣', q7: '無塑生活小達人', q8: '垃圾分類大挑戰', sling: '彈弓回收王', fire: '祭典要開始了' };
+  // 各班的攤位：照「班級填表」整理。tone 是雨棚顏色（TONES 第幾個，相鄰的班不撞色）；look 是小攤主的打扮：男生、女生各五位，捲髮只有一位（六年級）
+  //；沒寫價格的標 LATER。flag 是攤位旁直式旗子上的三個字
+  const CLASS_DATA = [
+    { cls: '一年忠班', tone: 4, look: lk('pony', 'none', 'none', 0, 0, 1), flag: '一年級', name: '搓出杉林的愛', kind: 'icecream', trees: [0], game: 1, color: '#e85d2f',
+      items: [['愛玉淋上洛神蜜', '$50'], ['冰淇淋加愛玉洛神蜜', '冰淇淋一球 $40']], sell: '愛玉淋上洛神蜜，還有冰淇淋加愛玉洛神蜜' },
+    { cls: '二年忠班', tone: 1, look: lk('short', 'headband', 'none', 0, 3, 2), flag: '二年級', name: '寧好，歡迎光臨', kind: 'drink', trees: [1], game: 2, color: '#e9b33b',
+      items: [['檸檬紅茶', '$20・300ml'], ['遊戲', '一次 $30', '想玩']], sell: '檸檬紅茶，還有好玩的遊戲' },
+    { cls: '二年孝班', tone: 7, look: lk('bob', 'none', 'none', 2, 4, 0), flag: '二年級', name: '要不要飯我們這一團？', kind: 'meal', trees: [1], game: 2, color: '#d9832f',
+      items: [['海苔飯糰', LATER]], sell: '海苔飯糰' },
+    { cls: '中年級', tone: 5, look: lk('buzz', 'headband', 'none', 0, 1, 3), flag: '中年級', name: '土生土長Maun Haisin', kind: 'fried', trees: [2, 3], game: 'ring', color: '#4f9c5a',
+      items: [['搖搖薯條紅綠燈', LATER], ['Babu（叭噗）烤香腸', LATER], ['青蛙下蛋清涼飲', LATER, '想喝']],
+      intro: ['搖搖薯條紅綠燈有三種口味：紅色梅粉、黃色薑黃咖哩、綠色刺蔥海苔，是最有原民味的搖搖薯條。', 'Babu（叭噗）烤香腸是古早味香腸，原味炭烤，多汁美味。', '青蛙下蛋清涼飲是天然降火的冬瓜茶加上酸甜檸檬，再加入富含膳食纖維的小紫蘇，清涼退火。'] },
+    { cls: '五年忠班', tone: 2, look: lk('bun', 'none', 'none', 0, 2, 1), flag: '五年級', name: 'Halus讓你心動', kind: 'fried', trees: [4], game: 5, color: '#7a5ab0',
+      items: [['洛神果凍', LATER], ['洛神氣泡飲', LATER, '想喝'], ['炸甜不辣', LATER]], sell: '洛神果凍、洛神氣泡飲、炸甜不辣和薯球' },
+    { cls: '六年忠孝班', tone: 3, look: lk('curly', 'none', 'none', 2, 5, 2), flag: '六年級', name: '六六大順', kind: 'meal', trees: [5], game: 6, color: '#c85c9a',
+      items: [['麻辣咖哩', LATER], ['巴斯克', LATER], ['抹茶可可牛奶', LATER, '想喝']], sell: '麻辣咖哩、巴斯克和抹茶可可牛奶' },
+    { cls: '七年松班', tone: 0, look: lk('long', 'none', 'none', 0, 4, 0), flag: '七年級', name: 'Min Uvaz', kind: 'play', trees: [6], game: 'sling', color: '#1f8a8a',
+      items: [['射彈弓', LATER], ['古早味零食', LATER, '想吃'], ['烤棉花糖吐司', LATER, '想吃']], sell: '射彈弓、古早味零食和烤棉花糖吐司' },
+    { cls: '八年檜班', tone: 4, look: lk('short', 'capback', 'none', 0, 0, 3), flag: '八年級', name: '檜來買包', kind: 'craft', trees: [7], game: 'q8', color: '#3f6fb0',
+      items: [['飄帶', LATER], ['痛包', LATER], ['CD吊飾', LATER]], sell: '飄帶、痛包和 CD 吊飾' },
+    { cls: '九年柏班', tone: 1, look: lk('pony', 'none', 'none', 2, 3, 1), flag: '九年級', name: '九柏飲室', kind: 'drink', trees: [8], game: 'q7', color: '#a8743e',
+      items: [['洞洞樂', LATER, '想玩'], ['紅茶', '400ml $30／600ml $50'], ['冬瓜茶', '400ml $30／600ml $50']],
+      intro: ['今天有洞洞樂、紅茶和冬瓜茶。', '洞洞樂裡面有糖果、玩具和飲料兌換券。', '紅茶有無糖的，糖水可以自己斟酌加；紅茶和冬瓜茶都可以加牛奶，加 20 元。'] },
+    { cls: '十年土班', tone: 6, look: lk('buzz', 'cap', 'none', 0, 2, 2), flag: '十年級', name: '剛好Lum過', kind: 'bread', trees: [9], game: 'fire', color: '#5d5170',
+      items: [['雪花酥', LATER], ['焦糖厚片', LATER], ['投籃挑戰', LATER, '想玩']], sell: '雪花酥、焦糖厚片、解壓玩具，還有投籃挑戰' },
+  ];
+  // 名單若少了某一類大人攤，班級攤先借第一攤的外觀，不會畫不出來
+  for (const c of CLASS_DATA) if (!CATS[c.kind]) CATS[c.kind] = { ...CATS[ADULT[0].kind], short: KIND_SHORT_ALL[c.kind] || '攤位' };
+  const treeLine = c => c.trees.length > 1 ? `我們的樹是 ${c.trees.map(k => `${TREES[k][0]}（${TREES[k][1]}）`).join('和')}。`
+    : TREES[c.trees[0]][1] === '土地' ? `我們班的布農語名字是 ${TREES[c.trees[0]][0]}，意思是「土地」。` : `我們的樹是 ${TREES[c.trees[0]][0]}（${TREES[c.trees[0]][1]}）。`;
+  const CLASS = CLASS_DATA.map((c, i) => ({
+    ...CATS[c.kind], ...(TONES[c.tone] ? { aw: TONES[c.tone].aw, cloth: TONES[c.tone].cloth, dark: TONES[c.tone].dark } : {}), look: c.look, kind: c.kind, grade: i + 1, gkey: c.game, trees: c.trees, flag: c.flag, color: c.color, cls: c.cls,
+    id: `G${String(i + 1).padStart(2, '0')}`, name: c.name, owner: c.cls, role: c.cls, roleSet: c.cls,
+    status: 'go', dot: '#2e9e6b', statusText: c.cls, tip: `去給${c.cls}加油`,
+    hello: `歡迎來${c.cls}的攤位！`,
+    lines: [`歡迎來到「${c.name}」！我們是${c.cls}。`, treeLine(c), ...(c.intro || [`今天有${c.sell}。`]), `我們攤位有小遊戲「${GAME_TITLE[c.game]}」，按下面的按鈕來玩玩看！`, '市集當天歡迎來我們的攤位逛逛，給我們加油！'],
+    thanks: '謝謝你！市集當天記得來找我們喔！', action: ACTION_BY_KIND[c.kind] || '想去', items: c.items.map(([n, d, a]) => ({ n, d, a, c: 0 })) }));
   CLASS.forEach(s => { s.zone = 'class'; });
   const HALF = Math.ceil(ADULT.length / 2);
   ADULT.forEach((s, i) => { s.zone = i < HALF ? 'front' : 'back'; s.id = (i < HALF ? 'A' : 'B') + String(i < HALF ? i + 1 : i - HALF + 1).padStart(2, '0'); });
@@ -682,7 +720,7 @@ details.more > :not(summary) { margin-top: 8px; }
     hello: '歡迎來到 Manaskal！想知道這個名字的意思嗎？',
     lines: [
       'Manaskal 在布農語裡是開心、歡樂，也有大家相聚在一起的意思。歡迎大家來這裡相聚，一起開心！',
-      '市集沿著操場排開：一進來是一到六年級的班級攤，主舞台在市集中間，走到最後面是大草地音樂會。',
+      '市集沿著操場排開：一進來是國小到高中的班級攤，主舞台在市集中間，走到最後面是大草地音樂會。',
       '今天還有「萬物有靈藝術祭」靜態展，展區開放時間是 13:00–16:00，歡迎去逛逛。',
       '這是無菸、無塑的市集，記得帶自己的餐具和杯子來喔！',
       '街上的攤位佈置和位置都是遊戲設定，實際以現場為主，正式地圖市集前公布。',
@@ -894,15 +932,17 @@ details.more > :not(summary) { margin-top: 8px; }
   };
 
   const STATUS = { go: { label: '順暢', c: '#2e9e6b' }, hot: { label: '熱賣中', c: '#e8452f' }, low: { label: '快賣完', c: '#e9912b' }, queue: { label: '排隊中', c: '#c9342b' }, sold: { label: '完售', c: '#5a5468' } };
-  const STATUS_KEYS = Object.keys(STATUS);
+  // 燈箱可以選的狀態（「順暢」拿掉了）
+  const STATUS_KEYS = ['hot', 'low', 'queue', 'sold'];
+  // 只有一日攤主自己選了燈箱才掛；街上原本的班級攤、大人攤都不掛燈箱
+  const plateKey = st => st.mine && st.vendor && st.vendor.plate !== false && STATUS_KEYS.includes(st.vendor.status) ? st.vendor.status : '';
   const defaultStatus = st => st.status ? st.status : st.kind === 'bread' ? 'low' : st.kind === 'fried' ? 'queue' : st.kind === 'icecream' || st.kind === 'play' ? 'hot' : 'go';
-  const statusOf = st => (st.vendor && st.vendor.status) || defaultStatus(st);
-  // 邀請中的攤位燈箱寫「邀請中」，不顯示營業狀態
-  const plateOf = st => st.invite && !st.vendor ? { label: '邀請中', c: '#5a5468' } : STATUS[statusOf(st)];
   const PRESET_SLOGANS = ['現做現賣，錯過等明年！', '不買沒關係，來聊聊天！', '好吃又好玩，快來看看！', '歡迎光臨，慢慢逛喔！', '今天限量，先搶先贏！'];
   // 一日攤主「叫賣」那一步：每種攤位點一下就能放上去的東西，不用打字
   const QUICK_GOODS = { craft: ['手鍊', '鑰匙圈', '小卡片', '書籤'], fried: ['炸雞塊', '薯條', '烤玉米'], plant: ['小盆栽', '多肉植物', '種子包'], coffee: ['冰咖啡', '熱拿鐵', '奶茶'],
     bread: ['餅乾', '蛋糕', '布丁'], meal: ['飯糰', '炒麵', '湯圓'], drink: ['檸檬汁', '紅茶', '愛玉'], icecream: ['香草冰淇淋', '巧克力冰淇淋', '雪花冰'], hair: ['剪瀏海', '編辮子', '綁頭髮'], play: ['套圈圈', '丟沙包', '釣魚遊戲'] };
+  // 一日攤主快速商品裡，按鈕字跟攤位類別不合的
+  const QUICK_ACT = { 編辮子: '想試', 綁頭髮: '想試' };
   // 商品下面那行小字：有價格寫價格，有介紹寫介紹，都沒有就空白
   const goodMeta = x => [x.p != null ? `$${x.p}` : '', x.d || ''].filter(Boolean).join('・');
   const VIS_KEYS = ['grandma', 'uncle', 'photog', 'explorer', 'cat', 'hero', 'musician', 'bununW', 'bunun'], LOOK_KEYS = Object.keys(LOOKS), PROP_KEYS = Object.keys(PROPS);
@@ -2052,6 +2092,26 @@ details.more > :not(summary) { margin-top: 8px; }
       rr(102, y - 4, 18, 4, 2); fs('#8a5a3c', INK, 1.2); cup(111, y - 4, 6, 12, '#e9dcc4', '#7fa7b8');
       return;
     }
+    if (st.deco && st.deco.includes('paint')) {
+      // 邊畫邊話：左邊一本立著的節氣曆和一疊小誌，中間一罐色鉛筆，右邊攤開的畫本和調色盤，最右邊一疊書（看書區）
+      ctx.beginPath(); ctx.moveTo(-118, y); ctx.lineTo(-104, y - 34); ctx.lineTo(-90, y); ctx.closePath(); fs('#c9a15f', INK, 1.6);
+      ctx.beginPath(); ctx.moveTo(-112, y); ctx.lineTo(-98, y - 34); ctx.lineTo(-70, y - 34); ctx.lineTo(-84, y); ctx.closePath(); fs('#fffaf0', INK, 1.8);
+      label('節氣', -91, y - 24, `700 10px ${FACE}`, '#a93a15');
+      ctx.strokeStyle = 'rgba(29,26,54,.35)'; ctx.lineWidth = .9; for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) { ctx.strokeRect(-101 + c * 5 - r * 2.2, y - 16 + r * 6, 4, 4); }
+      [['#4fa7a0', 0], ['#e9b33b', -5], ['#c85c9a', -10]].forEach(([col, dy], k) => { rr(-66 + k, y - 7 + dy, 26, 7, 1.5); fs(col, INK, 1.3); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillRect(-62 + k, y - 5 + dy, 10, 2); });
+      ctx.lineCap = 'round'; ['#e85d2f', '#efc25a', '#4f9c5a', '#3f6fb0', '#c85c9a'].forEach((col, k) => { const px = -28 + k * 3.2, top = y - 30 - (k % 2) * 4; ctx.strokeStyle = INK; ctx.lineWidth = 3.6; ctx.beginPath(); ctx.moveTo(px, y - 12); ctx.lineTo(px + (k - 2) * 1.6, top); ctx.stroke(); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke(); });
+      rr(-34, y - 16, 20, 16, 3); fs('#6fa8c9', INK, 1.6); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fillRect(-30, y - 13, 3, 10);
+      // 攤開的畫本：左頁畫山和太陽，右頁是格線
+      ctx.beginPath(); ctx.moveTo(14, y - 2); ctx.lineTo(18, y - 22); ctx.lineTo(48, y - 24); ctx.lineTo(48, y - 2); ctx.closePath(); fs('#fffaf0', INK, 1.6);
+      ctx.beginPath(); ctx.moveTo(48, y - 2); ctx.lineTo(48, y - 24); ctx.lineTo(78, y - 22); ctx.lineTo(82, y - 2); ctx.closePath(); fs('#fffaf0', INK, 1.6);
+      ctx.fillStyle = '#4f9c5a'; ctx.beginPath(); ctx.moveTo(20, y - 5); ctx.lineTo(30, y - 16); ctx.lineTo(38, y - 9); ctx.lineTo(44, y - 14); ctx.lineTo(46, y - 5); ctx.closePath(); ctx.fill();
+      circle(40, y - 19, 3); ctx.fillStyle = '#efc25a'; ctx.fill();
+      ctx.strokeStyle = 'rgba(29,26,54,.25)'; ctx.lineWidth = 1; for (const ly of [-17, -12, -7]) { ctx.beginPath(); ctx.moveTo(53, y + ly); ctx.lineTo(76, y + ly + 1); ctx.stroke(); }
+      ctx.beginPath(); ctx.ellipse(62, y + 2, 14, 4, 0, 0, 6.2832); fs('#d9b57a', INK, 1.2);
+      [['#e85d2f', 54], ['#3f6fb0', 60], ['#efc25a', 66], ['#4f9c5a', 72]].forEach(([c, dx]) => { circle(dx, y + 1, 1.8); ctx.fillStyle = c; ctx.fill(); });
+      [['#7a5ab0', 0], ['#e0785a', -6], ['#1f8a8a', -12]].forEach(([col, dy]) => { rr(92, y - 6 + dy, 28, 6, 1.5); fs(col, INK, 1.3); ctx.fillStyle = '#fffaf0'; ctx.fillRect(117, y - 5 + dy, 2, 4); });
+      return;
+    }
     if (st.deco && st.deco.includes('starcake')) {
       // 梅你不行：左邊烤盤上一排現烤星星小蛋糕（原味、巧克力、抹茶），右邊一個小盤子放文玩：佛珠手串、小木雕、一個小葫蘆
       rr(-118, y - 6, 80, 6, 2); fs('#6c7088', INK, 1.6);
@@ -2428,6 +2488,7 @@ details.more > :not(summary) { margin-top: 8px; }
       for (let i = 0; i < 3; i++) {
         const jx = x0 + 9 + i * 16;
         if (st.deco && st.deco.includes('burger')) { rr(jx - 4, sy - 16, 8, 16, 2.5); fs(['#d9342f', '#efc25a', '#5a8a3c'][i], INK, 1.2); rr(jx - 1.5, sy - 20, 3, 5, 1); fs('#fff3d6', INK, .8); }
+        else if (st.deco && st.deco.includes('paint')) { [['#c85c9a', 14], ['#4fa7a0', 17], ['#efc25a', 12], ['#3f6fb0', 16], ['#e0785a', 13]].slice(0, 2).forEach(([col, h], k) => { rr(jx - 5 + k * 5, sy - h, 4.5, h, 1); fs(col, INK, 1); }); }
         else if (st.deco && st.deco.includes('wood')) { if (i === 1) { ctx.beginPath(); ctx.moveTo(jx - 7, sy - 8); ctx.quadraticCurveTo(jx - 6, sy, jx, sy); ctx.quadraticCurveTo(jx + 6, sy, jx + 7, sy - 8); ctx.closePath(); fs('#a8743e', INK, 1.2); } else { rr(jx - 5, sy - 10, 10, 10, 1.5); fs(i ? '#e8c99a' : '#c48f58', INK, 1.2); rr(jx - 3, sy - 15, 6, 5, 1); fs('#d9b07a', INK, 1); } }
         else if (st.deco && st.deco.includes('pottery')) { ctx.beginPath(); ctx.moveTo(jx - 6, sy - 12); ctx.lineTo(jx + 6, sy - 12); ctx.lineTo(jx + 5, sy); ctx.lineTo(jx - 5, sy); ctx.closePath(); fs(['#b8623a', '#7fa7b8', '#d9b07a'][i], INK, 1.3); ctx.beginPath(); ctx.ellipse(jx, sy - 12, 6, 1.6, 0, 0, 6.2832); fs('#3a2a24', INK, .8); }
         else if (st.deco && st.deco.includes('crochet')) { circle(jx, sy - 7, 6.5); fs(['#c85c9a', '#efc25a', '#4fa7a0'][i], INK, 1.3); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = .9; ctx.beginPath(); ctx.arc(jx, sy - 7, 3.5, -.6, 2.2); ctx.stroke(); }
@@ -2460,10 +2521,10 @@ details.more > :not(summary) { margin-top: 8px; }
   }
   // 班級攤：掛一面直式年級旗，招牌上一串三角小旗
   function drawGradeDeco(st, t) {
-    const c = GRADE_COLORS[st.grade - 1], sw = reduced ? 0 : Math.sin(t * 2.2 + st.grade) * 2;
+    const c = st.color || GRADE_COLORS[(st.grade - 1) % 6], sw = reduced ? 0 : Math.sin(t * 2.2 + st.grade) * 2;
     rr(-158, 196, 40, 4, 2); fs(WOOD, INK, 1.5);
     ctx.beginPath(); ctx.moveTo(-154, 200); ctx.lineTo(-122, 200); ctx.lineTo(-122 + sw, 300); ctx.lineTo(-138 + sw, 288); ctx.lineTo(-154 + sw, 300); ctx.closePath(); fs(c, INK, 2);
-    [GRADES[st.grade - 1], '年', '級'].forEach((ch, i) => label(ch, -138 + sw * (i + 1) / 4, 220 + i * 22, `700 18px ${FACE}`, '#fff'));
+    [...(st.flag || '班級攤')].slice(0, 3).forEach((ch, i) => label(ch, -138 + sw * (i + 1) / 4, 220 + i * 22, `700 18px ${FACE}`, '#fff'));
     ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(-96, 134); ctx.quadraticCurveTo(0, 146, 96, 134); ctx.stroke();
     for (let i = 0; i < 9; i++) {
       const f = (i + .5) / 9, x = -96 + 192 * f, y = 134 + 4 * f * (1 - f) * 6 + 1;
@@ -2532,17 +2593,19 @@ details.more > :not(summary) { margin-top: 8px; }
     ctx.strokeStyle = 'rgba(29,26,54,.35)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(-110, 198); ctx.lineTo(110, 198); ctx.stroke();
     drawDeco(st, t, 'awning');
     // sign board on top
-    rr(-96, 138, 192, 48, 7); fs(WOOD, INK, 2.5);
-    rr(-89, 145, 178, 34, 4); fs(mix('#3a2a24', '#6e4733', dayT)); ctx.strokeStyle = 'rgba(255,243,214,.35)'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.fillStyle = '#e9b33b'; for (const nx of [-90, 90]) { circle(nx, 151, 2.2); ctx.fill(); circle(nx, 173, 2.2); ctx.fill(); }
-    { const nm = nameOf(st); label(nm, 0, 163, `700 ${Math.min(26, Math.floor(168 / Math.max(1, [...nm].length)))}px ${FACE}`, PAPER); }
+    // 招牌：每一攤都用同樣大小的字（22px），照字實際的寬度量；名字長的招牌跟著加寬，最寬和雨棚一樣，還放不下才把字縮小
+    { const nm = nameOf(st); ctx.font = `700 22px ${FACE}`; const tw = ctx.measureText(nm).width, hw = clamp(tw / 2 + 18, 96, 122), fz = tw > (hw - 14) * 2 ? Math.floor(22 * (hw - 14) * 2 / tw) : 22;
+      rr(-hw, 138, hw * 2, 48, 7); fs(WOOD, INK, 2.5);
+      rr(-hw + 7, 145, hw * 2 - 14, 34, 4); fs(mix('#3a2a24', '#6e4733', dayT)); ctx.strokeStyle = 'rgba(255,243,214,.35)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = '#e9b33b'; for (const nx of [-hw + 6, hw - 6]) { circle(nx, 151, 2.2); ctx.fill(); circle(nx, 173, 2.2); ctx.fill(); }
+      label(nm, 0, 163, `700 ${fz}px ${FACE}`, PAPER); }
     if (st.grade) drawGradeDeco(st, t);
     if (decoHas(st, 'signplush')) { plush(-108, 182, .78, 'bunny'); plush(108, 182, .78, 'bear'); }
     const sway = reduced ? 0 : Math.sin(t * 1.6 + st.x) * .05;
-    if (st.vendor && st.vendor.plate === false) { ctx.restore(); return; }
+    const key = plateKey(st); if (!key) { ctx.restore(); return; }
     ctx.save(); ctx.translate(82, 228); ctx.rotate(sway);
     ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(-15, 22); ctx.lineTo(0, 8); ctx.lineTo(15, 22); ctx.stroke();
-    const key = statusOf(st), info = st.mine && !st.vendor ? { label: '等你開', c: '#5a5468' } : plateOf(st), tall = key === 'queue' && st.kind === 'fried', pw = key === 'go' || key === 'sold' ? 58 : 68, ph = tall ? 44 : 29;
+    const info = STATUS[key], tall = key === 'queue' && st.kind === 'fried', pw = key === 'sold' ? 58 : 68, ph = tall ? 44 : 29;
     const lit = reduced ? 1 : .9 + .1 * Math.sin(t * 7 + st.x);
     glow(0, 21 + ph / 2, pw * .95, ph * 1.2, `rgba(255,235,170,${.7 * lit})`);
     rr(-pw / 2, 21, pw, ph, 6); fs('#26233f', INK, 2);
@@ -2728,12 +2791,13 @@ details.more > :not(summary) { margin-top: 8px; }
         const g = document.createElement('span'); g.className = 'gone'; g.textContent = '已完售'; li.append(g);
       } else if (SHOPS.includes(st)) {
         // 攤位商品：按愛心記下「想去」，存在這台裝置，護照和找攤位會標出來
-        const b = document.createElement('button'), key = heartKey(st, item), act = (st === MINE ? ACTION_BY_KIND[st.kind] : st.action) || ACTION_BY_KIND[st.kind] || '想去'; b.className = 'want';
+        const b = document.createElement('button'), key = heartKey(st, item), act = item.a || (st === MINE ? QUICK_ACT[item.n] || ACTION_BY_KIND[st.kind] : st.action) || ACTION_BY_KIND[st.kind] || '想去'; b.className = 'want';
         const paint = () => { const on = hearts.has(key); b.textContent = `${on ? '♥' : '♡'} ${act}`; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', `${on ? '已經按了' : ''}${act}：${item.n}`); };
         paint();
         b.onclick = () => { const on = !hearts.has(key); on ? hearts.add(key) : hearts.delete(key); saveHearts(); paint(); if (on) { extraLine = true; speak(st.thanks); } };
         li.append(b);
-      } else {
+      } else if (item.start != null || item.group) {
+        // 節目：有時間的才能按提醒
         const b = document.createElement('button'); b.className = 'want';
         const paint = () => { b.textContent = `${item.on ? (st.actionOn || '已想買') : st.action} ${item.c}`; b.setAttribute('aria-pressed', item.on ? 'true' : 'false'); };
         paint();
@@ -2754,15 +2818,14 @@ details.more > :not(summary) { margin-top: 8px; }
     activeLines = v ? [`我是${ownerName}。${v.slogan || ''}`, ...(own ? introLines : st.mine ? ['歡迎光臨，慢慢看喔！'] : st.lines.slice(1)), ...v.items.map(x => `今天主打「${x.n}」，${x.d || (x.p != null ? `只要 ${x.p} 元` : '歡迎來看看！')}`)] : st.lines;
     $('ownTools').hidden = !canVendor || !vendorSession || STALLS.indexOf(st) < 0 || STALLS.indexOf(st) !== myStall;
     $('shout').hidden = !(v && v.slogan);
-    if (!$('ownTools').hidden && v) renderStatusRow(st); else $('statusRow').textContent = '';
     $('whoName').textContent = ownerName;
     $('whoStall').textContent = `${nameOf(st)}・${own && st.roleSet ? st.roleSet : st.role}`;
     renderGoods(st);
     // 三年級固定套圈圈，其他年級各有自己的小遊戲；跟品項無關，品項確定後也一直都在
-    $('ringPlay').hidden = !(st.grade === 3 || (st.kind === 'play' && !st.mine && !st.grade)); stamp(st);
-    $('gamePlay').hidden = !(st.grade && st.grade !== 3); if (st.grade && st.grade !== 3) $('gamePlayText').textContent = `玩一局「${GAME_TITLES[st.grade - 1]}」`;
+    $('ringPlay').hidden = !(st.gkey === 'ring' || (st.kind === 'play' && !st.mine && !st.grade)); stamp(st);
+    const gk = st.grade && st.gkey !== 'ring' ? st.gkey : null; $('gamePlay').hidden = !gk; if (gk) $('gamePlayText').textContent = `玩一局「${GAME_TITLE[gk]}」`;
     $('mineOpen').hidden = !(st === MINE && !v); $('mineShare').hidden = !(st === MINE && v);
-    if (st === MINE && v) { $('ownTools').hidden = false; renderStatusRow(st); }
+    if (st === MINE && v) $('ownTools').hidden = false;
     panel.hidden = false; bottom.hidden = true; brand.hidden = true;
     panel.scrollTop = 0;
     measureZoom();
@@ -2787,7 +2850,7 @@ details.more > :not(summary) { margin-top: 8px; }
   // 路線列改成分區：攤位變多也不會擠爆
   const ZONES = [
     // 手機上按鈕太多會太小：入口、學校收進「找攤位」，場地併到節目單，公約收進「功能」
-    { key: 'class', short: '班級攤', label: '班級攤（一到六年級）', to: CLASS[0], dot: '#e9b33b' },
+    { key: 'class', short: '班級攤', label: '班級攤（國小到高中）', to: CLASS[0], dot: '#e9b33b' },
     { key: 'show' },
   ];
   const zoneBtn = { show: showBtn };
@@ -2860,6 +2923,7 @@ details.more > :not(summary) { margin-top: 8px; }
         const extra = parts.filter(s => s !== timeTxt).join('・');
         d.append(tm, nm);
         if (extra) { const ex = document.createElement('span'); ex.className = 'note'; ex.textContent = extra; d.append(ex); }
+        if (it.start == null) { li.append(d); ul.append(li); continue; }
         const b = document.createElement('button'); b.className = 'want';
         const paint = () => { b.textContent = it.on ? '已提醒' : '提醒我'; b.setAttribute('aria-pressed', it.on ? 'true' : 'false'); b.setAttribute('aria-label', `${it.on ? '已提醒' : '提醒我'}：${it.n}`); };
         paint();
@@ -2879,7 +2943,7 @@ details.more > :not(summary) { margin-top: 8px; }
   // 手作・文創：買得到的手作商品；生活體驗：現場動手做、畫畫、種植栽、剪髮
   const CAT_LABEL = { eat: '吃的', drink: '喝的・冰品', craft: '手作・文創', life: '生活體驗' };
   const catOf = s => s.cat || (s.short === '社區' ? 'life' : CAT_OF[s.kind]);
-  const FINDER_GROUPS = [[['class'], '班級攤', '一到六年級'], [['front', 'back'], '市集攤位', ''], [['intro', 'info', 'show'], '入口、學校和舞台', '']];
+  const FINDER_GROUPS = [[['class'], '班級攤', '國小到高中'], [['front', 'back'], '市集攤位', ''], [['intro', 'info', 'show'], '入口、學校和舞台', '']];
   function renderFinder() {
     const cats = $('finderCats'); cats.textContent = '';
     const kinds = Object.keys(CAT_LABEL).filter(k => STALLS.some(s => catOf(s) === k));
@@ -2896,11 +2960,11 @@ details.more > :not(summary) { margin-top: 8px; }
       if (sub) { const sm = document.createElement('small'); sm.textContent = sub; h.append(sm); }
       const grid = document.createElement('div'); grid.className = 'flist';
       for (const s of rows) {
-        const stall = STALLS.includes(s), info = stall ? plateOf(s) : null;
+        const stall = STALLS.includes(s);
         const b = document.createElement('button'), dot = document.createElement('span'), txt = document.createElement('div');
-        dot.className = 'lotdot'; dot.style.background = info ? info.c : s.dot;
+        dot.className = 'lotdot'; dot.style.background = s.dot;
         const nm = document.createElement('b'); nm.textContent = s === INTRO ? '市集入口' : nameOf(s);
-        const meta = document.createElement('span'); meta.textContent = stall ? `${s.id}・${s.short}・${info.label}${hearted(s) ? '・♥ 想去' : ''}` : s === STAGE ? '市集中間・今日節目' : s === LAWN ? `市集最後面・${s.role}` : s.statusText || s.role;
+        const meta = document.createElement('span'); meta.textContent = stall ? `${s.id}・${s.short}${hearted(s) ? '・♥ 想去' : ''}` : s === STAGE ? '市集中間・今日節目' : s === LAWN ? `市集最後面・${s.role}` : s.statusText || s.role;
         txt.append(nm, meta); b.append(dot, txt);
         b.setAttribute('aria-label', `走到${nameOf(s)}，${meta.textContent}`);
         b.onclick = () => { closeFinder(); walkTo(s); };
@@ -2965,7 +3029,7 @@ details.more > :not(summary) { margin-top: 8px; }
       name: cleanName(p.name), title: strip(p.title, 8), intro: strip(p.intro, 120), kind: typeof p.kind === 'string' && CATS[p.kind] ? p.kind : '', tone: Number.isInteger(p.tone) && p.tone >= 0 && p.tone < TONES.length ? p.tone : -1, look: LOOK_KEYS.includes(p.look) ? p.look : LOOK_KEYS[0], ...(lp => ({ hairStyle: HAIR_KEYS.includes(p.hairStyle) ? p.hairStyle : lp.hairStyle, hat: HAT_KEYS.includes(p.hat) ? p.hat : lp.hat, face: FACE_KEYS.includes(p.face) ? p.face : lp.face, hairC: Number.isInteger(p.hairC) && p.hairC >= 0 && p.hairC < HAIR_COLORS.length ? p.hairC : lp.hairC }))(lookParts(p.look)),
       c: num(p.c, COLORS.length), s: num(p.s, SKINS.length),
       props: Array.isArray(p.props) ? p.props.filter(k => PROP_KEYS.includes(k)) : [],
-      slogan: strip(p.slogan, 20), plate: p.plate !== false, status: STATUS_KEYS.includes(p.status) ? p.status : '',
+      slogan: strip(p.slogan, 20), plate: p.plate !== false && STATUS_KEYS.includes(p.status), status: STATUS_KEYS.includes(p.status) ? p.status : '',
       items: (Array.isArray(p.items) ? p.items : []).slice(0, MAX_ITEMS).map(x => ({ n: strip(x && x.n, 12), p: x && x.p != null && x.p !== '' && Number.isFinite(Number(x.p)) ? Math.max(0, Math.floor(Number(x.p))) : null, d: strip(x && x.d, 40) })).filter(x => x.n),
     };
   }
@@ -2977,7 +3041,9 @@ details.more > :not(summary) { margin-top: 8px; }
   try {
     const raw = localStorage.getItem(STORE); if (raw) me = cleanAv(JSON.parse(raw));
     const loadAll = (raw, toIdx) => { const o = JSON.parse(raw); for (const k of Object.keys(o)) { const i = toIdx(k), c = cleanCfg(o[k]); if (i >= 0 && c) applyCfg(i, c); } };
-    { const mn = localStorage.getItem(MINE_SHOP_STORE); if (mn) { const c = cleanCfg(JSON.parse(mn)); if (c) setMine(c, true); } }
+    { const mn = localStorage.getItem(MINE_SHOP_STORE); if (mn) { const c = cleanCfg(JSON.parse(mn));
+      // 舊版開張時自動用逛街的名字取攤名（例如「ㄘㄧ的小攤」），換成新的預設「我的小攤」；自己取的攤名不會動
+      if (c && c.title === strip(`${c.name || '我'}的小攤`, 8) && c.title !== '我的小攤') { c.title = '我的小攤'; setMine(c); } else if (c) setMine(c, true); } }
     const st2 = localStorage.getItem(STALL_STORE), st1 = localStorage.getItem(OLD_STALL_STORE);
     if (st2) loadAll(st2, idxOf); else if (st1) loadAll(st1, legacyIdx);
     const m2 = localStorage.getItem(MINE_STORE), m1 = localStorage.getItem(OLD_MINE_STORE);
@@ -3006,7 +3072,7 @@ details.more > :not(summary) { margin-top: 8px; }
     c.fillStyle = g; c.fillRect(0, 0, cv.width, cv.height);
     c.setTransform(k, 0, 0, k, cv.width / 2 - st.x * k, -72 * k);
     // 一日攤主還沒取招牌時，預覽先顯示開張後會用的「○○的小攤」
-    const temp = { ...st, vendor: mineMode && !vdraft.title && me ? { ...vdraft, title: strip(`${me.n}的小攤`, 8) } : vdraft, near: 1 };
+    const temp = { ...st, vendor: mineMode && !vdraft.title && me ? { ...vdraft, title: '我的小攤' } : vdraft, near: 1 };
     drawStall(temp, sceneT);
     if (vdraft.slogan) bubble(st.x, 138, vdraft.slogan, 1, 16);
     ctx = saved;
@@ -3102,7 +3168,7 @@ details.more > :not(summary) { margin-top: 8px; }
     lookGrid($('faces'), FACES, 'face', k => ({ ...vdraft, hat: 'none', face: k }));  // 配件小圖不戴帽子，才看得清楚
     // 燈箱：五種狀態，或最後一個「不用燈箱」
     const sc = $('statusChips'); sc.textContent = '';
-    const curStatus = vdraft.plate === false ? 'none' : vdraft.status || defaultStatus(studioBase());
+    const curStatus = vdraft.plate === false || !vdraft.status ? 'none' : vdraft.status;
     [...STATUS_KEYS, 'none'].forEach(key => {
       const b = document.createElement('button'), on = curStatus === key;
       b.textContent = key === 'none' ? '不用燈箱' : STATUS[key].label; b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -3170,8 +3236,7 @@ details.more > :not(summary) { margin-top: 8px; }
     $('ownerName').value = vdraft.name;
     // 一日攤主不用另外取名字，直接用逛街時取的名字
     $('ownerName').parentElement.hidden = mineMode;
-    // 一日攤主不用選燈箱（太抽象），預設「順暢」，開張後在自己的攤位裡還能換
-    $('statusChips').parentElement.hidden = mineMode;
+    // 燈箱：一日攤主在這裡選（熱賣中、快賣完、排隊中、完售），預設不用燈箱；開張後走進攤位不能再隨時換
     $('introMore').open = !!vdraft.intro; $('goodMore').open = false;
     $('stallTitle').value = vdraft.title;
     $('stallIntro').value = vdraft.intro || '';
@@ -3264,25 +3329,6 @@ details.more > :not(summary) { margin-top: 8px; }
     myStall = i; applyCfg(i, cfg);
     return persist(i, cfg);
   }
-  function renderStatusRow(st) {
-    const row = $('statusRow'); row.textContent = '';
-    const tag = document.createElement('span'); tag.textContent = '燈箱'; row.append(tag);
-    const noPlate = st.vendor && st.vendor.plate === false;
-    [...STATUS_KEYS, 'none'].forEach(key => {
-      const b = document.createElement('button'), on = key === 'none' ? noPlate : !noPlate && statusOf(st) === key, text = key === 'none' ? '不用燈箱' : STATUS[key].label;
-      b.textContent = text; b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (on) b.style.background = key === 'none' ? INK : STATUS[key].c;
-      const set = cfg => { if (key === 'none') cfg.plate = false; else { cfg.plate = true; cfg.status = key; } };
-      b.onclick = () => {
-        if (st === MINE) { set(st.vendor); setMine(st.vendor); renderStatusRow(st); showCast(`${nameOf(st)}：${text}`, '燈箱更新'); return; }
-        if (!canVendor || !vendorSession) return;
-        const i = STALLS.indexOf(st), cfg = st.vendor; set(cfg);
-        applyCfg(i, cfg); renderStatusRow(st); persist(i, cfg);
-        showCast(`${nameOf(st)}：${text}`, '燈箱更新');
-      };
-      row.append(b);
-    });
-  }
   $('go').onclick = async () => {
     if (mode === 'v') {
       me = cleanAv({ ...draft, n: $('nick').value });
@@ -3299,7 +3345,7 @@ details.more > :not(summary) { margin-top: 8px; }
       if (!me) { me = { r: 'v', a: 'cat', c: 0, s: 0, n: '逛街的人' }; try { localStorage.setItem(STORE, JSON.stringify(me)); } catch (e) {} }
       const cfg = cleanCfg(vdraft); if (!CATS[cfg.kind]) cfg.kind = MINE.kind;
       cfg.name = cleanName(me.n);
-      if (!cfg.title) cfg.title = strip(`${cfg.name || '我'}的小攤`, 8);
+      if (!cfg.title) cfg.title = '我的小攤';
       mineDraft = null; setMine(cfg); closePicker(); buildMenu();
       cam = lastCam = MINE.x; travelled = 99; openStop(MINE);
       showCast('你的攤位開張了！只有你看得到，可以隨時回來改。', '一日攤主');
@@ -3391,14 +3437,13 @@ details.more > :not(summary) { margin-top: 8px; }
   function showLot(fresh) {
     const n = lotState.draws.length, pick = lotState.draws[n - 1], left = LOT_MAX - n;
     const st = STALLS[lotIdx(pick.s)] || STALLS[0]; lotStall = st;
-    const info = plateOf(st) || {};
     $('lotKick').textContent = fresh ? KICKS[n - 1] : '今天的 3 次機會都用完囉，這是你最後抽到的一攤：';
     $('lotNo').textContent = `第 ${n} 抽・共 ${LOT_MAX} 抽`;
     $('lotLuck').textContent = LOTS[pick.l];
     $('lotLine').textContent = LOT_LINES[pick.m];
     $('lotName').textContent = nameOf(st);
-    $('lotMeta').textContent = `${st.short}攤・${info.label || st.statusText || ''}`;
-    $('lotDot').style.background = info.c || st.dot;
+    $('lotMeta').textContent = `${st.short}攤`;
+    $('lotDot').style.background = st.dot;
     $('lotTip').textContent = `${st.tip || LOT_TIPS[st.kind]}！`;
     $('lotNote').textContent = left > 0 ? `每人每天可以抽 ${LOT_MAX} 次，今天還剩 ${left} 次。` : '明天半夜 12 點過後，又可以再抽 3 次。';
     paintDraw();
@@ -3427,24 +3472,6 @@ details.more > :not(summary) { margin-top: 8px; }
   // 網站上線的網址，會印在一日攤主卡上；換網址時只要改這一行
   const SITE_URL = 'manaskal12.github.io';
   const MARKET = { date: '2027-01-09', day: '1/9（六）', when: '1/9（六）13:00 開始', place: `${INFO.owner}操場` };
-  // 樹的介紹是示範文字，順序對應一到六年級，正式版請老師確認
-  const TREE_NOTES = [
-    '果皮搓一搓會起泡，以前的人拿來洗手、洗衣服。',
-    '樹皮的纖維很強韌，可以做繩子和紙；葉子是鹿和羊愛吃的。',
-    '葉子像手掌，秋冬會變紅；樹幹常被拿來種香菇。',
-    '會結戴著小帽子的橡實，是松鼠和山豬愛吃的果實。',
-    '果實外面有一層鹹鹹的結晶，以前在山上可以當鹽用。',
-    '長得很快，常是崩塌地上最先長出來的樹，能讓土地變肥。',
-  ];
-  // 分享卡上「今天適合你的樹」配的一句話，順序同上，也是示範文字
-  const TREE_LUCK = [
-    '清清爽爽，煩惱洗光光',
-    '韌性十足，什麼都難不倒你',
-    '熱情滿滿，走到哪紅到哪',
-    '穩穩的，把好東西分給大家',
-    '有你在，事情就有滋味',
-    '衝第一個，帶大家往前走',
-  ];
   const STAMP_STORE = 'market-stamps-v1', RING_STORE = 'market-ring-v1', HEART_STORE = 'market-hearts-v1';
   // 想去：記的是「攤位編號|商品名稱」，攤位順序調整也不會指錯
   const hearts = new Set();
@@ -3459,7 +3486,7 @@ details.more > :not(summary) { margin-top: 8px; }
     if (Array.isArray(a)) for (const id of a) if (idxOf(id) >= 0) stamps.add(id);
     ringBest = Math.max(0, Math.floor(Number(localStorage.getItem(RING_STORE)) || 0));
   } catch (e) {}
-  const treeCount = () => CLASS.filter(s => stamps.has(s.id)).length;
+  const treeCount = () => TREES.filter((_, k) => CLASS.some(s => s.trees.includes(k) && stamps.has(s.id))).length;
   function countdownText() {
     if (!MARKET.date) return '';
     const d = Math.ceil((Date.parse(`${MARKET.date}T00:00:00+08:00`) - Date.now()) / 864e5);
@@ -3476,10 +3503,11 @@ details.more > :not(summary) { margin-top: 8px; }
     stamps.add(st.id);
     try { localStorage.setItem(STAMP_STORE, JSON.stringify([...stamps])); } catch (e) {}
     paintPass();
-    const n = stamps.size, N = STALLS.length, tree = st.grade ? CLASS_NAMES[st.grade - 1] : null;
+    const n = stamps.size, N = STALLS.length, tr = st.trees ? st.trees.map(k => TREES[k]) : null;
+    const tree = tr ? [tr.map(x => x[0]).join('、'), tr.map(x => x[1]).join('、')] : null;
     const pop = $('stampPop'); pop.textContent = tree ? tree[1] : nameOf(st); pop.hidden = true; void pop.offsetWidth; pop.hidden = false;
     clearTimeout(popTimer); popTimer = setTimeout(() => { pop.hidden = true; }, 1500);
-    showCast(n === N ? `全部 ${N} 攤都蓋到章了！你是市集達人，去「試手氣」做一張分享卡吧。` : tree ? `認識了一棵樹：${tree[0]}（${tree[1]}）！護照 ${n}/${N}` : `蓋到「${nameOf(st)}」的章！護照 ${n}/${N}`, '集章護照');
+    showCast(n === N ? `全部 ${N} 攤都蓋到章了！你是市集達人，去「試手氣」做一張分享卡吧。` : tree ? `認識了布農語：${tr.map(x => `${x[0]}（${x[1]}）`).join('、')}！護照 ${n}/${N}` : `蓋到「${nameOf(st)}」的章！護照 ${n}/${N}`, '集章護照');
   }
   let passOpen = false;
   function renderPass() {
@@ -3487,12 +3515,13 @@ details.more > :not(summary) { margin-top: 8px; }
     $('passLead').textContent = `${MARKET.date ? (cd ? `市集 ${MARKET.when || ''}，${cd}。` : '') : '市集日期即將公布。'}走進攤位就會蓋章，已經蓋了 ${n} / ${N} 攤${n === N ? '，全部集滿！' : '。'}`;
     $('passFill').style.width = `${Math.round(n / N * 100)}%`;
     const trees = $('passTrees'); trees.textContent = '';
-    CLASS.forEach((st, i) => {
-      const on = stamps.has(st.id), b = document.createElement('button'), nm = document.createElement('b'), zh = document.createElement('em'), tx = document.createElement('span');
-      b.style.setProperty('--c', GRADE_COLORS[i]); if (!on) b.className = 'locked';
-      nm.textContent = on ? CLASS_NAMES[i][0] : '？？？';
-      zh.textContent = on ? `${CLASS_NAMES[i][1]}・${GRADES[i]}年級` : `${GRADES[i]}年級的樹`;
-      tx.textContent = on ? TREE_NOTES[i] : '走進這個年級的攤位，就能認識這棵樹。';
+    TREES.forEach((tree, k) => {
+      const st = CLASS.find(s => s.trees.includes(k)); if (!st) return;
+      const on = CLASS.some(s => s.trees.includes(k) && stamps.has(s.id)), b = document.createElement('button'), nm = document.createElement('b'), zh = document.createElement('em'), tx = document.createElement('span');
+      b.style.setProperty('--c', st.color); if (!on) b.className = 'locked';
+      nm.textContent = on ? tree[0] : '？？？';
+      zh.textContent = on ? `${tree[1]}・${tree[4]}` : `${tree[4]}的布農語名字`;
+      tx.textContent = on ? tree[2] : '走進這個班級的攤位，就能認識它。';
       b.append(nm, zh, tx); b.onclick = () => passGo(st);
       if (hearted(st)) { const hm = document.createElement('span'); hm.className = 'heartmark'; hm.textContent = '♥'; hm.setAttribute('aria-hidden', 'true'); b.append(hm); }
       trees.append(b);
@@ -3540,8 +3569,142 @@ details.more > :not(summary) { margin-top: 8px; }
     acorn: (x, y) => acornAt(x, y + 2, 1.15),
     millet: (x, y) => { gx.strokeStyle = '#7d9a4a'; gx.lineWidth = 2.4; gx.lineCap = 'round'; gx.beginPath(); gx.moveTo(x - 6, y + 22); gx.quadraticCurveTo(x - 6, y - 14, x + 6, y - 18); gx.stroke(); gx.strokeStyle = INK; gx.lineWidth = 9; gx.beginPath(); gx.moveTo(x + 4, y - 18); gx.quadraticCurveTo(x + 18, y - 10, x + 14, y + 12); gx.stroke(); gx.strokeStyle = '#e9b53f'; gx.lineWidth = 6.5; gx.stroke(); },
   };
+  // 自動換行的文字（中文逐字斷行），回傳行數
+  const gWrap = (text, x, y, maxW, lh, size, col) => {
+    gx.font = `700 ${size}px ${UI}`; gx.fillStyle = col; gx.textAlign = 'center'; gx.textBaseline = 'middle';
+    const lines = []; let cur = ''; for (const ch of text) { if (gx.measureText(cur + ch).width > maxW && cur && !'，。！？、；：」）'.includes(ch)) { lines.push(cur); cur = ch; } else cur += ch; } if (cur) lines.push(cur);
+    const y0 = y - (lines.length - 1) * lh / 2; lines.forEach((l, i) => gx.fillText(l, x, y0 + i * lh)); return lines.length;
+  };
+  const gShuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // 小人：身體、頭，elder 是長輩（白頭巾）
+  const gPerson = (x, y, body, k, elder) => {
+    gx.save(); gx.translate(x, y); gx.scale(k || 1, k || 1);
+    gx.fillStyle = 'rgba(0,0,0,.18)'; gx.beginPath(); gx.ellipse(0, 2, 10, 3, 0, 0, 6.2832); gx.fill();
+    gRR(-8, -26, 16, 26, 5); gFill(body, INK, 1.6); gCircle(0, -33, 8); gFill('#c98a5a', INK, 1.6);
+    if (elder) { gx.fillStyle = '#efe9dc'; gx.beginPath(); gx.arc(0, -35, 8.4, Math.PI, 0); gx.fill(); gx.strokeStyle = INK; gx.lineWidth = 1.2; gx.stroke(); }
+    gx.restore();
+  };
+  // ---------- 九年級 無塑是非快答：[題目, 1 = 對（○）／0 = 不對（✕）]
+  const TF = [
+    ['自己帶環保杯，可以少用一次性的杯子。', 1],
+    ['塑膠袋丟在大自然裡，要很久很久才會分解。', 1],
+    ['不鏽鋼吸管洗乾淨，可以一直重複使用。', 1],
+    ['海龜可能會把塑膠袋當成水母吃下去。', 1],
+    ['微塑膠小到看不見，可能跑進水和食物裡。', 1],
+    ['自己帶購物袋，就能少用塑膠袋。', 1],
+    ['出門帶水壺，就不用買瓶裝水。', 1],
+    ['來 Manaskal 市集，可以帶自己的碗筷裝食物。', 1],
+    ['山上亂丟的垃圾，可能順著河流流到海裡。', 1],
+    ['撿起路邊的塑膠垃圾，可以保護土地和河流。', 1],
+    ['塑膠袋埋在土裡，幾天就會變成肥料。', 0],
+    ['免洗湯匙用一次就丟，是最環保的選擇。', 0],
+    ['買飲料時多拿幾根吸管，比較環保。', 0],
+    ['塑膠吸管丟進海裡，很快就會消失。', 0],
+    ['微塑膠只在海裡，不會跑進我們吃的東西。', 0],
+    ['Manaskal 市集的攤位會提供免洗餐具。', 0],
+    ['環保杯用一次就要丟掉。', 0],
+    ['一次性塑膠用完丟掉，就不會影響地球。', 0],
+  ];
+  function tfNext(g) { if (!g.bag.length) { g.bag = gShuffle(TF.map((_, i) => i)); if (g.bag[g.bag.length - 1] === g.qi) g.bag.unshift(g.bag.pop()); } g.qi = g.bag.pop(); }
+  // ---------- 八年級 垃圾分類快手：只用各縣市分類都一樣的東西。b：0 一般垃圾、1 資源回收、2 廚餘
+  const BINS = [['一般垃圾', '#6c7088'], ['資源回收', '#3f6fb0'], ['廚餘', '#4f9c5a']];
+  const TRASH = [
+    { n: '寶特瓶', b: 1, d: () => { gRR(-8, -16, 16, 32, 6); gFill('rgba(200,230,245,.95)', INK, 1.8); gRR(-4, -22, 8, 7, 2); gFill('#3f6fb0', INK, 1.4); gx.fillStyle = '#e85d2f'; gx.fillRect(-7, -4, 14, 7); } },
+    { n: '鋁罐', b: 1, d: () => { gRR(-10, -15, 20, 30, 4); gFill('#d8dadf', INK, 1.8); gx.fillStyle = '#d9432f'; gx.fillRect(-9, -7, 18, 12); gx.beginPath(); gx.ellipse(0, -15, 10, 3, 0, 0, 6.2832); gFill('#b9bcc4', INK, 1.2); } },
+    { n: '玻璃瓶', b: 1, d: () => { gx.beginPath(); gx.moveTo(-4, -22); gx.lineTo(4, -22); gx.lineTo(4, -10); gx.quadraticCurveTo(10, -6, 10, 0); gx.lineTo(10, 16); gx.lineTo(-10, 16); gx.lineTo(-10, 0); gx.quadraticCurveTo(-10, -6, -4, -10); gx.closePath(); gFill('#5aa86a', INK, 1.8); gx.fillStyle = 'rgba(255,255,255,.45)'; gx.fillRect(-6, 0, 3, 12); } },
+    { n: '紙箱', b: 1, d: () => { gRR(-17, -12, 34, 26, 2); gFill('#c9944f', INK, 1.8); gx.fillStyle = '#e9c98a'; gx.fillRect(-4, -11, 8, 24); gx.strokeStyle = INK; gx.lineWidth = 1.2; gx.beginPath(); gx.moveTo(-17, -4); gx.lineTo(17, -4); gx.stroke(); } },
+    { n: '鋁箔包', b: 1, d: () => { gRR(-10, -14, 20, 30, 2); gFill('#f4efe4', INK, 1.8); gx.fillStyle = '#efc25a'; gx.fillRect(-9, -2, 18, 10); gx.strokeStyle = INK; gx.lineWidth = 2.4; gx.lineCap = 'round'; gx.beginPath(); gx.moveTo(4, -14); gx.lineTo(8, -24); gx.stroke(); } },
+    { n: '香蕉皮', b: 2, d: () => { for (const a of [-.75, 0, .75]) { gx.save(); gx.translate(0, -6); gx.rotate(a); gx.beginPath(); gx.ellipse(0, 11, 5, 13, 0, 0, 6.2832); gFill('#f2cf3a', INK, 1.5); gx.restore(); } gRR(-3, -14, 6, 9, 2); gFill('#8a6a3a', INK, 1.2); } },
+    { n: '吃剩的飯菜', b: 2, d: () => { gx.beginPath(); gx.moveTo(-18, -4); gx.quadraticCurveTo(-16, 14, 0, 14); gx.quadraticCurveTo(16, 14, 18, -4); gx.closePath(); gFill('#f4efe4', INK, 1.8); gx.beginPath(); gx.ellipse(0, -4, 16, 7, 0, Math.PI, 0); gFill('#fffaf0', INK, 1.2); gx.fillStyle = '#5aa85d'; gx.fillRect(2, -9, 7, 4); gx.fillStyle = '#c9744a'; gx.fillRect(-8, -8, 6, 4); } },
+    { n: '茶葉渣', b: 2, d: () => { gx.beginPath(); gx.ellipse(0, 8, 18, 5, 0, 0, 6.2832); gFill('#f4efe4', INK, 1.6); gx.fillStyle = '#5a6a2a'; for (const [dx, dy] of [[-8, 2], [-3, -1], [2, 1], [7, 3], [-5, 5], [4, 5], [0, -3], [9, 0], [-10, 6]]) { gx.beginPath(); gx.ellipse(dx, dy, 3, 1.6, dx * .1, 0, 6.2832); gx.fill(); } } },
+    { n: '菜葉', b: 2, d: () => { gx.beginPath(); gx.moveTo(0, 16); gx.quadraticCurveTo(-20, 0, -4, -18); gx.quadraticCurveTo(18, -10, 0, 16); gx.closePath(); gFill('#7fbf5a', INK, 1.6); gx.strokeStyle = '#4f8a3a'; gx.lineWidth = 1.4; gx.beginPath(); gx.moveTo(0, 16); gx.quadraticCurveTo(-2, 0, -3, -14); gx.stroke(); } },
+    { n: '用過的衛生紙', b: 0, d: () => { gx.beginPath(); for (let k = 0; k < 10; k++) { const a = k / 10 * 6.2832, r = k % 2 ? 11 : 15; gx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } gx.closePath(); gFill('#fbf8ef', INK, 1.6); gx.strokeStyle = 'rgba(29,26,54,.3)'; gx.lineWidth = 1; gx.beginPath(); gx.moveTo(-6, -3); gx.lineTo(4, 2); gx.moveTo(-2, 6); gx.lineTo(6, -5); gx.stroke(); } },
+    { n: '免洗筷', b: 0, d: () => { for (const d of [-3, 3]) { gx.save(); gx.translate(d, 0); gx.rotate(d * .04); gRR(-2, -20, 4, 40, 1.5); gFill('#e3c890', INK, 1.2); gx.restore(); } } },
+    { n: '用過的口罩', b: 0, d: () => { gx.strokeStyle = INK; gx.lineWidth = 1.4; for (const d of [-1, 1]) { gx.beginPath(); gx.ellipse(d * 17, 0, 6, 8, 0, 0, 6.2832); gx.stroke(); } gRR(-16, -10, 32, 20, 5); gFill('#bfe0f0', INK, 1.6); gx.strokeStyle = 'rgba(29,26,54,.3)'; gx.lineWidth = 1; for (const dy of [-4, 0, 4]) { gx.beginPath(); gx.moveTo(-14, dy); gx.lineTo(14, dy); gx.stroke(); } } },
+  ];
+  function trashNext(g) {
+    if (!g.bag.length) g.bag = gShuffle(TRASH.map((_, i) => i));
+    const sp = Math.min(230, 70 + g.score * 6);
+    g.it = { k: g.bag.pop(), x: rand(60, 280), y: 44, vy: sp, sp };
+  }
+  // 點錯或漏接：少一顆愛心；愛心用完就結束，回傳 true
+  function trashHurt(g, text) {
+    g.hearts--; g.combo = 0; if (!g.wrong.includes(g.it.k)) g.wrong.push(g.it.k);
+    g.fx.push({ text, t: 0, bad: true });
+    if (g.hearts <= 0) { g.out = true; gameEnd(); return true; }
+    return false;
+  }
+  // ---------- 七年級 彈弓回收王：把撿到的寶特瓶、鋁罐、鋁箔包放上彈弓，投進遠處左右移動的回收桶。10 個，記最高紀錄
+  const SLING = [170, 292], SLING_PULL = 90, SLING_POWER = 6.5, SLING_G = 420, SLING_SHOTS = 10, SLING_STORE = 'market-sling-v1';
+  const SLING_AMMO = [0, 1, 4];   // TRASH 裡會資源回收的：寶特瓶、鋁罐、鋁箔包
+  const BIN_Y = 162, BIN_HALF = 31;   // 回收桶桶口的高度、桶口一半寬
+  let slingBest = 0;
+  try { slingBest = Math.max(0, Math.floor(Number(localStorage.getItem(SLING_STORE)) || 0)); } catch (e) {}
+  // 拉到哪裡：從彈弓往手指的方向，最多拉 SLING_PULL，不會拉出畫面
+  const slingPull = (x, y) => { let dx = x - SLING[0], dy = y - SLING[1]; const d = Math.hypot(dx, dy); if (d > SLING_PULL) { dx *= SLING_PULL / d; dy *= SLING_PULL / d; } return [SLING[0] + dx, Math.min(360, SLING[1] + dy)]; };
+  const slingItem = (k, x, y, s, rot) => { gx.save(); gx.translate(x, y); gx.rotate(rot || 0); gx.scale(s, s); TRASH[k].d(); gx.restore(); };
+  const recycleBin = (x, bump) => {
+    const y = BIN_Y - bump * 4;
+    gx.fillStyle = 'rgba(0,0,0,.18)'; gx.beginPath(); gx.ellipse(x, BIN_Y + 46, 32, 6, 0, 0, 6.2832); gx.fill();
+    gx.beginPath(); gx.moveTo(x - BIN_HALF - 2, y); gx.lineTo(x + BIN_HALF + 2, y); gx.lineTo(x + BIN_HALF - 4, y + 46); gx.lineTo(x - BIN_HALF + 4, y + 46); gx.closePath(); gFill('#3f6fb0', INK, 2);
+    gx.beginPath(); gx.ellipse(x, y, BIN_HALF + 2, 7, 0, 0, 6.2832); gFill('#2c4f86', INK, 2);
+    gx.beginPath(); gx.ellipse(x, y + 1, BIN_HALF - 4, 4, 0, 0, 6.2832); gFill('#1d2f55');
+    gText('♻', x, y + 20, 18, '#fff', UI); gText('回收', x, y + 37, 11, '#fff', UI);
+  };
+  // ---------- 十年級 祭典要開始了：山坡上有五戶家屋；火祭爐是架高的石台
+  const FIRE_HOUSES = [[44, 152], [112, 132], [188, 144], [258, 128], [310, 160]];
+  const FIRE_SPOTS = [[84, 346], [254, 346], [120, 362], [220, 362], [56, 364]];
+  const FIRE_PILE = [300, 330], FIRE_PRAY = 3.6, FIRE_X = 170;
+  const fireHouse = (x, y, lit) => {
+    gRR(x - 16, y - 8, 32, 20, 2); gFill('#9a7a5a', INK, 1.6);
+    gx.beginPath(); gx.moveTo(x - 22, y - 6); gx.lineTo(x - 12, y - 22); gx.lineTo(x + 12, y - 22); gx.lineTo(x + 22, y - 6); gx.closePath(); gFill('#c9a46a', INK, 1.6);
+    gRR(x - 5, y, 10, 12, 1); gFill(lit ? '#ffd27f' : '#3a2a20', INK, 1.2);
+    if (lit) { gx.globalAlpha = .35; gCircle(x, y + 4, 18); gFill('#ffd27f'); gx.globalAlpha = 1; }
+  };
+  const fireLog = (x, y, rot) => { gx.save(); gx.translate(x, y); gx.rotate(rot); gRR(-20, -4, 40, 8, 4); gFill('#7a4a2a', INK, 1.3); gx.beginPath(); gx.ellipse(20, 0, 3, 4, 0, 0, 6.2832); gFill('#c9944f', INK, 1); gx.restore(); };
+  // 架高的火祭爐：石頭疊成的台子，上面一塊石板，木柴放在石板上
+  const fireHearth = g => {
+    const x = FIRE_X;
+    gx.fillStyle = 'rgba(0,0,0,.2)'; gx.beginPath(); gx.ellipse(x, 326, 50, 7, 0, 0, 6.2832); gx.fill();
+    gx.save(); gRR(x - 38, 274, 76, 52, 6); gx.clip(); gx.fillStyle = '#8f8a86'; gx.fillRect(x - 38, 274, 76, 52);
+    for (let r = 0; r < 4; r++) for (let c = -1; c < 5; c++) { gx.beginPath(); gx.ellipse(x - 30 + c * 18 + (r % 2) * 9, 280 + r * 14, 8.5, 6.5, 0, 0, 6.2832); gFill(r % 2 ? '#a8a29a' : '#9a948c', INK, 1); }
+    gx.restore(); gRR(x - 38, 274, 76, 52, 6); gx.strokeStyle = INK; gx.lineWidth = 2; gx.stroke();
+    gRR(x - 46, 264, 92, 12, 4); gFill('#6f6a66', INK, 2);
+    if (g.lit) {
+      const f = Math.min(1, g.lit * 2), fl = Math.sin(g.t * 18) * 2;
+      gx.beginPath(); gx.moveTo(x - 17, 262); gx.quadraticCurveTo(x - 13, 238 - 14 * f + fl, x, 222 - 24 * f); gx.quadraticCurveTo(x + 13, 238 - 14 * f - fl, x + 17, 262); gx.closePath(); gFill('#f39a2a', INK, 1.4);
+      gx.beginPath(); gx.moveTo(x - 8, 262); gx.quadraticCurveTo(x - 5, 246 - 8 * f, x, 238 - 12 * f); gx.quadraticCurveTo(x + 5, 246 - 8 * f, x + 8, 262); gx.closePath(); gFill('#ffe08a');
+    }
+    for (let k = 0; k < g.logs; k++) fireLog(x + [-12, 12, 0][k], 259 - (k === 2 ? 5 : 0), [-.35, .35, 0][k]);
+  };
+  // 選擇題遊戲：答案寫在 a。沒有 fixed 時 a[0] 是正確答案、選項會打亂；有 fixed 時選項固定，a 是正確選項的位置
+  function quizGame(key, intro, qs, fixed) {
+    return { title: GAME_TITLE[key], intro, timed: false,
+      init: g => { g.list = qs.map(x => fixed ? { q: x.q, opts: fixed, ok: x.a, tip: x.tip } : (() => { const o = gShuffle([...x.a]); return { q: x.q, opts: o, ok: o.indexOf(x.a[0]), tip: x.tip }; })()); if (fixed) gShuffle(g.list); g.i = 0; g.pick = -1; },
+      step: () => {},
+      tap: (g, x, y) => {
+        const it = g.list[g.i]; if (!it) return;
+        if (g.pick < 0) { const k = Math.floor((y - 168) / 58); if (k < 0 || k >= it.opts.length || (y - 168) % 58 > 48 || x < 20 || x > 320) return; g.pick = k; if (k === it.ok) g.score++; }
+        else { g.i++; g.pick = -1; if (g.i >= g.list.length) gameEnd(); }
+      },
+      draw: g => {
+        gBg('#f6efe0', '#efe4cc');
+        const it = g.list[Math.min(g.i, g.list.length - 1)];
+        gRR(14, 14, 312, 140, 14); gFill('#fff', INK, 2);
+        if (g.pick < 0) gWrap(it.q, 170, 84, 280, 26, fixed ? 26 : 19, INK);
+        else { const right = g.pick === it.ok; gText(right ? '答對了！' : `答案是「${it.opts[it.ok]}」`, 170, 48, 20, right ? '#2e7d4f' : '#a93a15'); gWrap(it.tip, 170, 102, 280, 22, 15, INK); }
+        it.opts.forEach((o, k) => {
+          const y = 168 + k * 58, st = g.pick < 0 ? '' : k === it.ok ? 'ok' : k === g.pick ? 'bad' : '';
+          gRR(20, y, 300, 48, 12); gFill(st === 'ok' ? '#dff3e6' : st === 'bad' ? '#fde2dc' : '#fffaf0', st === 'ok' ? '#2e9e6b' : st === 'bad' ? '#a93a15' : INK, st ? 3 : 2);
+          gWrap(o, 170, y + 24, 270, 18, 16, INK);
+        });
+        if (g.pick >= 0) gText(g.i + 1 < g.list.length ? '點一下畫面，下一題' : '點一下畫面，看結果', 170, 356, 13, '#5d5170', UI);
+      },
+      hud: g => [`第 ${Math.min(g.i + 1, g.list.length)}/${g.list.length} 題`, `答對 ${g.score} 題`],
+      done: g => `答對 ${g.score}/${g.list.length} 題！${g.score === g.list.length ? '全部答對，太厲害了！' : g.score >= g.list.length * .7 ? '很厲害喔！' : '再玩一次，一定會更好！'}` };
+  }
   const GAMES = {
-    1: { title: GAME_TITLES[0], intro: '泡泡往上飄，點一下把它戳破！30 秒內戳破越多越厲害。', timed: true,
+    1: { title: GAME_TITLE[1], intro: '泡泡往上飄，點一下把它戳破！30 秒內戳破越多越厲害。', timed: true,
       init: g => { g.b = []; g.spawn = 0; g.pops = []; },
       step: (g, dt) => {
         if ((g.spawn -= dt) <= 0) { g.spawn = rand(.32, .6); g.b.push({ x: rand(30, 310), y: GH + 30, r: rand(15, 27), vy: rand(45, 90), ph: rand(0, 6) }); }
@@ -3559,7 +3722,7 @@ details.more > :not(summary) { margin-top: 8px; }
       },
       hud: g => [`剩 ${Math.ceil(g.left)} 秒`, `${g.score} 個泡泡`],
       done: g => `30 秒戳破了 ${g.score} 個泡泡！${g.score >= 40 ? '泡泡大師！' : g.score >= 20 ? '手好快！' : '再來一次會更多！'}` },
-    2: { title: GAME_TITLES[1], intro: '紅紅的構樹果實掉下來了，手指左右拖曳（或按鍵盤左右鍵）移動籃子接住它！', timed: true,
+    2: { title: GAME_TITLE[2], intro: '紅紅的構樹果實掉下來了，手指左右拖曳（或按鍵盤左右鍵）移動籃子接住它！', timed: true,
       init: g => { g.bx = 170; g.f = []; g.spawn = .3; g.kd = 0; g.pops = []; },
       step: (g, dt) => {
         g.bx = clamp(g.bx + g.kd * 280 * dt, 32, 308);
@@ -3581,7 +3744,7 @@ details.more > :not(summary) { margin-top: 8px; }
       },
       hud: g => [`剩 ${Math.ceil(g.left)} 秒`, `接到 ${g.score} 顆`],
       done: g => `接到了 ${g.score} 顆構樹果實！${g.score >= 35 ? '接果實高手！' : g.score >= 18 ? '籃子都快裝滿了！' : '再來一次會接更多！'}` },
-    4: { title: GAME_TITLES[3], intro: '橡實會從洞裡冒出來，趁它躲回去之前點一下，幫松鼠收集橡實！', timed: true,
+    4: { title: GAME_TITLE[4], intro: '橡實會從洞裡冒出來，趁它躲回去之前點一下，幫松鼠收集橡實！', timed: true,
       init: g => { g.h = Array(9).fill(0); g.max = Array(9).fill(1); g.spawn = .4; g.hits = []; },
       step: (g, dt) => {
         if ((g.spawn -= dt) <= 0) { const free = g.h.map((v, i) => v <= 0 ? i : -1).filter(i => i >= 0); if (free.length) { const i = free[Math.floor(Math.random() * free.length)]; g.h[i] = g.max[i] = Math.max(.55, 1 - (GAME_TIME - g.left) * .015); } g.spawn = rand(.35, .7); }
@@ -3605,7 +3768,7 @@ details.more > :not(summary) { margin-top: 8px; }
       },
       hud: g => [`剩 ${Math.ceil(g.left)} 秒`, `${g.score} 顆橡實`],
       done: g => `幫松鼠收集了 ${g.score} 顆橡實！${g.score >= 35 ? '松鼠的好朋友！' : g.score >= 18 ? '松鼠吃得飽飽的！' : '再來一次會撿更多！'}` },
-    5: { title: GAME_TITLES[4], intro: '翻開兩張一樣的牌就配成一對，用最少的次數把 6 對全部配完！', timed: false,
+    5: { title: GAME_TITLE[5], intro: '翻開兩張一樣的牌就配成一對，用最少的次數把 6 對全部配完！', timed: false,
       init: g => { const ks = Object.keys(ICONS), deck = [...ks, ...ks]; for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; } g.c = deck.map(k => ({ k, open: false, done: false })); g.sel = []; g.moves = 0; g.wait = 0; },
       step: (g, dt) => { if (g.wait > 0 && (g.wait -= dt) <= 0) { for (const i of g.sel) g.c[i].open = false; g.sel = []; } },
       tap: (g, x, y) => {
@@ -3631,7 +3794,7 @@ details.more > :not(summary) { margin-top: 8px; }
       },
       hud: g => [`翻了 ${g.moves} 次`, `${g.score}/6 對`],
       done: g => `6 對全部配完了！只翻了 ${g.moves} 次。${g.moves <= 9 ? '記憶力超強！' : g.moves <= 14 ? '很厲害喔！' : '多玩幾次會越來越快！'}` },
-    6: { title: GAME_TITLES[5], intro: '指針移到綠色區域時，按「種！」或點畫面，就能種下一棵赤楊木。10 棵樹苗，看你能種活幾棵！', timed: false, pressLabel: '種！',
+    6: { title: GAME_TITLE[6], intro: '指針移到綠色區域時，按「種！」或點畫面，就能種下一棵赤楊木。10 棵樹苗，看你能種活幾棵！', timed: false, pressLabel: '種！',
       init: g => { g.seeds = 10; g.p = 0; g.dir = 1; g.zc = rand(.25, .75); g.zw = .26; g.trees = []; g.flash = null; },
       step: (g, dt) => {
         g.p += g.dir * (.75 + g.score * .07) * dt; if (g.p > 1 || g.p < 0) { g.p = clamp(g.p, 0, 1); g.dir = -g.dir; }
@@ -3658,6 +3821,214 @@ details.more > :not(summary) { margin-top: 8px; }
       },
       hud: g => [`剩 ${g.seeds} 棵樹苗`, `種了 ${g.score} 棵`],
       done: g => `10 棵樹苗種活了 ${g.score} 棵！${g.score >= 9 ? '森林小守護者！' : g.score >= 6 ? '山坡變綠了！' : '再來一次，種出一片森林！'}` },
+    // ---------- 國高中：無塑是非快答（九年級）、垃圾分類快手（八年級）、彈弓回收王（七年級）、祭典互動故事（十年級，不計分、不設失敗）
+    q7: { title: GAME_TITLE.q7, intro: '30 秒是非快答！題目一直跳出來，說得對就點「○」，不對就點「✕」，看你能答對幾題。', timed: true,
+      init: g => { g.bag = []; g.qi = -1; g.combo = 0; g.flash = null; tfNext(g); },
+      step: (g, dt) => { if (g.flash && (g.flash.t += dt) > g.flash.d) { g.flash = null; tfNext(g); } },
+      tap: (g, x, y) => {
+        if (g.flash || y < 232 || y > 352 || x < 14 || x > 326) return;
+        const pick = x < 170 ? 1 : 0, ok = pick === TF[g.qi][1];
+        if (ok) { g.score++; g.combo++; } else g.combo = 0;
+        g.flash = { ok, pick, t: 0, d: ok ? .45 : 1.2 };
+      },
+      key: (g, k) => { const m = { 1: 1, o: 1, O: 1, ArrowLeft: 1, 2: 0, x: 0, X: 0, ArrowRight: 0 }[k]; if (m == null) return false; GAMES.q7.tap(g, m ? 90 : 250, 290); return true; },
+      draw: g => {
+        gBg('#f6efe0', '#efe4cc');
+        const q = TF[g.qi], f = g.flash;
+        gRR(14, 30, 312, 186, 16); gFill(f ? (f.ok ? '#dff3e6' : '#fde2dc') : '#fff', f ? (f.ok ? '#2e9e6b' : '#a93a15') : INK, f ? 3 : 2);
+        if (f && f.ok) gText('答對了！', 170, 123, 30, '#2e7d4f');
+        else if (f) { gText(`其實是「${q[1] ? '○' : '✕'}」`, 170, 66, 26, '#a93a15'); gWrap(q[0], 170, 146, 270, 26, 18, INK); }
+        else if (g.playing) gWrap(q[0], 170, 123, 270, 34, 23, INK);
+        if (g.combo >= 3 && g.playing) gText(`連續答對 ${g.combo} 題！`, 170, 16, 13, '#a93a15', UI);
+        [[1, 14, '#2e9e6b'], [0, 174, '#d9432f']].forEach(([v, x, col]) => {
+          const on = f && f.pick === v; gRR(x, 236, 152, 112, 18); gFill(on ? col : '#fffaf0', col, 3);
+          gx.strokeStyle = on ? '#fff' : col; gx.lineWidth = 9; gx.lineCap = 'round';
+          if (v) { gCircle(x + 76, 292, 30); gx.stroke(); }
+          else { gx.beginPath(); gx.moveTo(x + 52, 268); gx.lineTo(x + 100, 316); gx.moveTo(x + 100, 268); gx.lineTo(x + 52, 316); gx.stroke(); }
+        });
+      },
+      hud: g => [`剩 ${Math.ceil(g.left)} 秒`, `答對 ${g.score} 題`],
+      done: g => `30 秒答對了 ${g.score} 題！${g.score >= 16 ? '無塑生活小達人就是你！' : g.score >= 9 ? '很厲害喔！' : '再玩一次，一定會更多！'}` },
+    q8: { title: GAME_TITLE.q8, intro: '東西從上面掉下來，掉到地上之前，點它該去的桶子！越掉越快，連續分對 5 個有加分；點錯或漏接會少一顆愛心，總共 3 顆。', timed: true,
+      init: g => { g.bag = []; g.hearts = 3; g.combo = 0; g.wrong = []; g.fx = []; g.fly = null; g.shake = null; g.out = false; trashNext(g); },
+      step: (g, dt) => {
+        const it = g.it;
+        if (it.vy < it.sp) it.vy = Math.min(it.sp, it.vy + 520 * dt);
+        it.y += it.vy * dt;
+        for (const f of g.fx) f.t += dt; g.fx = g.fx.filter(f => f.t < 1.1);
+        if (g.fly && (g.fly.t += dt) > .35) g.fly = null;
+        if (g.shake && (g.shake.t += dt) > .4) g.shake = null;
+        if (it.y > 262) { const T = TRASH[it.k]; if (!trashHurt(g, `漏接了！${T.n}是${BINS[T.b][0]}`)) trashNext(g); }
+      },
+      tap: (g, x, y) => {
+        if (y < 284) return;
+        const b = Math.floor((x - 8) / 110); if (b < 0 || b > 2 || (x - 8) % 110 > 104) return;
+        const it = g.it, T = TRASH[it.k];
+        if (b === T.b) {
+          g.combo++; g.score++; g.fly = { k: it.k, x: it.x, y: it.y, b, t: 0 };
+          if (g.combo % 5 === 0) { g.score += 2; g.fx.push({ text: `連續分對 ${g.combo} 個！+2`, t: 0 }); }
+          trashNext(g);
+        } else { g.shake = { b, t: 0 }; if (!trashHurt(g, `${T.n}不是${BINS[b][0]}喔！`)) it.vy = -230; }
+      },
+      key: (g, k) => { const b = ['1', '2', '3'].indexOf(k); if (b < 0) return false; GAMES.q8.tap(g, 60 + b * 110, 320); return true; },
+      draw: g => {
+        gBg('#dff0f7', '#f3ead4');
+        gx.fillStyle = '#c9b48a'; gx.fillRect(0, 278, GW, 92);
+        const it = g.it, T = TRASH[it.k];
+        gx.save(); gx.translate(it.x, it.y); gx.scale(1.3, 1.3); T.d(); gx.restore();
+        gx.font = `700 15px ${UI}`; const w = gx.measureText(T.n).width, lx = clamp(it.x, w / 2 + 12, GW - w / 2 - 12);
+        gRR(lx - w / 2 - 8, it.y + 26, w + 16, 22, 11); gFill(PAPER, INK, 1.5); gText(T.n, lx, it.y + 37.5, 15, INK, UI);
+        if (g.fly) { const p = g.fly.t / .35, tx = 60 + g.fly.b * 110; gx.save(); gx.translate(g.fly.x + (tx - g.fly.x) * p, g.fly.y + (300 - g.fly.y) * p); gx.scale(1.3 * (1 - p * .7), 1.3 * (1 - p * .7)); TRASH[g.fly.k].d(); gx.restore(); }
+        BINS.forEach(([name, col], b) => {
+          const sx = 8 + b * 110 + (g.shake && g.shake.b === b ? Math.sin(g.shake.t * 50) * 4 : 0), bad = g.shake && g.shake.b === b;
+          gRR(sx, 290, 104, 72, 12); gFill(bad ? '#a93a15' : col, INK, 2.4);
+          gRR(sx - 4, 282, 112, 12, 5); gFill(bad ? '#a93a15' : col, INK, 2);
+          gText(name, sx + 52, 330, 19, '#fff');
+        });
+        if (g.combo >= 2) gText(`連續 ${g.combo}`, 46, 20, 14, '#a93a15', UI);
+        gText('♥'.repeat(Math.max(0, g.hearts)) + '♡'.repeat(3 - Math.max(0, g.hearts)), 294, 20, 18, '#d9432f', UI);
+        if (g.playing) for (const f of g.fx) { gx.globalAlpha = Math.max(0, 1 - f.t / 1.1); gRR(30, 128 - f.t * 20, 280, 34, 17); gFill(f.bad ? '#fde2dc' : '#fff2d9', f.bad ? '#a93a15' : '#e85d2f', 2); gText(f.text, 170, 145 - f.t * 20, 16, f.bad ? '#a93a15' : '#a93a15', UI); gx.globalAlpha = 1; }
+      },
+      hud: g => [`剩 ${Math.ceil(g.left)} 秒`, `${g.score} 分`],
+      done: g => { const tips = g.wrong.slice(0, 2).map(k => `${TRASH[k].n}→${BINS[TRASH[k].b][0]}`).join('、'); return `${g.out ? '愛心用完了！' : '時間到！'}得到 ${g.score} 分。${tips ? `記起來：${tips}。` : g.score >= 25 ? '分類快手就是你！' : '全部分對，很厲害！'}`; } },
+    sling: { title: GAME_TITLE.sling, intro: '把撿到的寶特瓶、鋁罐、鋁箔包放上彈弓！手指按住往下拉，看虛線瞄準，放手投進遠處的回收桶。回收桶會左右移動，小心別打到小鳥。總共 10 個。', timed: false,
+      init: g => { g.balls = SLING_SHOTS; g.fx = []; g.shot = null; g.pull = null; g.bird = null; g.birdT = rand(2, 4); g.bx = 170; g.bdir = 1; g.bump = 0; g.cur = anyOf(SLING_AMMO); },
+      step: (g, dt) => {
+        g.bx += g.bdir * Math.min(90, 35 + g.score * 5) * dt; if (g.bx > 280 || g.bx < 60) { g.bx = clamp(g.bx, 60, 280); g.bdir = -g.bdir; }
+        g.bump = Math.max(0, g.bump - dt * 3);
+        if (!g.bird && (g.birdT -= dt) <= 0) { const dir = Math.random() < .5 ? 1 : -1; g.bird = { x: dir > 0 ? -30 : GW + 30, y: rand(70, 120), dir, sp: rand(60, 95), scared: 0, ph: 0 }; }
+        if (g.bird) { const b = g.bird; b.ph += dt; if (b.scared) { b.y -= 170 * dt; b.x += b.dir * 130 * dt; } else { b.x += b.dir * b.sp * dt; b.y += Math.sin(b.ph * 5) * .4; } if (b.x < -50 || b.x > GW + 50 || b.y < -40) { g.bird = null; g.birdT = rand(3, 6); } }
+        const s = g.shot;
+        if (s) {
+          let end = '';
+          s.rot += dt * 7;
+          for (let k = 0; k < 4 && !end; k++) {
+            const h = dt / 4, py = s.y; s.vy += SLING_G * h; s.x += s.vx * h; s.y += s.vy * h;
+            // 往下掉、穿過桶口的高度、又在桶口裡面：投進了
+            if (s.vy > 0 && py < BIN_Y && s.y >= BIN_Y && Math.abs(s.x - g.bx) < BIN_HALF - 2) end = 'in';
+            if (g.bird && !g.bird.scared && Math.hypot(s.x - g.bird.x, s.y - g.bird.y) < 18) { g.bird.scared = 1; g.score = Math.max(0, g.score - 1); g.fx.push({ text: '嚇到小鳥了！-1', x: clamp(g.bird.x, 80, 260), y: g.bird.y + 20, t: 0, bad: true }); }
+          }
+          if (!end && (s.y > GH + 20 || s.x < -30 || s.x > GW + 30 || (s.t += dt) > 3)) end = 'out';
+          if (end) {
+            if (end === 'in') { g.score++; g.bump = 1; g.fx.push({ text: '回收了！+1', x: g.bx, y: BIN_Y - 24, t: 0 }); }
+            else g.fx.push({ text: '沒投進，差一點！', x: 170, y: 130, t: 0, bad: true });
+            g.shot = null; g.cur = anyOf(SLING_AMMO);
+            if (g.balls <= 0) gameEnd();
+          }
+        }
+        for (const f of g.fx) f.t += dt; g.fx = g.fx.filter(f => f.t < 1.1);
+      },
+      tap: (g, x, y) => { if (!g.shot && g.balls > 0 && y > 210) g.pull = slingPull(x, y); },
+      move: (g, x, y) => { if (g.pull) g.pull = slingPull(x, y); },
+      release: g => {
+        const p = g.pull; g.pull = null; if (!p) return;
+        const dx = SLING[0] - p[0], dy = SLING[1] - p[1]; if (Math.hypot(dx, dy) < 16) return;
+        g.balls--; g.shot = { x: p[0], y: p[1], vx: dx * SLING_POWER, vy: dy * SLING_POWER, t: 0, rot: 0, k: g.cur };
+      },
+      draw: g => {
+        gBg('#bfe6f4', '#e9f4e4');
+        // 兩邊的松樹（七年松班的樹 Tuhun）、遠處的草地、近處的草地
+        gx.fillStyle = '#a8d67a'; gx.fillRect(0, 196, GW, 174);
+        for (const [tx, k] of [[22, 1.15], [318, 1.05]]) { gx.fillStyle = '#6b4a30'; gx.fillRect(tx - 6, 150, 12, 60); for (let i = 0; i < 4; i++) { const yy = 180 - i * 42 * k, hw = (64 - i * 12) * k; gx.beginPath(); gx.moveTo(tx - hw, yy); gx.lineTo(tx, yy - 62 * k); gx.lineTo(tx + hw, yy); gx.closePath(); gFill(i % 2 ? '#3f7d4a' : '#356d40', INK, 1.6); } }
+        gx.fillStyle = '#8fca62'; gx.beginPath(); gx.moveTo(0, 252); gx.quadraticCurveTo(170, 236, GW, 252); gx.lineTo(GW, GH); gx.lineTo(0, GH); gx.closePath(); gx.fill();
+        if (g.bird) { gx.save(); gx.translate(g.bird.x, g.bird.y); gx.scale(g.bird.dir * .8, .8); ICONS.bird(0, 0); gx.restore(); }
+        recycleBin(g.bx, g.bump);
+        // 彈弓：上面放著下一個要回收的東西
+        const [sx, sy] = SLING, tips = [[sx - 22, sy - 26], [sx + 22, sy - 26]], load = g.pull || (g.shot || !g.balls ? null : [sx, sy - 22]);
+        gx.strokeStyle = INK; gx.lineWidth = 11; gx.lineCap = 'round'; gx.beginPath(); gx.moveTo(sx, GH + 5); gx.lineTo(sx, sy + 6); gx.lineTo(tips[0][0], tips[0][1]); gx.moveTo(sx, sy + 6); gx.lineTo(tips[1][0], tips[1][1]); gx.stroke();
+        gx.strokeStyle = '#a8743e'; gx.lineWidth = 7; gx.stroke();
+        gx.strokeStyle = '#5a3a2a'; gx.lineWidth = 3; gx.beginPath();
+        if (load) { gx.moveTo(tips[0][0], tips[0][1]); gx.lineTo(load[0], load[1]); gx.lineTo(tips[1][0], tips[1][1]); } else { gx.moveTo(tips[0][0], tips[0][1]); gx.lineTo(tips[1][0], tips[1][1]); }
+        gx.stroke();
+        if (load) slingItem(g.cur, load[0], load[1], .8, 0);
+        // 瞄準虛線：照拉的方向和力道，畫出前 0.7 秒會飛過的地方
+        if (g.pull) { let px = g.pull[0], py = g.pull[1], vx = (sx - px) * SLING_POWER, vy = (sy - py) * SLING_POWER; gx.fillStyle = 'rgba(29,26,54,.55)'; for (let i = 1; i <= 14; i++) { const h = .05; vy += SLING_G * h; px += vx * h; py += vy * h; gCircle(px, py, 2.6 - i * .1); gx.fill(); } }
+        if (g.shot) slingItem(g.shot.k, g.shot.x, g.shot.y, .8 - Math.min(.3, g.shot.t * .25), g.shot.rot);
+        // 還剩幾個
+        for (let i = 0; i < g.balls - (g.pull ? 1 : 0); i++) { gCircle(18 + i * 13, 354, 5); gFill('#6fa8c9', INK, 1.2); }
+        if (g.playing) for (const f of g.fx) { gx.globalAlpha = Math.max(0, 1 - f.t / 1.1); gText(f.text, f.x, f.y - f.t * 30, 16, f.bad ? '#a93a15' : '#2e7d4f'); gx.globalAlpha = 1; }
+      },
+      hud: g => [`剩 ${g.balls} 個`, `投進 ${g.score} 分`],
+      done: g => { const rec = g.score > slingBest; if (rec) { slingBest = g.score; try { localStorage.setItem(SLING_STORE, String(g.score)); } catch (e) {} } return `10 個投進了 ${g.score} 分！${rec ? '新紀錄！' : `最高紀錄 ${slingBest} 分。`}${g.score >= 7 ? '回收王就是你！' : g.score >= 4 ? '回收桶越來越滿了！' : '多練幾次，一定投得進！'}`; } },
+    fire: { title: GAME_TITLE.fire, intro: '祭典開始前最重要的三件事：呼喊家族、祈福、火祭爐。跟著一步一步做，認識它們的意義。', timed: false, pressLabel: '下一步', overTitle: '祭典開始了！', overHint: '按「再玩一次」再體驗一次',
+      init: g => { g.step = 0; g.houses = FIRE_HOUSES.map(() => 0); g.calls = []; g.fam = []; g.pray = 0; g.hold = false; g.logs = 0; g.drag = null; g.lit = 0; g.fan = null; g.smoke = 0; g.end = 0; g.sparks = []; },
+      step: (g, dt) => {
+        for (const c of g.calls) { c.t += dt; if (c.t >= .6 && !c.done) { c.done = true; g.houses[c.h] = 1; const [hx, hy] = FIRE_HOUSES[c.h]; g.fam.push({ x0: hx, y0: hy + 14, t: 0 }); } }
+        g.calls = g.calls.filter(c => !c.done);
+        for (const f of g.fam) f.t = Math.min(1, f.t + dt / 1.8);
+        if (g.step === 0 && g.fam.length === FIRE_HOUSES.length && g.fam.every(f => f.t >= 1)) g.step = 1;
+        if (g.step === 1 && g.hold) { g.pray += dt; if (Math.random() < dt * 14) g.sparks.push({ x: 118 + rand(-16, 16), y: 292, t: 0 }); }
+        if (g.step === 1 && g.pray >= FIRE_PRAY) { g.step = 2; g.hold = false; }
+        for (const p of g.sparks) { p.t += dt; p.y -= 34 * dt; } g.sparks = g.sparks.filter(p => p.t < 1.6);
+        if (g.lit) g.lit += dt;
+        if (g.smoke >= 1 && !g.end) g.end = .001;
+        if (g.end && (g.end += dt) > 2.2 && g.playing) gameEnd();
+      },
+      tap: (g, x, y) => {
+        if (g.step === 0) { const h = FIRE_HOUSES.findIndex(([hx, hy]) => Math.abs(x - hx) < 28 && y > hy - 32 && y < hy + 20); if (h >= 0 && !g.houses[h] && !g.calls.some(c => c.h === h)) g.calls.push({ h, t: 0 }); }
+        else if (g.step === 1) g.hold = true;
+        else if (g.logs < 3) { if (Math.hypot(x - FIRE_PILE[0], y - FIRE_PILE[1]) < 44) g.drag = { x, y }; }
+        else if (!g.lit) { if (Math.abs(x - FIRE_X) < 52 && y > 220 && y < 330) g.lit = .001; }
+        else g.fan = y;
+      },
+      move: (g, x, y) => {
+        if (g.drag) { g.drag.x = x; g.drag.y = y; }
+        if (g.fan != null && g.lit && g.smoke < 1) { g.smoke = Math.min(1, g.smoke + Math.abs(y - g.fan) / 1500); g.fan = y; }
+      },
+      release: (g, x, y) => {
+        g.hold = false; g.fan = null;
+        if (g.drag) { if (Math.abs(x - FIRE_X) < 60 && y > 196 && y < 324) g.logs++; g.drag = null; }
+      },
+      // 鍵盤或「下一步」按鈕：每按一下往前一點
+      press: g => {
+        if (g.step === 0) { const h = g.houses.findIndex((v, i) => !v && !g.calls.some(c => c.h === i)); if (h >= 0) g.calls.push({ h, t: 0 }); }
+        else if (g.step === 1) g.pray = Math.min(FIRE_PRAY, g.pray + FIRE_PRAY / 3);
+        else if (g.logs < 3) g.logs++;
+        else if (!g.lit) g.lit = .001;
+        else g.smoke = Math.min(1, g.smoke + .25);
+      },
+      draw: g => {
+        const sky = gx.createLinearGradient(0, 0, 0, GH); sky.addColorStop(0, '#2b2f5a'); sky.addColorStop(.5, '#e08a5a'); sky.addColorStop(1, '#f2c48a'); gx.fillStyle = sky; gx.fillRect(0, 0, GW, GH);
+        gx.fillStyle = '#5f7a4a'; gx.beginPath(); gx.moveTo(0, 168); gx.quadraticCurveTo(60, 108, 120, 140); gx.quadraticCurveTo(190, 104, 252, 134); gx.quadraticCurveTo(300, 112, 340, 152); gx.lineTo(340, 370); gx.lineTo(0, 370); gx.closePath(); gx.fill();
+        gx.fillStyle = '#4f6a3a'; gx.beginPath(); gx.moveTo(0, 236); gx.quadraticCurveTo(90, 206, 170, 224); gx.quadraticCurveTo(260, 200, 340, 232); gx.lineTo(340, 370); gx.lineTo(0, 370); gx.closePath(); gx.fill();
+        gx.fillStyle = '#8a6a48'; gx.beginPath(); gx.ellipse(170, 334, 162, 40, 0, 0, 6.2832); gx.fill();
+        // 山坡上的家屋：還沒呼喊的會有一圈光提示
+        FIRE_HOUSES.forEach(([hx, hy], i) => {
+          if (g.step === 0 && !g.houses[i]) { gx.globalAlpha = .45 + .35 * Math.sin(g.t * 4 + i); gCircle(hx, hy - 4, 27); gx.strokeStyle = '#fff3d6'; gx.lineWidth = 2.4; gx.stroke(); gx.globalAlpha = 1; }
+          fireHouse(hx, hy, g.houses[i]);
+        });
+        // 呼喊的聲音從呼喊的人飛到家屋
+        for (const c of g.calls) { const [hx, hy] = FIRE_HOUSES[c.h]; for (let j = 0; j < 3; j++) { const p = Math.max(0, Math.min(1, c.t / .6 - j * .12)); gCircle(44 + (hx - 44) * p, 290 + (hy - 290) * p, 4.5 - j); gFill('#fff3d6'); } }
+        fireHearth(g);
+        if (g.lit) { const top = 214 - g.smoke * 200, span = 214 - top + 1; for (let k = 0; k < 10; k++) { const sy = 214 - ((g.t * 36 + k * 22) % span); gx.globalAlpha = .5; gCircle(FIRE_X + Math.sin(sy / 18 + k) * (6 + (214 - sy) / 20), sy, 8 + (214 - sy) / 12); gFill('#e9e4ee'); gx.globalAlpha = 1; } }
+        // 木柴堆
+        if (g.step === 2 && g.logs < 3) {
+          const n = 3 - g.logs - (g.drag ? 1 : 0);
+          if (!g.drag) { gx.globalAlpha = .45 + .35 * Math.sin(g.t * 4); gCircle(FIRE_PILE[0], FIRE_PILE[1], 34); gx.strokeStyle = '#fff3d6'; gx.lineWidth = 2.4; gx.stroke(); gx.globalAlpha = 1; }
+          for (let k = 0; k < n; k++) fireLog(FIRE_PILE[0], FIRE_PILE[1] + 10 - k * 9, k % 2 ? .12 : -.12);
+        }
+        // 人：呼喊的人、走過來的家人、主祭司或家族長輩
+        const people = [{ x: 44, y: 330, c: '#d9432f', k: 1 }];
+        g.fam.forEach((f, i) => { const e = f.t * f.t * (3 - 2 * f.t), [sx, sy] = FIRE_SPOTS[i]; people.push({ x: f.x0 + (sx - f.x0) * e, y: f.y0 + (sy - f.y0) * e, c: ['#1d1a36', '#3f6fb0', '#e9b33b', '#4f9c5a', '#c85c9a'][i], k: .55 + .45 * e }); });
+        if (g.step >= 1) people.push({ x: 118, y: 334, c: '#f4efe4', k: 1, elder: true });
+        people.sort((p, q) => p.y - q.y).forEach(p => gPerson(p.x, p.y, p.c, p.k, p.elder));
+        for (const p of g.sparks) { gx.globalAlpha = Math.max(0, 1 - p.t / 1.6); gText('✦', p.x, p.y, 14, '#fff3a0', UI); gx.globalAlpha = 1; }
+        // 祈福：按住不動，圈圈慢慢填滿；放開就停下來，再按住會接著聽
+        if (g.step === 1) {
+          gCircle(170, 172, 28); gFill('rgba(29,26,54,.35)'); gx.strokeStyle = 'rgba(255,243,214,.45)'; gx.lineWidth = 6; gx.stroke();
+          gx.beginPath(); gx.arc(170, 172, 28, -Math.PI / 2, -Math.PI / 2 + 6.2832 * g.pray / FIRE_PRAY); gx.strokeStyle = '#ffd27f'; gx.lineWidth = 6; gx.lineCap = 'round'; gx.stroke();
+          gText(g.hold ? '聆聽中' : '按住', 170, 173, 14, '#fff3d6', UI);
+        }
+        if (g.drag) fireLog(g.drag.x, g.drag.y, 0);
+        const steps = [['1. 呼喊家族', '通知家族，祭典要開始了！', `點山上的家屋，呼喊家人過來（${g.houses.filter(Boolean).length}/5）`],
+          ['2. 祈福', '主祭司或家族長輩帶領祈福，希望祭典順利。', g.hold ? '安靜聆聽中…手指不要放開' : '手指按住畫面不動，安靜聆聽'],
+          ['3. 火祭爐', '升起火祭爐，跟上天溝通，祭典才開始。', g.logs < 3 ? `把木柴拖到火祭爐上（${g.logs}/3）` : !g.lit ? '點一下火祭爐，點火' : g.smoke < 1 ? '手指上下滑動搧風，讓煙升到天上' : '煙升到天上了！']];
+        const sx = steps[Math.min(g.step, 2)];
+        gRR(12, 12, 316, 92, 12); gFill('rgba(255,248,236,.94)', INK, 2);
+        gText(sx[0], 170, 32, 18, '#a93a15'); gWrap(sx[1], 170, 56, 292, 18, 14, INK); gText(sx[2], 170, 92, 13, '#5d5170', UI);
+      },
+      hud: g => [`第 ${Math.min(g.step + 1, 3)}/3 件事`, ['呼喊家族', '祈福', '火祭爐'][Math.min(g.step, 2)]],
+      done: () => '呼喊家族、祈福、升起火祭爐，三件事都完成，祭典開始了！' },
   };
   function gameHud(msg) { const [l, r] = gm.def.hud(gm); $('gameLeft').textContent = l; $('gameScore').textContent = r; if (msg != null) $('gameMsg').textContent = msg; }
   function gameReset() { gm = { def: gm.def, playing: false, over: false, score: 0, left: GAME_TIME, t: 0 }; gm.def.init(gm); $('gameGo').textContent = '開始'; gameHud(gm.def.intro); }
@@ -3671,7 +4042,7 @@ details.more > :not(summary) { margin-top: 8px; }
     if (!gm) return;
     if (gm.playing) { gm.t += dt; if (gm.def.timed && (gm.left -= dt) <= 0) { gm.left = 0; gameEnd(); } else gm.def.step(gm, dt); gameHud(); }
     const c = gx; c.setTransform(2, 0, 0, 2, 0, 0); gm.def.draw(gm);
-    if (!gm.playing) { c.fillStyle = 'rgba(29,26,54,.45)'; c.fillRect(0, 0, GW, GH); gText(gm.over ? '結束！' : gm.def.title, 170, 165, 28, PAPER); gText(gm.over ? '按「再玩一次」重新挑戰' : '按下面的「開始」', 170, 205, 15, '#f6e3b8', UI); }
+    if (!gm.playing) { c.fillStyle = 'rgba(29,26,54,.45)'; c.fillRect(0, 0, GW, GH); gText(gm.over ? (gm.def.overTitle || '結束！') : gm.def.title, 170, 165, 28, PAPER); gText(gm.over ? (gm.def.overHint || '按「再玩一次」重新挑戰') : '按下面的「開始」', 170, 205, 15, '#f6e3b8', UI); }
   }
   function openGame(grade) {
     const def = GAMES[grade]; if (!def) return;
@@ -3681,10 +4052,13 @@ details.more > :not(summary) { margin-top: 8px; }
   function closeGame() { gameOpen = false; if (gm) gm.playing = false; $('game').hidden = true; (inside ? $('say') : canvas).focus({ preventScroll: true }); }
   $('gameGo').onclick = () => { if (!gm) return; if (gm.playing) { if (gm.def.press) gm.def.press(gm); else gameStart(); } else gameStart(); };
   $('gameClose').onclick = closeGame;
-  $('gamePlay').onclick = () => { if (inside && inside.grade) openGame(inside.grade); };
+  $('gamePlay').onclick = () => { if (inside && inside.gkey) openGame(inside.gkey); };
   const gamePt = e => { const r = gameCv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * GW, (e.clientY - r.top) / r.height * GH]; };
-  gameCv.addEventListener('pointerdown', e => { e.preventDefault(); if (!gm || !gm.playing) return; const [x, y] = gamePt(e); if (gm.def.move) gm.def.move(gm, x); if (gm.def.tap) gm.def.tap(gm, x, y); });
-  gameCv.addEventListener('pointermove', e => { if (!gm || !gm.playing || !gm.def.move || (e.pointerType !== 'mouse' && !e.buttons)) return; gm.def.move(gm, gamePt(e)[0]); });
+  gameCv.addEventListener('pointerdown', e => { e.preventDefault(); if (!gm || !gm.playing) return; try { gameCv.setPointerCapture(e.pointerId); } catch (err) {} const [x, y] = gamePt(e); if (gm.def.move) gm.def.move(gm, x, y); if (gm.def.tap) gm.def.tap(gm, x, y); });
+  gameCv.addEventListener('pointermove', e => { if (!gm || !gm.playing || !gm.def.move || (e.pointerType !== 'mouse' && !e.buttons)) return; gm.def.move(gm, ...gamePt(e)); });
+  // 放開手指：祭典遊戲的「按住聆聽」和「拖木柴」會用到
+  const gameUp = e => { if (gm && gm.playing && gm.def.release) gm.def.release(gm, ...gamePt(e)); };
+  gameCv.addEventListener('pointerup', gameUp); gameCv.addEventListener('pointercancel', gameUp);
 
   // 楓香套圈圈（三年級 Dala 楓香）：瞄準圈在三排楓香樹苗上來回跑，越遠的一排跑得越快、分數越高
   let ringOpen = false, rg = null;
@@ -3803,8 +4177,8 @@ details.more > :not(summary) { margin-top: 8px; }
     const cd = countdownText();
     // 今天適合你的樹：用名字和日期決定，同一個人同一天會是同一棵
     let h = 0; for (const ch of `${av.n}|${lotToday()}`) h = (h * 31 + ch.codePointAt(0)) % 9973;
-    const ti = h % CLASS.length;
-    const rows = [['今天適合你的樹', `${CLASS_NAMES[ti][0]}・${CLASS_NAMES[ti][1]}`, TREE_LUCK[ti]]];
+    const ti = h % (TREES.length - 1);
+    const rows = [['今天適合你的樹', `${TREES[ti][0]}・${TREES[ti][1]}`, TREES[ti][3]]];
     // 手氣籤只放運勢（字太多會看不清楚），下面寫抽到的攤位，名稱後面加「攤位」兩個小字
     if (lotSt) rows.push(['今日手氣', LOTS[lot.l] || LOTS[0], '', nameOf(lotSt)]);
     if (ringBest > 0) rows.push(['套圈圈最高紀錄', `${ringBest} 分`]);
@@ -3951,12 +4325,12 @@ details.more > :not(summary) { margin-top: 8px; }
   }
 
   // ---------- main stage programme. Demo clock: 1 market minute passes every 3 seconds.
-  const PROGRAMME = STAGE.items, DAY_START = 765, DAY_END = 1191, MIN_PER_SEC = 1 / 3;
+  const PROGRAMME = STAGE.items.filter(x => x.start != null), DAY_START = 765, DAY_END = 1191, MIN_PER_SEC = 1 / 3;
   // 市集當天（台灣時間 MARKET.date）改用真正的時間，提醒會照實際時刻跳出；其他日子用示範快轉
   const taipeiNow = () => { const d = new Date(Date.now() + 8 * 3600e3); return { day: d.toISOString().slice(0, 10), min: d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60 }; };
   const realDay = () => !!MARKET.date && taipeiNow().day === MARKET.date;
   const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
-  let sbUntil = 0, marketMin = DAY_START, stageLive = false, stageBoard = '今日節目 14:30 開始', sbKey = '', hotUntil = 0;
+  let sbUntil = 0, marketMin = DAY_START, stageLive = false, stageBoard = '晚上 18:20 月亮晚會', sbKey = '', hotUntil = 0;
   const sb = $('stagebar'), autoDusk = { on: false, done: false, prev: 1 };
   const focusEvent = () => PROGRAMME.find(e => marketMin < e.end) || PROGRAMME[0];
   let alertGo = null;
@@ -4060,7 +4434,7 @@ details.more > :not(summary) { margin-top: 8px; }
     vel = clamp(vel, -900, 900);
   }, { passive: false });
   addEventListener('keydown', e => {
-    if (gameOpen) { if (e.key === 'Escape') closeGame(); else if (gm && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { gm.kd = e.key === 'ArrowLeft' ? -1 : 1; e.preventDefault(); } else if (gm && gm.playing && gm.def.press && (e.key === ' ' || e.key === 'Enter') && document.activeElement !== $('gameGo')) { gm.def.press(gm); e.preventDefault(); } return; }
+    if (gameOpen) { if (e.key === 'Escape') closeGame(); else if (gm && gm.playing && gm.def.key && gm.def.key(gm, e.key)) e.preventDefault(); else if (gm && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { gm.kd = e.key === 'ArrowLeft' ? -1 : 1; e.preventDefault(); } else if (gm && gm.playing && gm.def.press && (e.key === ' ' || e.key === 'Enter') && document.activeElement !== $('gameGo')) { gm.def.press(gm); e.preventDefault(); } return; }
     if (passOpen || ringOpen || shareOpen) { if (e.key === 'Escape') (passOpen ? closePass : ringOpen ? closeRing : closeShare)(); return; }
     if (pactOpen) { if (e.key === 'Escape') closePact(); return; }
     if (finderOpen) { if (e.key === 'Escape') closeFinder(); return; }
@@ -4158,7 +4532,7 @@ details.more > :not(summary) { margin-top: 8px; }
     const draws = [];
     for (const k of walkers) if (k.x > a - 40 && k.x < b + 40) draws.push({ y: k.feet, k, walk: true });
     for (const st of SHOPS) {
-      if (statusOf(st) !== 'queue') continue;
+      if (plateKey(st) !== 'queue') continue;
       const dx = st.x;
       if (st.x + 280 > a && st.x - 170 < b) for (const k of queue) draws.push({ y: k.feet, k, dx, st });
     }
@@ -4215,7 +4589,7 @@ details.more > :not(summary) { margin-top: 8px; }
     catch (err) { if (!frame.warned) { frame.warned = true; console.error(err); } }
   }
   if (document.fonts && document.fonts.load) {
-    const all = STOPS.map(s => s.name + s.hello).join('') + CHATTER.join('') + '孩子的攤位街一到六年級班級攤市集前段後段找攤位全部演出巴楠花部落實驗高級中學Manaskal回收今日叫賣大賽完售推薦試吃點心飲品咖啡烤炸物手作冰淇淋餐點玩樂想玩1234567890:';
+    const all = STOPS.map(s => s.name + s.hello).join('') + CHATTER.join('') + '孩子的攤位街一到六年級國小到高中班級攤市集前段後段找攤位全部演出巴楠花部落實驗高級中學Manaskal回收今日叫賣大賽完售推薦試吃點心飲品咖啡烤炸物手作冰淇淋餐點玩樂想玩1234567890:';
     document.fonts.load(`700 24px "LXGW WenKai TC"`, all).then(() => wrapCache.clear()).catch(() => {});
     document.fonts.load(`700 14px "Noto Sans TC"`, '順暢快賣完排隊中叫到27號A-01B-03C-04').catch(() => {});
   }

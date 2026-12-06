@@ -284,65 +284,75 @@ details.more > :not(summary) { margin-top: 8px; }
 #shareBox img, #shareBox canvas { position: static; display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border: 2px solid var(--ink); border-radius: 12px; cursor: default; touch-action: auto; -webkit-touch-callout: default; user-select: auto; -webkit-user-select: auto; }
 @media (prefers-reduced-motion: reduce) { .hint i, .panel, .stagebar.hot, .stamppop { animation: none; } .ticker, .passbar i { transition: none; } }
 
-.menu button[aria-pressed="true"] { background: #e85d2f; color: #fff; font-weight: 700; }
-/* 大字模式：功能選單的「大字」打開時，介面上 11～17px 的字放大（最小 15px），街景和攤位大小不變 */
-html.big .brand span { font-size: 15px; }
-html.big .ticker em { font-size: 15px; }
-html.big .route button { font-size: 15px; }
-html.big .route button.fn b { font-size: 19px; }
-html.big .who span { font-size: 15px; }
-html.big .leave { font-size: 16px; }
-html.big .goods strong { font-size: 17px; }
-html.big .goods span { font-size: 15px; }
-html.big .want { font-size: 16px; }
-html.big .gone { font-size: 16px; }
-html.big .brand button { font-size: 15px; }
-html.big .sbtext em { font-size: 15px; }
-html.big .sbtext small { font-size: 15px; }
-html.big .sbbtns button { font-size: 15px; }
-html.big .menu p { font-size: 15px; }
-html.big .menu button { font-size: 16px; }
-html.big .menu button small { font-size: 15px; }
-html.big .seg button { font-size: 17px; }
-html.big .fields label, html.big .sect { font-size: 15px; }
-html.big .roles.mini b { font-size: 15px; }
-html.big .roles small { font-size: 15px; }
-html.big .chips button { font-size: 16px; }
-html.big .steptabs button { font-size: 16px; }
-html.big .steptabs b { font-size: 15px; }
-html.big .stepnav button { font-size: 17px; }
-html.big .prophead button { font-size: 15px; }
-html.big .propgrid button { font-size: 16px; }
-html.big .propgrid button[aria-pressed="true"]::after { font-size: 15px; }
-html.big .quickhead { font-size: 15px; }
-html.big details.more summary { font-size: 16px; }
-html.big .add { font-size: 17px; }
-html.big .err { font-size: 15px; }
-html.big .mygoods li { font-size: 16px; }
-html.big .mygoods small { font-size: 15px; }
-html.big .mygoods button { font-size: 15px; }
-html.big .statusrow span { font-size: 15px; }
-html.big .owntools .statusrow button { font-size: 15px; }
-html.big .owntools button { font-size: 16px; }
-html.big .note { font-size: 15px; }
-html.big .pact li { font-size: 16px; }
-html.big .pact li::before { font-size: 15px; }
-html.big .pactlead { font-size: 17px; }
-html.big .lotkick { font-size: 16px; }
-html.big .lotslip small { font-size: 15px; }
-html.big .lotslip span { font-size: 16px; }
-html.big .lotstall span { font-size: 15px; }
-html.big .lottip { font-size: 17px; }
-html.big .lotskip { font-size: 17px; }
-html.big .lotnote { font-size: 15px; }
-html.big .mapslot span { font-size: 15px; }
-html.big .flist span { font-size: 15px; }
-html.big .plist time { font-size: 15px; }
-html.big .phead button { font-size: 15px; }
-html.big .trees em { font-size: 15px; }
-html.big .trees span { font-size: 15px; }
-html.big .stamps button { font-size: 15px; }
-html.big .ringhud { font-size: 15px; }
+
+.trees em.short { display: none; }
+/* 手機（寬度 640px 以下）：介面的字一律放大，11～13px 變 15px、14～17px 各大 2px；電腦維持原樣 */
+@media (max-width: 640px) {
+.brand span { font-size: 15px; }
+.ticker em { font-size: 15px; }
+.route button { font-size: 15px; }
+.route button.fn b { font-size: 19px; }
+.who span { font-size: 15px; }
+.leave { font-size: 16px; }
+.goods strong { font-size: 17px; }
+.goods span { font-size: 15px; }
+.want { font-size: 16px; }
+.gone { font-size: 16px; }
+.brand button { font-size: 15px; }
+.sbtext em { font-size: 15px; }
+.sbtext small { font-size: 15px; }
+.sbbtns button { font-size: 15px; }
+.menu p { font-size: 15px; }
+.menu button { font-size: 16px; }
+.menu button small { font-size: 15px; }
+.seg button { font-size: 17px; }
+.fields label, .sect { font-size: 15px; }
+.roles.mini b { font-size: 15px; }
+.roles small { font-size: 15px; }
+.chips button { font-size: 16px; }
+.steptabs button { font-size: 16px; }
+.steptabs b { font-size: 15px; }
+.stepnav button { font-size: 17px; }
+.prophead button { font-size: 15px; }
+.propgrid button { font-size: 16px; }
+.propgrid button[aria-pressed="true"]::after { font-size: 15px; }
+.quickhead { font-size: 15px; }
+details.more summary { font-size: 16px; }
+.add { font-size: 17px; }
+.err { font-size: 15px; }
+.mygoods li { font-size: 16px; }
+.mygoods small { font-size: 15px; }
+.mygoods button { font-size: 15px; }
+.statusrow span { font-size: 15px; }
+.owntools .statusrow button { font-size: 15px; }
+.owntools button { font-size: 16px; }
+.note { font-size: 15px; }
+.pact li { font-size: 16px; }
+.pact li::before { font-size: 15px; }
+.pactlead { font-size: 17px; }
+.lotkick { font-size: 16px; }
+.lotslip small { font-size: 15px; }
+.lotslip span { font-size: 16px; }
+.lotstall span { font-size: 15px; }
+.lottip { font-size: 17px; }
+.lotskip { font-size: 17px; }
+.lotnote { font-size: 15px; }
+.mapslot span { font-size: 15px; }
+.flist span { font-size: 15px; }
+.plist time { font-size: 15px; }
+.phead button { font-size: 15px; }
+.trees em { font-size: 15px; }
+.trees span { font-size: 15px; }
+.stamps button { font-size: 15px; }
+.ringhud { font-size: 15px; }
+/* 手機上的布農樹名圖鑑：圓圈，圈裡是布農語名字，下面是樹名和年級；不顯示長的介紹 */
+.trees { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px 6px; }
+.trees button, .trees button.locked { justify-items: center; min-height: 0; padding: 2px; text-align: center; background: none; border: 0; color: var(--ink); }
+.trees b { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; border: 3px solid var(--c); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px var(--c); background: #fff; font: 700 12px/1.1 var(--face); letter-spacing: -.2px; transform: rotate(-9deg); }
+.trees button.locked b { border: 2px dashed var(--ink-soft); box-shadow: none; background: none; color: var(--ink-soft); transform: none; }
+.trees em.long, .trees span { display: none; }
+.trees em.short { display: block; font-size: 14px; line-height: 1.3; }
+}
 </style>
 
 <div id="app">
@@ -361,7 +371,7 @@ html.big .ringhud { font-size: 15px; }
     <div class="hint" id="hint"><i aria-hidden="true">&larr;</i>左右滑動，沿街逛逛<i aria-hidden="true">&rarr;</i></div>
     <div class="menu" id="menu" hidden></div>
     <div class="menu fnmenu" id="showMenu" hidden><p>場地</p><button id="goStage">主舞台・市集中間</button><button id="goLawn">草地音樂會・最後面</button></div>
-    <div class="menu fnmenu" id="fnMenu" hidden><p>功能</p><button id="change">換角色</button><button id="timeBtn">切到傍晚</button><button id="shareBtn">做分享卡</button><button id="pactBtn">市集公約</button><button id="bigBtn" aria-pressed="false">大字</button></div>
+    <div class="menu fnmenu" id="fnMenu" hidden><p>功能</p><button id="change">換角色</button><button id="timeBtn">切到傍晚</button><button id="shareBtn">做分享卡</button><button id="pactBtn">市集公約</button></div>
     <div class="actions">
       <button class="enter off" id="enter" aria-hidden="true" tabindex="-1"></button>
       <button class="speak" id="draw" aria-label="試手氣：隨機推薦一個攤位給你"><span aria-hidden="true">🎲 </span>試手氣</button>
@@ -3053,11 +3063,6 @@ html.big .ringhud { font-size: 15px; }
   $('goLawn').onclick = () => walkTo(LAWN);
   routeEl.append(passBtn, fnBtn);
   $('pactBtn').onclick = () => pactRouteBtn.onclick();
-  // 大字：介面的字放大，記在這支手機上
-  const BIG_STORE = 'market-bigtext-v1';
-  const setBig = on => { document.documentElement.classList.toggle('big', on); $('bigBtn').setAttribute('aria-pressed', on ? 'true' : 'false'); $('bigBtn').textContent = on ? '大字：開' : '大字'; try { localStorage.setItem(BIG_STORE, on ? '1' : ''); } catch (e) {} };
-  $('bigBtn').onclick = () => setBig(!document.documentElement.classList.contains('big'));
-  try { if (localStorage.getItem(BIG_STORE) === '1') setBig(true); } catch (e) {}
   routeEl.insertBefore(findBtn, showBtn);
   for (const s of [...STOPS]) s.btn = null;
 
@@ -3594,12 +3599,13 @@ html.big .ringhud { font-size: 15px; }
     const trees = $('passTrees'); trees.textContent = '';
     TREES.forEach((tree, k) => {
       const st = CLASS.find(s => s.trees.includes(k)); if (!st) return;
-      const on = CLASS.some(s => s.trees.includes(k) && stamps.has(s.id)), b = document.createElement('button'), nm = document.createElement('b'), zh = document.createElement('em'), tx = document.createElement('span');
+      const on = CLASS.some(s => s.trees.includes(k) && stamps.has(s.id)), b = document.createElement('button'), nm = document.createElement('b'), zh = document.createElement('em'), sh = document.createElement('em'), tx = document.createElement('span');
       b.style.setProperty('--c', st.color); if (!on) b.className = 'locked';
       nm.textContent = on ? tree[0] : '？？？';
-      zh.textContent = on ? `${tree[1]}・${tree[4]}` : `${tree[4]}的布農語名字`;
+      zh.textContent = on ? `${tree[1]}・${tree[4]}` : `${tree[4]}的布農語名字`; zh.className = 'long';
+      sh.textContent = on ? `${tree[1]}\n${tree[4]}` : tree[4]; sh.className = 'short'; sh.style.whiteSpace = 'pre-line';
       tx.textContent = on ? tree[2] : '走進這個班級的攤位，就能認識它。';
-      b.append(nm, zh, tx); b.onclick = () => passGo(st);
+      b.append(nm, zh, sh, tx); b.setAttribute('aria-label', on ? `${tree[0]}，${tree[1]}，${tree[4]}，走過去` : `${tree[4]}的布農語名字，還沒認識，走過去`); b.onclick = () => passGo(st);
       if (hearted(st)) { const hm = document.createElement('span'); hm.className = 'heartmark'; hm.textContent = '♥'; hm.setAttribute('aria-hidden', 'true'); b.append(hm); }
       trees.append(b);
     });
@@ -3630,7 +3636,9 @@ html.big .ringhud { font-size: 15px; }
   const rand = (a, b) => a + Math.random() * (b - a);
   const gCircle = (x, y, r) => { gx.beginPath(); gx.arc(x, y, r, 0, 6.2832); };
   const gFill = (f, s, w) => { gx.fillStyle = f; gx.fill(); if (s) { gx.strokeStyle = s; gx.lineWidth = w || 2; gx.stroke(); } };
-  const gText = (t, x, y, size, col, font) => { if (size < 15 && document.documentElement.classList.contains('big')) size += 2; gx.font = `700 ${size}px ${font || FACE}`; gx.textAlign = 'center'; gx.textBaseline = 'middle'; gx.fillStyle = col; gx.fillText(t, x, y); };
+  // 手機上遊戲裡的小字大一級
+  const PHONE = matchMedia('(max-width: 640px)');
+  const gText = (t, x, y, size, col, font) => { if (size < 15 && PHONE.matches) size += 2; gx.font = `700 ${size}px ${font || FACE}`; gx.textAlign = 'center'; gx.textBaseline = 'middle'; gx.fillStyle = col; gx.fillText(t, x, y); };
   const gBg = (top, bottom) => { const g = gx.createLinearGradient(0, 0, 0, GH); g.addColorStop(0, top); g.addColorStop(1, bottom); gx.fillStyle = g; gx.fillRect(0, 0, GW, GH); };
   const gRR = (x, y, w, h, r) => { gx.beginPath(); gx.roundRect(x, y, w, h, r); };
   // 共用的小圖

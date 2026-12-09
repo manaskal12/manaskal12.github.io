@@ -3540,7 +3540,7 @@ details.more summary { font-size: 16px; }
     $('app').classList.remove('landing'); bottom.inert = false; $('skipLand').hidden = true;
     const lt = $('landTitle'); lt.hidden = true; lt.classList.remove('show', 'out');
     canvas.focus({ preventScroll: true });
-    if (!pactSeen()) openPact(true);
+    if (needPact || !pactSeen()) { needPact = false; openPact(true); }
     else if (returning) setTimeout(openDress, 500);
     else if (was && was.quick) showCast('飛船把你送回入口了！想去哪一攤，再往前逛吧。', '喵星飛船');
     else showCast(`${me ? me.n : '旅人'}降落成功！歡迎來到 Manaskal。`, '入境廣播');
@@ -3732,7 +3732,8 @@ details.more summary { font-size: 16px; }
   }
   // ================= 開場：太空 → 地球 → 空中看到市集 → 降落 =================
   // 只有第一次來才播。全程可以按「跳過」。空拍是插畫，不代表攤位實際位置
-  let intro = null, flash = 0, suited = false, dressing = false, returning = null;
+  // needPact：只要播了開場，降落後一定出現入境公約（就算以前按過同意）
+  let intro = null, flash = 0, suited = false, dressing = false, returning = null, needPact = false;
   // 看過開場就記下來；以後開場改版，把 v1 改成 v2，大家就會再看到一次
   const INTRO_STORE = 'market-intro-v1';
   const introSeen = () => { try { return localStorage.getItem(INTRO_STORE) === '1'; } catch (e) { return true; } };
@@ -3742,7 +3743,7 @@ details.more summary { font-size: 16px; }
   const STARS = Array.from({ length: 170 }, () => ({ x: irnd(), y: irnd(), r: .4 + irnd() * 1.5, tw: irnd() * 6.28, d: .3 + irnd() * .7 }));
   const DOTS = Array.from({ length: 80 }, (_, i) => ({ u: irnd(), sp: (.006 + irnd() * .01) * (i % 2 ? 1 : -1), lane: irnd(), c: COLORS[i % COLORS.length] }));
   function startIntro() {
-    markIntro();
+    markIntro(); needPact = true;
     if (reduced) { cam = lastCam = LAND_X; endLanding(); return; }
     intro = { t: 0 }; suited = true; cam = lastCam = LAND_X;
     $('app').classList.add('landing', 'intro'); bottom.inert = true; $('skipLand').hidden = false;

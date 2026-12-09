@@ -819,9 +819,21 @@ details.more summary { font-size: 16px; }
     hello: '這攤還空著，換你當攤主？',
     lines: ['這個攤位還沒有人顧，是留給你的！', '按下面的「我要當攤主」，就可以取攤名、佈置攤位、放上你想賣的東西。', '你開的攤位只有你自己看得到，可以隨時回來改。'],
     thanks: '謝謝捧場！', action: '想買', items: [] };
+  // 餐具租借站：放在所有攤位前面，佈置跟一般攤位不同（白色快搭帳篷＋長桌），不算進護照、試手氣和班級攤
+  const RENT = { ...CATS.craft, kind: 'rent', zone: 'info', id: '租借', short: '租借', name: '餐具租借站', owner: '無塑小隊', role: '借碗、杯子和餐具',
+    look: lk('short', 'headband', 'none', 0, 2, 1), dot: '#4fa7a0', statusText: '餐具租借',
+    hello: '沒帶餐具？來這裡借！',
+    lines: ['歡迎來到「餐具租借站」！我們是無塑小隊。', '沒帶自己的碗、杯子或餐具也沒關係，這裡可以借。', '吃完拿回來還給我們，清洗乾淨後再借給下一位。', '租借方式和押金，市集前會公布。', '一起當無塑市集的好朋友！'],
+    thanks: '好，市集當天來這裡借喔！', action: '想借',
+    items: [{ n: '碗', d: '租借方式市集前公布', c: 0 }, { n: '杯子', d: '租借方式市集前公布', c: 0 }, { n: '筷子或叉子', d: '租借方式市集前公布', c: 0 }] };
+  // 餐具租借站先不放上街（怕大家就不帶自己的餐具）；要放回來，把 RENT 加回 STOPS 最前面、再打開下面那行位置設定
   const STOPS = [...CLASS, MINE, ...ADULT.slice(0, HALF), STAGE, ...ADULT.slice(HALF), LAWN];
   { let x = 580; STOPS.forEach((s, i) => { if (i) x += s === LAWN ? 520 : s === STAGE || STOPS[i - 1] === STAGE ? 460 : s === ADULT[0] ? 600 : 440; s.x = x; }); }
-  const STALLS = STOPS.filter(s => s.kind !== 'stage' && s.kind !== 'lawn' && !s.mine), SHOPS = [...STALLS, MINE];
+  STOPS.forEach((s, i) => { s.greet = i % 2 ? 'talk' : 'wave'; });
+  // 餐具租借站靠近一年級的攤位，跟校門口的裝置留一段空間
+  // RENT.x = CLASS[0].x - 300;
+  RENT.x = -99999;
+  const STALLS = STOPS.filter(s => s.kind !== 'stage' && s.kind !== 'lawn' && s.kind !== 'rent' && !s.mine), SHOPS = [...STALLS, MINE];
   const LAWN_START = LAWN.x - 300, END = LAWN.x + 160;
   const ZONE_SIGNS = [
     { x: (MINE.x + ADULT[0].x) / 2, title: '市集攤位', sub: '一路逛到草地音樂會', c: '#1f8a8a' },
@@ -1803,15 +1815,28 @@ details.more summary { font-size: 16px; }
 
   const DEFAULT_OWNER = { meal: ['bun', ''], play: ['short', 'cap'], visor: ['pony', 'visor'], beanie: ['short', 'beanie'], bun: ['curly', ''], band: ['short', 'band'], bob: ['pony', ''], drink: ['long', 'flower'] };
   function drawOwner(st, t, talking, wave) {
+    // 打招呼的方式：沿街一攤揮手、一攤張口吆喝（greet 由 STOPS 的順序決定）；吆喝的攤主一句一句地講，中間會停一下換氣
+    if (st.greet === 'talk' && !talking) {
+      if (wave > .25 && !reduced) { const phrase = Math.sin(t * 1.7 + st.x * .01) > -.35; talking = phrase ? 'call' : false; }
+      wave = 0;
+    }
     // 攤主自己佈置過就用攤主的扮裝，否則用 SHOP_LIST 幫他設定的 look，都沒有才用預設
     const x = -28, c = 304, v = st.vendor || st.look;
     const shirt = v ? COLORS[v.c] || COLORS[0] : st.shirt, skin = v ? SKINS[v.s] || SKINS[0] : st.skin;
     const [hair, wear] = v ? [v.hairStyle || 'short', v.hat || 'none'] : (DEFAULT_OWNER[st.style] || ['short', '']), face = (v && v.face) || 'none';
     const hairC = v ? HAIR_COLORS[v.hairC] || HAIR_COLORS[0] : st.style === 'band' ? '#2a2030' : st.hair;
     if (hair === 'long') { ctx.save(); ctx.translate(x, c + 20); ctx.scale(1.2, 1.2); ctx.translate(-x, -(c + 20)); ctx.beginPath(); ctx.moveTo(x - 23, c - 6); ctx.quadraticCurveTo(x - 27, c + 26, x - 18, c + 44); ctx.lineTo(x + 18, c + 44); ctx.quadraticCurveTo(x + 27, c + 26, x + 23, c - 6); ctx.closePath(); fs(hairC, INK, 2); ctx.restore(); }
+    // 揮手：跟逛街的人一樣是一整條衣服顏色的手臂＋圓圓的手，從身體側邊長出來（先畫手臂再畫身體，接縫就藏在衣服後面）
+    if (wave > .04) {
+      // 舉手要乾脆：靠近一點點就很快舉起來（smoothstep），手從身體旁邊往上舉，不會先躲到身體後面
+      const q = clamp((wave - .04) / .3, 0, 1), w = q * q * (3 - 2 * q), sx = x + 16, sy = 334;
+      const swing = reduced ? 0 : Math.sin(t * 8.5) * .32 + Math.sin(t * 4.25) * .05;
+      const ang = 1.25 + (Math.PI - 1 - swing - 1.25) * w, len = 28;
+      limb(sx, sy, sx + Math.sin(ang) * len, sy + Math.cos(ang) * len, shirt, 8.5);
+      circle(sx + Math.sin(ang) * (len + 2), sy + Math.cos(ang) * (len + 2), 4.8); fs(skin, INK, 1.7);
+    }
     rr(x - 21, 322, 42, 44, 11); fs(shirt, INK, 2);
     rr(x - 13, 332, 26, 34, 3); fs(v ? '#fff3d6' : st.apron, INK, 1.6);
-    if (wave > .04) limb(x + 18, 336, x + 36 + Math.sin(t * 9) * 4 * wave, 336 - 26 * wave, shirt, 7);
     ctx.save(); ctx.translate(x, c + 20); ctx.scale(1.2, 1.2); ctx.translate(-x, -(c + 20));
     // hair behind the face
     // tight short perm: many small curls hugging the top of the head
@@ -1883,7 +1908,7 @@ details.more summary { font-size: 16px; }
     else { circle(x - 7, c + 1, 2.3); ctx.fill(); circle(x + 7, c + 1, 2.3); ctx.fill(); }
     ctx.fillStyle = 'rgba(226,96,84,.42)'; circle(x - 12, c + 7, 3.4); ctx.fill(); circle(x + 12, c + 7, 3.4); ctx.fill();
     if (face === 'glasses' || face === 'both') { ctx.strokeStyle = INK; ctx.lineWidth = 1.8; for (const d of [-1, 1]) { circle(x + d * 7.5, c + 1, 5.6); ctx.fillStyle = 'rgba(220,240,250,.25)'; ctx.fill(); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(x - 2, c); ctx.quadraticCurveTo(x, c - 1.5, x + 2, c); ctx.moveTo(x - 13, c); ctx.lineTo(x - 19.5, c - 2); ctx.moveTo(x + 13, c); ctx.lineTo(x + 19.5, c - 2); ctx.stroke(); }
-    if (talking) { ctx.beginPath(); ctx.ellipse(x, c + 10, 4, 1.4 + Math.abs(Math.sin(t * 17)) * 3.2, 0, 0, 6.2832); ctx.fillStyle = '#7a2c2c'; ctx.fill(); ctx.stroke(); }
+    if (talking) { const open = talking === 'call' ? 1.6 + Math.abs(Math.sin(t * 7.5)) * 4.2 : 1.4 + Math.abs(Math.sin(t * 17)) * 3.2; ctx.beginPath(); ctx.ellipse(x, c + 10, talking === 'call' ? 4.6 : 4, open, 0, 0, 6.2832); ctx.fillStyle = '#7a2c2c'; ctx.fill(); ctx.stroke(); }
     else { ctx.beginPath(); ctx.arc(x, c + 7, 5, .25, Math.PI - .25); ctx.strokeStyle = face === 'beard' || face === 'both' ? '#fff3d6' : INK; ctx.stroke(); ctx.strokeStyle = INK; }
     ctx.restore();
   }
@@ -2837,6 +2862,48 @@ details.more summary { font-size: 16px; }
     }
     ctx.strokeStyle = mix('#3a2a20', '#6a4a2a', dayT); ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(x - 30, base - 30); ctx.lineTo(x - 12, base - 50); ctx.stroke();
   }
+  // 餐具租借站：白色快搭帳篷、鋪白布的長桌，桌上一疊疊碗、杯子和插著筷子、叉子的餐具筒，旁邊一個歸還籃
+  function drawRent(t) {
+    const st = RENT, near = st.near || 0, tone = c => mix('#2b2a55', c, .58 + .42 * dayT);
+    ctx.save(); ctx.translate(st.x, 0);
+    glow(0, 438, 170, 50, 'rgba(255,220,160,.28)');
+    // 帳篷腳
+    ctx.fillStyle = tone('#9aa3ad'); for (const px of [-118, 112]) { rr(px, 214, 6, 222, 2); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.stroke(); }
+    // 帳篷頂：白色斜面＋青綠色的波浪邊
+    ctx.beginPath(); ctx.moveTo(-96, 176); ctx.lineTo(96, 176); ctx.lineTo(132, 214); ctx.lineTo(-132, 214); ctx.closePath(); fs(tone('#fbf8ef'), INK, 2.4);
+    ctx.beginPath(); ctx.moveTo(0, 168); ctx.lineTo(-96, 176); ctx.lineTo(96, 176); ctx.closePath(); fs(tone('#f1ecdf'), INK, 2);
+    ctx.beginPath(); ctx.moveTo(-132, 214);
+    for (let i = 0; i < 11; i++) { const x0 = -132 + i * 24; ctx.quadraticCurveTo(x0 + 12, 234, x0 + 24, 214); }
+    ctx.closePath(); fs(tone('#4fa7a0'), INK, 2.2);
+    // 掛在帳篷下的招牌
+    ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(-40, 222); ctx.lineTo(-40, 238); ctx.moveTo(40, 222); ctx.lineTo(40, 238); ctx.stroke();
+    rr(-62, 236, 124, 34, 7); fs(tone(PAPER), INK, 2.2);
+    label('餐具租借', 0, 254, `700 20px ${FACE}`, INK);
+    // 攤主（在桌子後面）
+    drawOwner(st, t, inside === st && typing, inside === st ? .6 : near);
+    // 長桌：白桌布、青綠色桌邊
+    rr(-112, 358, 224, 12, 2); fs(tone('#fbf8ef'), INK, 2.2);
+    // 桌布一路垂到地上，攤主站在桌子後面（跟其他攤位一樣只露出上半身）
+    ctx.beginPath(); ctx.moveTo(-112, 370); ctx.lineTo(112, 370); ctx.lineTo(118, 434); ctx.lineTo(-118, 434); ctx.closePath(); fs(tone('#f4efe4'), INK, 2.2);
+    ctx.strokeStyle = 'rgba(29,26,54,.12)'; ctx.lineWidth = 1.4; for (const fx of [-70, -24, 24, 70]) { ctx.beginPath(); ctx.moveTo(fx, 372); ctx.lineTo(fx * 1.04, 424); ctx.stroke(); }
+    ctx.fillStyle = tone('#4fa7a0'); ctx.fillRect(-117, 424, 234, 8);
+    // 桌上：三疊碗
+    for (const [bx, n] of [[18, 4], [44, 3], [70, 5]]) for (let i = 0; i < n; i++) { const y = 356 - i * 6; ctx.beginPath(); ctx.moveTo(bx - 11, y - 6); ctx.quadraticCurveTo(bx, y + 4, bx + 11, y - 6); ctx.closePath(); fs(tone(['#fff3d6', '#efc25a', '#fbf8ef'][i % 3]), INK, 1.4); }
+    // 一疊杯子
+    for (let i = 0; i < 4; i++) { const y = 356 - i * 7; ctx.beginPath(); ctx.moveTo(-82, y - 9); ctx.lineTo(-68, y - 9); ctx.lineTo(-70, y); ctx.lineTo(-80, y); ctx.closePath(); fs(tone(i % 2 ? '#4fa7a0' : '#e85d2f'), INK, 1.3); }
+    // 餐具筒
+    ctx.strokeStyle = tone('#8a5a3c'); ctx.lineWidth = 2; for (const dx of [-5, -1, 3, 6]) { ctx.beginPath(); ctx.moveTo(-50 + dx, 344); ctx.lineTo(-50 + dx * 1.6, 324); ctx.stroke(); }
+    // 一支叉子
+    ctx.strokeStyle = tone('#aeb8c8'); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(-41, 344); ctx.lineTo(-39, 328); for (const dx of [-3, 0, 3]) { ctx.moveTo(-39 + dx, 328); ctx.lineTo(-39 + dx * 1.1, 320); } ctx.moveTo(-42, 328); ctx.lineTo(-36, 328); ctx.stroke();
+    rr(-60, 340, 20, 18, 3); fs(tone('#e9e4d6'), INK, 1.6);
+    // 歸還籃
+    ctx.save(); ctx.translate(140, 0);
+    ctx.beginPath(); ctx.moveTo(-24, 410); ctx.lineTo(24, 410); ctx.lineTo(20, 436); ctx.lineTo(-20, 436); ctx.closePath(); fs(tone('#c49a5c'), INK, 2);
+    ctx.strokeStyle = 'rgba(70,42,24,.45)'; ctx.lineWidth = 1.2; for (const y of [418, 426]) { ctx.beginPath(); ctx.moveTo(-22, y); ctx.lineTo(22, y); ctx.stroke(); }
+    rr(-18, 392, 36, 18, 4); fs(tone(PAPER), INK, 1.6); label('歸還', 0, 401, `700 12px ${UI}`, INK);
+    ctx.restore();
+    ctx.restore();
+  }
   function drawStage(t) {
     const st = STAGE, x = st.x;
     ctx.save(); ctx.translate(x, 0);
@@ -2918,7 +2985,7 @@ details.more summary { font-size: 16px; }
     const ul = $('goods'); ul.textContent = '';
     const head = $('goodsHead'), hasItems = (st.vendor && st.vendor.items.length) || (st.items && st.items.length);
     head.hidden = !hasItems;
-    head.textContent = st === STAGE ? '今日節目' : st === LAWN ? '演出節目' : st === INFO ? '校園活動' : '主打商品';
+    head.textContent = st === STAGE ? '今日節目' : st === LAWN ? '演出節目' : st === INFO ? '校園活動' : st === RENT ? '可以借的餐具' : '主打商品';
     const extra = st.vendor ? st.vendor.items.map(x => (x.view = x.view || { n: x.n, d: goodMeta(x) || '　', c: 0 })) : [];
     (extra.length ? extra : st.items).slice(0, st === STAGE ? 99 : MAX_ITEMS).forEach(item => {
       const li = document.createElement('li');
@@ -3083,7 +3150,7 @@ details.more summary { font-size: 16px; }
   // 手作・文創：買得到的手作商品；生活體驗：現場動手做、畫畫、種植栽、剪髮
   const CAT_LABEL = { eat: '吃的', drink: '喝的・冰品', craft: '手作・文創', life: '生活體驗' };
   const catOf = s => s.cat || (s.short === '社區' ? 'life' : CAT_OF[s.kind]);
-  const FINDER_GROUPS = [[['class'], '班級攤', '國小到高中'], [['front', 'back'], '市集攤位', ''], [['intro', 'info', 'show'], '入口、學校和舞台', '']];
+  const FINDER_GROUPS = [[['class'], '班級攤', '國小到高中'], [['front', 'back'], '市集攤位', ''], [['intro', 'info', 'show'], '入口、服務和舞台', '']];
   function renderFinder() {
     const cats = $('finderCats'); cats.textContent = '';
     const kinds = Object.keys(CAT_LABEL).filter(k => STALLS.some(s => catOf(s) === k));
@@ -5085,6 +5152,7 @@ details.more summary { font-size: 16px; }
     const visible = s => s.x > a - 170 && s.x < b + 170;
     for (const s of SHOPS) if (s !== inside && visible(s)) drawStall(s, amb);
     if (inside !== STAGE && visible(STAGE)) drawStage(amb);
+    if (inside !== RENT && visible(RENT)) drawRent(amb);
     if (inside !== LAWN && LAWN.x > a - 260 && LAWN.x < b + 260) drawLawn(amb);
     if (b > LAWN.x + 180 && PAD.x < b + 200 + (PAD.x - LAWN.x) && inside !== LAWN) drawPad(amb);
     if (z > .01) {
@@ -5093,6 +5161,7 @@ details.more summary { font-size: 16px; }
       if (inside === INFO) drawGate(amb);
       if (inside === INTRO) drawArch(amb);
       if (inside === STAGE) drawStage(amb);
+      if (inside === RENT) drawRent(amb);
       if (inside === LAWN) drawLawn(amb);
     }
     const crowdA = 1 - z;

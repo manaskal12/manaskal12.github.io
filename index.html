@@ -402,7 +402,7 @@ details.more summary { font-size: 16px; }
   <canvas id="scene" tabindex="0" role="img" aria-label="布農族學校操場上的市集，後面有家屋、小米田、校舍和森林，可以用方向鍵或左右滑動往前逛，按 Enter 走進攤位"></canvas>
 
   <div class="top">
-    <div class="brand compact" id="brand" role="button" tabindex="0" aria-expanded="false" aria-controls="infoCard" aria-label="Manaskal 市集，點一下看日期、時間和地點"><div class="brandrow"><b>Manaskal 市集</b><span class="bshort" id="bShort">1/9（六）</span><i class="binfoi" aria-hidden="true">i</i></div></div>
+    <div class="brand compact" id="brand" role="button" tabindex="0" aria-expanded="false" aria-controls="infoCard" aria-label="Manaskal 市集，點一下看日期、時間和地點"><div class="brandrow"><b>Manaskal 市集</b><span class="bshort" id="bShort"></span><i class="binfoi" aria-hidden="true">i</i></div></div>
     <div class="stagebar" id="stagebar" hidden>
       <div class="sbtext" aria-live="polite"><em id="sbTag">主舞台</em><strong id="sbText"></strong><small id="sbMeta"></small></div>
       <div class="sbbtns"><button id="sbRemind">提醒我</button><button id="sbGo">走去舞台</button></div>
@@ -3541,6 +3541,7 @@ details.more summary { font-size: 16px; }
     const lt = $('landTitle'); lt.hidden = true; lt.classList.remove('show', 'out');
     canvas.focus({ preventScroll: true });
     if (!pactSeen()) openPact(true);
+    else if (returning) setTimeout(openDress, 500);
     else if (was && was.quick) showCast('飛船把你送回入口了！想去哪一攤，再往前逛吧。', '喵星飛船');
     else showCast(`${me ? me.n : '旅人'}降落成功！歡迎來到 Manaskal。`, '入境廣播');
   }
@@ -3731,12 +3732,17 @@ details.more summary { font-size: 16px; }
   }
   // ================= 開場：太空 → 地球 → 空中看到市集 → 降落 =================
   // 只有第一次來才播。全程可以按「跳過」。空拍是插畫，不代表攤位實際位置
-  let intro = null, flash = 0, suited = false, dressing = false;
+  let intro = null, flash = 0, suited = false, dressing = false, returning = null;
+  // 看過開場就記下來；以後開場改版，把 v1 改成 v2，大家就會再看到一次
+  const INTRO_STORE = 'market-intro-v1';
+  const introSeen = () => { try { return localStorage.getItem(INTRO_STORE) === '1'; } catch (e) { return true; } };
+  const markIntro = () => { try { localStorage.setItem(INTRO_STORE, '1'); } catch (e) {} };
   const I_SPACE = 3.4, I_EARTH = 5.8, INTRO_DUR = 9.4;
   const irnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
   const STARS = Array.from({ length: 170 }, () => ({ x: irnd(), y: irnd(), r: .4 + irnd() * 1.5, tw: irnd() * 6.28, d: .3 + irnd() * .7 }));
   const DOTS = Array.from({ length: 80 }, (_, i) => ({ u: irnd(), sp: (.006 + irnd() * .01) * (i % 2 ? 1 : -1), lane: irnd(), c: COLORS[i % COLORS.length] }));
   function startIntro() {
+    markIntro();
     if (reduced) { cam = lastCam = LAND_X; endLanding(); return; }
     intro = { t: 0 }; suited = true; cam = lastCam = LAND_X;
     $('app').classList.add('landing', 'intro'); bottom.inert = true; $('skipLand').hidden = false;
@@ -3892,12 +3898,23 @@ details.more summary { font-size: 16px; }
   }
   // 變裝站：入境之後脫下頭盔，可以維持喵星人，也可以換一套地球的打扮
   function openDress() {
+    if (dressing) return;
+    // 以前來過的人：先把上次的角色和名字放回來，一鍵就能換回去
+    const back = returning; if (back) { me = back; returning = null; }
     dressing = true; suited = false;
     openPicker('v');
     $('modeSeg').hidden = true; $('pickLeave').hidden = true; $('dressKeep').hidden = false;
-    $('pickTitle').textContent = '換上地球的裝扮？';
     $('go').textContent = '換好了，去逛市集';
-    $('pickNote').textContent = '喵星人脫下太空頭盔了！可以就這樣去逛，也可以挑一套地球人的打扮，混進市集裡。';
+    if (back && back.a !== 'cat') {
+      const lb = roleOf(back).label;
+      $('pickTitle').textContent = '歡迎回來！';
+      $('dressKeep').textContent = `換回上次的${lb} →`;
+      $('pickNote').textContent = `喵星人脫下太空頭盔了！要換回上次的「${lb}」，還是試試別的打扮？`;
+    } else {
+      $('pickTitle').textContent = back ? '歡迎回來！換上地球的裝扮？' : '換上地球的裝扮？';
+      $('dressKeep').textContent = '不用換，就用喵星人去逛 →';
+      $('pickNote').textContent = '喵星人脫下太空頭盔了！可以就這樣去逛，也可以挑一套地球人的打扮，混進市集裡。';
+    }
   }
   function finishDress() {
     if (!dressing) return;
@@ -4029,7 +4046,7 @@ details.more summary { font-size: 16px; }
   function paintPass() {
     passBtn.innerHTML = `<b aria-hidden="true">${stamps.size}/${STALLS.length}</b>護照`;
     passBtn.setAttribute('aria-label', `我的市集護照，已經蓋了 ${stamps.size} 個章，總共 ${STALLS.length} 攤`);
-    const cd = countdownText(); $('bShort').textContent = cd ? `${MARKET.day}・${cd}` : MARKET.day;
+    const cd = countdownText(); $('bShort').textContent = cd || MARKET.day;
   }
   let popTimer = 0;
   function stamp(st) {
@@ -5148,9 +5165,12 @@ details.more summary { font-size: 16px; }
   resize();
   buildMenu();
   // 第一次來不用先填表：預設是喵星旅人，想換角色到「功能」裡換
-  // 只有第一次來（還沒有存過角色）才看降落；之後打開直接站在入口
+  // 還沒看過開場的人才播（第一次來，或以前來過但還沒看過新開場）；看過的人打開直接站在入口
   $('picker').hidden = true;
   if (!me) { me = { r: 'v', a: 'cat', c: 0, s: 0, n: '喵星旅人' }; try { localStorage.setItem(STORE, JSON.stringify(me)); } catch (e) {} startIntro(); }
+  // 以前來過、但還沒看過新開場：一樣播一次，降落的是穿太空服的喵星人，入境後再換回上次的角色（這段期間不存檔）
+  // 網址後面加 #intro（例如分享到社群的連結）：不管看過幾次都從開場播起
+  else if (!introSeen() || location.hash === '#intro') { returning = { ...me }; me = { ...me, a: 'cat', c: 0, n: '喵星旅人' }; startIntro(); }
   else { cam = lastCam = LAND_X; if (!pactSeen()) openPact(true); }
   requestAnimationFrame(frame);
   (async () => {

@@ -1771,7 +1771,7 @@ details.more summary { font-size: 16px; }
     ctx.strokeStyle = 'rgba(110,70,36,.35)'; ctx.lineWidth = 1.4;
     for (const gy of [by + 9, by + 22]) { ctx.beginPath(); ctx.moveTo(bx0 + 8, gy); ctx.bezierCurveTo(bx0 + 60, gy - 3, bx0 + 120, gy + 3, bx0 + bw - 8, gy); ctx.stroke(); }
     ctx.fillStyle = tone('#6b4a30'); for (const nx of [bx0 + 8, bx0 + bw - 8]) { circle(nx, by + bh / 2, 2.2); ctx.fill(); }
-    label('實驗高級中學', mx, by + bh / 2 + 1, `700 21px ${FACE}`, INK);
+    label('實驗高級中小學', mx, by + bh / 2 + 1, `700 21px ${FACE}`, INK);
 
     // three-stone hearth with a basin, in front of the plaques
     const fx = 172, base = 446;
@@ -5160,7 +5160,7 @@ details.more summary { font-size: 16px; }
     catch (err) { if (!frame.warned) { frame.warned = true; console.error(err); } }
   }
   if (document.fonts && document.fonts.load) {
-    const all = STOPS.map(s => s.name + s.hello).join('') + CHATTER.join('') + '孩子的攤位街一到六年級國小到高中班級攤市集前段後段找攤位全部演出巴楠花部落實驗高級中學Manaskal回收今日叫賣大賽完售推薦試吃點心飲品咖啡烤炸物手作冰淇淋餐點玩樂想玩1234567890:';
+    const all = STOPS.map(s => s.name + s.hello).join('') + CHATTER.join('') + '孩子的攤位街一到六年級國小到高中班級攤市集前段後段找攤位全部演出巴楠花部落實驗高級中小學Manaskal回收今日叫賣大賽完售推薦試吃點心飲品咖啡烤炸物手作冰淇淋餐點玩樂想玩1234567890:';
     document.fonts.load(`700 24px "LXGW WenKai TC"`, all).then(() => wrapCache.clear()).catch(() => {});
     document.fonts.load(`700 14px "Noto Sans TC"`, '順暢快賣完排隊中叫到27號A-01B-03C-04').catch(() => {});
   }

@@ -3859,7 +3859,7 @@ details.more summary { font-size: 16px; }
     ctx.save(); ctx.translate(sx, sy); ctx.scale(sk * (1 - go * .7), sk * (1 - go * .7));
     drawShip3D({ x: 0, y: 0, z: 1, tilt: Math.sin(it * 1.3) * .06 + go * .5, a: 1 }, it, 0);
     ctx.restore();
-    if (it > 1.3 && it < 2.7) bubble(sx, sy - 66 * sk, '咦？地球上有個好熱鬧的地方…', clamp(Math.min(it - 1.3, 2.7 - it) * 4, 0, 1), clamp(15 * sk / 1.3, 14, 20));
+    if (it > 1.3 && it < 2.7) bubble(sx, sy - 66 * sk, '咦？地球上有個好熱鬧的地方…', clamp(Math.min(it - 1.3, 2.7 - it) * 4, 0, 1), clamp(17 * sk / 1.2, 17, 22));
   }
   function drawEarth(k) {
     const m = Math.min(W, H), e = easeIO(k);

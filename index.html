@@ -5043,7 +5043,8 @@ details.more summary { font-size: 16px; }
     if (!down.moved && performance.now() - down.time < 450) {
       const wx = (e.clientX - W / 2) / S + cam, wy = (e.clientY - CY) / S + FY;
       if (padLit() && wx > PAD.x - 50 && wx < PAD.x + 90 && wy > 420 && wy < 550) { down = null; canvas.classList.remove('dragging'); startPickup(false); return; }
-      const hit = STOPS.find(s => Math.abs(wx - s.x) < 135 && wy > 165 && wy < 440);
+      // 入口的 Manaskal 和學校介紹：點頭上冒出來的對話泡泡也能走進去（其他攤位不用）
+      const hit = [INTRO, INFO].find(s => s.near > .3 && Math.abs(wx - s.x) < 150 && wy > 76 && wy < 146) || STOPS.find(s => Math.abs(wx - s.x) < 135 && wy > 165 && wy < 440);
       if (hit) { if (Math.abs(cam - hit.x) < 40) openStop(hit); else { auto = hit.x; autoEnter = hit; } }
       vel = 0;
     }
@@ -5126,6 +5127,7 @@ details.more summary { font-size: 16px; }
     if (sbUntil && t > sbUntil) { sb.hidden = true; sbUntil = 0; hotUntil = 0; sb.classList.remove('hot'); sbKey = ''; }
     if (broadcasting && t > castEnd) { $('ticker').classList.add('off'); broadcasting = false; }
     if (Math.abs(dayT - dayTarget) > .002) { dayT += (dayTarget - dayT) * Math.min(1, dt * 2.6); if (Math.abs(dayT - dayTarget) <= .002) dayT = dayTarget; buildPalette(); }
+    $('app').classList.toggle('dusk', dayT < .5);
     stageTick(dt);
     if (typing) {
       sayClock += dt;

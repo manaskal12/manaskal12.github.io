@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="artifact-thumbnail" href="thumb.jpg">
-<meta property="og:title" content="Manaskal 市集｜1/9（六）13:00–20:00 巴楠花部落實驗高級中學見">
-<meta property="og:description" content="1/9（六）13:00–20:00，在高雄杉林巴楠花部落實驗高級中學（操場旁的雨豆樹下）相聚！班級攤、市集好物、草地音樂會和月光晚會。出發前先上網逛一圈，挑好想去的攤位。">
+<meta property="og:title" content="Manaskal 市集｜1/9（六）12:30–20:00 巴楠花部落實驗高級中學見">
+<meta property="og:description" content="1/9（六）12:30–20:00，在高雄杉林巴楠花部落實驗高級中學（操場旁的雨豆樹下）相聚！班級攤、市集好物、草地音樂會和月光晚會。出發前先上網逛一圈，挑好想去的攤位。">
 <!-- 社群預覽要用完整網址；thumb.jpg 跟 index.html 放在網站同一個資料夾 -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://manaskal12.github.io/">
@@ -422,7 +422,7 @@ details.more summary { font-size: 16px; }
     <div class="ticker off" id="ticker" aria-live="polite"><em id="tickerLabel">大會廣播</em><span id="tickerText"></span></div>
   </div>
 
-  <div class="fninfo infocard" id="infoCard" hidden><b>市集資訊</b><div><em>日期</em>1/9（六）</div><div><em>時間</em>13:00–20:00</div><div><em>地點</em>高雄杉林・巴楠花部落實驗高級中學 操場旁的雨豆樹下</div><small>攤位佈置和位置以現場為主</small></div>
+  <div class="fninfo infocard" id="infoCard" hidden><b>市集資訊</b><div><em>日期</em>1/9（六）</div><div><em>時間</em>12:30–20:00</div><div><em>地點</em>高雄杉林・巴楠花部落實驗高級中學 操場旁的雨豆樹下</div><small>攤位佈置和位置以現場為主</small></div>
   <div class="landtitle" id="landTitle" hidden aria-hidden="true"><small>歡迎降落</small><b>Manaskal</b><span>開心相聚的市集</span></div>
   <button class="skipland" id="skipLand" hidden>跳過降落 ›</button>
   <div class="bottom" id="bottom">
@@ -546,7 +546,7 @@ details.more summary { font-size: 16px; }
   <div class="picker" id="program" role="dialog" aria-modal="true" aria-labelledby="programTitle" hidden>
     <div class="sheet finder">
       <h1 id="programTitle">今日節目單</h1>
-      <p class="proginfo"><em>1/9（六）13:00–20:00</em>巴楠花部落實驗高級中學 操場旁的雨豆樹下</p>
+      <p class="proginfo"><em>1/9（六）12:30–20:00</em>巴楠花部落實驗高級中學 操場旁的雨豆樹下</p>
       <div id="programList"></div>
       <button class="lotskip" id="programClose">關閉</button>
     </div>
@@ -1687,24 +1687,27 @@ details.more summary { font-size: 16px; }
     }
   }
   function drawArch(t) {
+    const BOARD = '#d6aa72', GRAIN = true, TITLE = INK, SUBC = '#8a1f1b';
     const x = -250;
-    ctx.fillStyle = WOOD;
     for (const d of [-132, 124]) { rr(x + d, 196, 13, 278, 3); fs(WOOD, INK, 2); }
-    rr(x - 160, 172, 320, 70, 6); fs('#d6aa72', INK, 3);
-    ctx.strokeStyle = 'rgba(122,82,46,.35)'; ctx.lineWidth = 1.5;
-    for (const gy of [194, 206, 218]) { ctx.beginPath(); ctx.moveTo(x - 150, gy); ctx.bezierCurveTo(x - 60, gy - 3, x + 40, gy + 3, x + 150, gy); ctx.stroke(); }
+    rr(x - 160, 172, 320, 70, 6); fs(BOARD, INK, 3);
+    if (GRAIN) { ctx.strokeStyle = 'rgba(122,82,46,.35)'; ctx.lineWidth = 1.5; for (const gy of [194, 206, 218]) { ctx.beginPath(); ctx.moveTo(x - 150, gy); ctx.bezierCurveTo(x - 60, gy - 3, x + 40, gy + 3, x + 150, gy); ctx.stroke(); } }
+    // 邀請卡紋樣帶：暗紅底、金色上下三角、米白菱形
     for (const by of [172, 230]) {
-      rr(x - 160, by, 320, 12, 3); fs('#c23b2e', INK, 2);
-      ctx.strokeStyle = '#efc25a'; ctx.lineWidth = 2; ctx.beginPath();
-      for (let k = 0; k <= 32; k++) ctx.lineTo(x - 156 + k * 9.75, by + (k % 2 ? 3 : 9));
-      ctx.stroke();
+      rr(x - 160, by, 320, 12, 3); fs('#5c1412', INK, 2);
+      ctx.save(); ctx.beginPath(); ctx.rect(x - 158, by + 1, 316, 10); ctx.clip();
+      for (let k = 0; k < 14; k++) { const cx = x - 160 + k * 24;
+        ctx.beginPath(); ctx.moveTo(cx, by + 12); ctx.lineTo(cx + 6, by + 3); ctx.lineTo(cx + 12, by + 12); ctx.closePath(); ctx.fillStyle = '#f0b43a'; ctx.fill();
+        ctx.beginPath(); ctx.moveTo(cx + 18, by + 1.5); ctx.lineTo(cx + 21.5, by + 6); ctx.lineTo(cx + 18, by + 10.5); ctx.lineTo(cx + 14.5, by + 6); ctx.closePath(); ctx.fillStyle = '#f6e3b8'; ctx.fill(); }
+      ctx.restore();
     }
-    label('Manaskal', x, 207, `700 34px ${FACE}`, INK);
+    label('Manaskal', x, 200, `700 30px ${FACE}`, TITLE);
+    label('我們敬畏 min SAPUZ', x, 221, `700 11px ${UI}`, SUBC);
     for (const d of [-112, -56, 56, 112]) {
       const sway = reduced ? 0 : Math.sin(t * 1.4 + d) * 2;
-      rr(x + d - 7 + sway, 234, 14, 40, 2); fs('#2d2a4e', INK, 2);
-      ctx.fillStyle = '#efc25a';
-      for (let y = 238; y < 270; y += 11) { ctx.beginPath(); ctx.moveTo(x + d + sway, y); ctx.lineTo(x + d + 5 + sway, y + 5); ctx.lineTo(x + d + sway, y + 10); ctx.lineTo(x + d - 5 + sway, y + 5); ctx.closePath(); ctx.fill(); }
+      rr(x + d - 7 + sway, 244, 14, 34, 2); fs('#8a1f1b', INK, 2);
+      ctx.fillStyle = '#f0b43a';
+      for (let y = 247; y < 274; y += 10) { ctx.beginPath(); ctx.moveTo(x + d + sway, y); ctx.lineTo(x + d + 4.5 + sway, y + 4.5); ctx.lineTo(x + d + sway, y + 9); ctx.lineTo(x + d - 4.5 + sway, y + 4.5); ctx.closePath(); ctx.fill(); }
     }
   }
   function drawGate(t) {
@@ -3119,7 +3122,7 @@ details.more summary { font-size: 16px; }
   // ---------- 今日節目單：主舞台、草地音樂會和校園活動放在一起，提醒和攤位裡的是同一份
   let programOpen = false;
   // 節目單：照邀請卡的時間表，全部依開始時間排成一張表（市集本身也是一列）；萬物有靈藝術祭是靜態展，放在最下面另外註明
-  const MARKET_ROW = { n: '藝術文化無塑市集', d: '13:00 到 20:00', sortAt: 780 };
+  const MARKET_ROW = { n: '藝術文化無塑市集', d: '12:30 到 20:00', sortAt: 750 };
   const toMin = it => { const m = /(\d{1,2}):(\d{2})/.exec(it.d || ''); return it.start != null ? it.start : it.sortAt != null ? it.sortAt : m ? m[1] * 60 + +m[2] : 9999; };
   const isArt = it => it.n.startsWith('萬物有靈');
   const programRows = () => {
@@ -4116,7 +4119,7 @@ details.more summary { font-size: 16px; }
   // 市集日期確定後填在這裡，例如 '2026-12-05'；空白時顯示「日期即將公布」
   // 網站上線的網址，會印在一日攤主卡上；換網址時只要改這一行
   const SITE_URL = 'manaskal12.github.io';
-  const MARKET = { date: '2027-01-09', day: '1/9（六）', when: '1/9（六）13:00–20:00', place: `${INFO.owner} 操場旁的雨豆樹下` };
+  const MARKET = { date: '2027-01-09', day: '1/9（六）', when: '1/9（六）12:30–20:00', place: `${INFO.owner} 操場旁的雨豆樹下` };
   const STAMP_STORE = 'market-stamps-v1', RING_STORE = 'market-ring-v1', HEART_STORE = 'market-hearts-v1';
   // 想去：記的是「攤位編號|商品名稱」，攤位順序調整也不會指錯
   const hearts = new Set();
@@ -4974,7 +4977,7 @@ details.more summary { font-size: 16px; }
   }
 
   // ---------- main stage programme. Demo clock: 1 market minute passes every 3 seconds.
-  const PROGRAMME = STAGE.items.filter(x => x.start != null), DAY_START = 765, DAY_END = 1231, MIN_PER_SEC = 1 / 3;
+  const PROGRAMME = STAGE.items.filter(x => x.start != null), DAY_START = 735, DAY_END = 1231, MIN_PER_SEC = 1 / 3;
   // 市集當天（台灣時間 MARKET.date）改用真正的時間，提醒會照實際時刻跳出；其他日子用示範快轉
   const taipeiNow = () => { const d = new Date(Date.now() + 8 * 3600e3); return { day: d.toISOString().slice(0, 10), min: d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60 }; };
   const realDay = () => !!MARKET.date && taipeiNow().day === MARKET.date;

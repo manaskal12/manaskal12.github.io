@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="artifact-thumbnail" href="thumb.jpg">
 <meta property="og:title" content="Manaskal 市集｜1/9（六）13:00–20:00 巴楠花部落實驗高級中學見">
-<meta property="og:description" content="1/9（六）13:00–20:00，在高雄杉林巴楠花部落實驗高級中學（操場旁）相聚！班級攤、市集好物、草地音樂會和月光晚會。出發前先上網逛一圈，挑好想去的攤位。">
+<meta property="og:description" content="1/9（六）13:00–20:00，在高雄杉林巴楠花部落實驗高級中學（操場旁的雨豆樹下）相聚！班級攤、市集好物、草地音樂會和月光晚會。出發前先上網逛一圈，挑好想去的攤位。">
 <!-- 社群預覽要用完整網址；thumb.jpg 跟 index.html 放在網站同一個資料夾 -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://manaskal12.github.io/">
@@ -268,6 +268,8 @@ details.more > :not(summary) { margin-top: 8px; }
 .plist strong { display: block; font: 700 16px/1.35 var(--face); }
 .phead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
 .phead h2 { margin: 0; }
+.plist .pgo { display: inline-block; margin-top: 2px; min-height: 30px; padding: 0 2px; background: none; border: 0; color: var(--persimmon-ink); font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { .plist .pgo { font-size: 15px; } }
 .phead button { flex: none; min-height: 36px; padding: 2px 12px; background: var(--ink); color: var(--paper); border: 0; border-radius: 8px; font-size: 13px; font-weight: 700; }
 #stallChips { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
 .go { position: sticky; bottom: 4px; min-height: 50px; background: var(--persimmon); color: #fff; border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 4px 0 var(--ink); font: 700 19px/1.3 var(--face); }
@@ -419,7 +421,7 @@ details.more summary { font-size: 16px; }
     <div class="ticker off" id="ticker" aria-live="polite"><em id="tickerLabel">大會廣播</em><span id="tickerText"></span></div>
   </div>
 
-  <div class="fninfo infocard" id="infoCard" hidden><b>市集資訊</b><div><em>日期</em>1/9（六）</div><div><em>時間</em>13:00–20:00</div><div><em>地點</em>高雄杉林・巴楠花部落實驗高級中學 操場旁</div><small>攤位佈置和位置以現場為主</small></div>
+  <div class="fninfo infocard" id="infoCard" hidden><b>市集資訊</b><div><em>日期</em>1/9（六）</div><div><em>時間</em>13:00–20:00</div><div><em>地點</em>高雄杉林・巴楠花部落實驗高級中學 操場旁的雨豆樹下</div><small>攤位佈置和位置以現場為主</small></div>
   <div class="landtitle" id="landTitle" hidden aria-hidden="true"><small>歡迎降落</small><b>Manaskal</b><span>開心相聚的市集</span></div>
   <button class="skipland" id="skipLand" hidden>跳過降落 ›</button>
   <div class="bottom" id="bottom">
@@ -543,8 +545,7 @@ details.more summary { font-size: 16px; }
   <div class="picker" id="program" role="dialog" aria-modal="true" aria-labelledby="programTitle" hidden>
     <div class="sheet finder">
       <h1 id="programTitle">今日節目單</h1>
-      <p class="proginfo"><em>1/9（六）13:00–20:00</em>巴楠花部落實驗高級中學 操場旁</p>
-      <p class="note">部分演出時間和節目內容尚未公布，確定後會更新。按「提醒我」，快開始時會通知你。</p>
+      <p class="proginfo"><em>1/9（六）13:00–20:00</em>巴楠花部落實驗高級中學 操場旁的雨豆樹下</p>
       <div id="programList"></div>
       <button class="lotskip" id="programClose">關閉</button>
     </div>
@@ -753,7 +754,7 @@ details.more summary { font-size: 16px; }
       hello: '走累了嗎？來草地聽首歌吧！',
       lines: ['歡迎來到市集最後面的大草地！這裡是「山林共聲」草地音樂會，16:00 到 17:20。', '這裡沒有舞台，大家直接坐在草地上聽就好，帶著野餐墊來最舒服。', '演出的節目內容還沒公布，市集前會更新，記得來聽！'],
       thanks: '好，快開始的時候提醒你！', action: '提醒我', actionOn: '已提醒',
-      items: [{ n: '音樂會演出', d: '16:00 到 17:20・節目內容尚未公布', c: 24 }] },
+      items: [{ n: '音樂會演出', d: '16:00 到 17:20', c: 24 }] },
   ];
   const STAGE = RAW.find(s => s.kind === 'stage'), LAWN = RAW.find(s => s.kind === 'lawn');
   // 大人攤：照 SHOP_LIST 的順序排，前一半在主舞台前、後一半在主舞台後
@@ -3116,38 +3117,50 @@ details.more summary { font-size: 16px; }
   $('goStage').onclick = () => walkTo(STAGE);
   // ---------- 今日節目單：主舞台、草地音樂會和校園活動放在一起，提醒和攤位裡的是同一份
   let programOpen = false;
-  const programSections = () => [
-    { title: '主舞台', sub: '市集中間', items: STAGE.items, go: STAGE },
-    { title: LAWN.name, sub: '市集最後面的大草地', items: LAWN.items, go: LAWN },
-    { title: '其他活動', sub: '', items: INFO.items.filter(x => !STAGE.items.includes(x) && !x.n.startsWith('草地音樂會')), go: null },
-  ];
+  // 節目單：照邀請卡的時間表，全部依開始時間排成一張表（市集本身也是一列）；萬物有靈藝術祭是靜態展，放在最下面另外註明
+  const MARKET_ROW = { n: '藝術文化無塑市集', d: '13:00 到 20:00', sortAt: 780 };
+  const toMin = it => { const m = /(\d{1,2}):(\d{2})/.exec(it.d || ''); return it.start != null ? it.start : it.sortAt != null ? it.sortAt : m ? m[1] * 60 + +m[2] : 9999; };
+  const isArt = it => it.n.startsWith('萬物有靈');
+  const programRows = () => {
+    const rows = [
+      { it: MARKET_ROW, place: '操場旁的雨豆樹下', go: null },
+      ...STAGE.items.map(it => ({ it, place: '主舞台・市集中間', go: STAGE })),
+      ...LAWN.items.map(it => ({ it, name: LAWN.name, place: '市集最後面的大草地', go: LAWN })),
+      ...INFO.items.filter(x => !x.group && !STAGE.items.includes(x) && !isArt(x)).map(it => ({ it, place: '', go: null })),
+    ];
+    return rows.sort((p, q) => toMin(p.it) - toMin(q.it));
+  };
+  function programRow(row) {
+    const it = row.it, li = document.createElement('li'), d = document.createElement('div');
+    const tm = document.createElement('time'), parts = String(it.d || '').split('・');
+    const timeTxt = parts.find(x => /\d{1,2}:\d{2}/.test(x)) || '';
+    tm.textContent = timeTxt.replace(/ 到 /g, '–');
+    const nm = document.createElement('strong'); nm.textContent = row.name || it.n;
+    const extra = [row.place, ...parts.filter(x => x !== timeTxt)].filter(Boolean).join('・');
+    d.append(tm, nm);
+    if (extra) { const ex = document.createElement('span'); ex.className = 'note'; ex.textContent = extra; d.append(ex); }
+    if (row.go) { const g = document.createElement('button'); g.className = 'pgo'; g.textContent = '走過去 ›'; g.setAttribute('aria-label', `走到${row.go.name}`); g.onclick = () => { closeProgram(); walkTo(row.go); }; d.append(g); }
+    li.append(d);
+    if (it.start != null) {
+      const b = document.createElement('button'); b.className = 'want';
+      const paint = () => { b.textContent = it.on ? '已提醒' : '提醒我'; b.setAttribute('aria-pressed', it.on ? 'true' : 'false'); b.setAttribute('aria-label', `${it.on ? '已提醒' : '提醒我'}：${it.n}`); };
+      paint();
+      b.onclick = () => { it.on = !it.on; it.c = (it.c || 0) + (it.on ? 1 : -1); paint(); sbKey = ''; };
+      li.append(b);
+    }
+    return li;
+  }
   function renderProgram() {
     const host = $('programList'); host.textContent = '';
-    for (const sec of programSections()) {
-      if (!sec.items.length) continue;
-      const head = document.createElement('div'); head.className = 'phead';
-      const h = document.createElement('h2'); h.textContent = sec.title;
-      if (sec.sub) { const sm = document.createElement('small'); sm.textContent = sec.sub; h.append(sm); }
-      head.append(h);
-      if (sec.go) { const g = document.createElement('button'); g.textContent = '走過去'; g.setAttribute('aria-label', `走到${sec.title}`); g.onclick = () => { closeProgram(); walkTo(sec.go); }; head.append(g); }
-      const ul = document.createElement('ul'); ul.className = 'plist';
-      for (const it of sec.items) {
-        const li = document.createElement('li'), d = document.createElement('div');
-        const tm = document.createElement('time'), parts = String(it.d || '').split('・');
-        const timeTxt = parts.find(s => /\d{1,2}:\d{2}/.test(s)) || '';
-        tm.textContent = timeTxt.replace(/ 到 /g, '–');
-        const nm = document.createElement('strong'); nm.textContent = it.n;
-        const extra = parts.filter(s => s !== timeTxt).join('・');
-        d.append(tm, nm);
-        if (extra) { const ex = document.createElement('span'); ex.className = 'note'; ex.textContent = extra; d.append(ex); }
-        if (it.start == null) { li.append(d); ul.append(li); continue; }
-        const b = document.createElement('button'); b.className = 'want';
-        const paint = () => { b.textContent = it.on ? '已提醒' : '提醒我'; b.setAttribute('aria-pressed', it.on ? 'true' : 'false'); b.setAttribute('aria-label', `${it.on ? '已提醒' : '提醒我'}：${it.n}`); };
-        paint();
-        b.onclick = () => { it.on = !it.on; it.c = (it.c || 0) + (it.on ? 1 : -1); paint(); sbKey = ''; };
-        li.append(d, b); ul.append(li);
-      }
-      host.append(head, ul);
+    const head = (title, sub) => { const hd = document.createElement('div'); hd.className = 'phead'; const h = document.createElement('h2'); h.textContent = title; if (sub) { const sm = document.createElement('small'); sm.textContent = sub; h.append(sm); } hd.append(h); return hd; };
+    const ul = document.createElement('ul'); ul.className = 'plist';
+    for (const row of programRows()) ul.append(programRow(row));
+    host.append(head('時間表', '1/9（六）'), ul);
+    const art = INFO.items.filter(isArt);
+    if (art.length) {
+      const ul2 = document.createElement('ul'); ul2.className = 'plist';
+      for (const it of art) ul2.append(programRow({ it, place: '', go: null }));
+      host.append(head('另外：靜態展覽', ''), ul2);
     }
   }
   function openProgram() { setFn(false); setShow(false); menu.hidden = true; if (inside) closeStop(); renderProgram(); programOpen = true; $('program').hidden = false; $('programClose').focus({ preventScroll: true }); }
@@ -4101,7 +4114,7 @@ details.more summary { font-size: 16px; }
   // 市集日期確定後填在這裡，例如 '2026-12-05'；空白時顯示「日期即將公布」
   // 網站上線的網址，會印在一日攤主卡上；換網址時只要改這一行
   const SITE_URL = 'manaskal12.github.io';
-  const MARKET = { date: '2027-01-09', day: '1/9（六）', when: '1/9（六）13:00–20:00', place: `${INFO.owner} 操場旁` };
+  const MARKET = { date: '2027-01-09', day: '1/9（六）', when: '1/9（六）13:00–20:00', place: `${INFO.owner} 操場旁的雨豆樹下` };
   const STAMP_STORE = 'market-stamps-v1', RING_STORE = 'market-ring-v1', HEART_STORE = 'market-hearts-v1';
   // 想去：記的是「攤位編號|商品名稱」，攤位順序調整也不會指錯
   const hearts = new Set();

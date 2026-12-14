@@ -268,6 +268,7 @@ details.more > :not(summary) { margin-top: 8px; }
 .plist strong { display: block; font: 700 16px/1.35 var(--face); }
 .phead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
 .phead h2 { margin: 0; }
+.plist li.pmarket { margin: 2px -16px; padding: 9px 16px 9px 10px; background: #fbd9c4; border-left: 6px solid var(--persimmon); border-bottom: 0; }
 .plist .pgo { display: inline-block; margin-top: 2px; min-height: 30px; padding: 0 2px; background: none; border: 0; color: var(--persimmon-ink); font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) { .plist .pgo { font-size: 15px; } }
 .phead button { flex: none; min-height: 36px; padding: 2px 12px; background: var(--ink); color: var(--paper); border: 0; border-radius: 8px; font-size: 13px; font-weight: 700; }
@@ -3123,7 +3124,7 @@ details.more summary { font-size: 16px; }
   const isArt = it => it.n.startsWith('萬物有靈');
   const programRows = () => {
     const rows = [
-      { it: MARKET_ROW, place: '操場旁的雨豆樹下', go: null },
+      { it: MARKET_ROW, place: '操場旁的雨豆樹下', go: null, hl: true },
       ...STAGE.items.map(it => ({ it, place: '主舞台・市集中間', go: STAGE })),
       ...LAWN.items.map(it => ({ it, name: LAWN.name, place: '市集最後面的大草地', go: LAWN })),
       ...INFO.items.filter(x => !x.group && !STAGE.items.includes(x) && !isArt(x)).map(it => ({ it, place: '', go: null })),
@@ -3132,6 +3133,7 @@ details.more summary { font-size: 16px; }
   };
   function programRow(row) {
     const it = row.it, li = document.createElement('li'), d = document.createElement('div');
+    if (row.hl) li.className = 'pmarket';
     const tm = document.createElement('time'), parts = String(it.d || '').split('・');
     const timeTxt = parts.find(x => /\d{1,2}:\d{2}/.test(x)) || '';
     tm.textContent = timeTxt.replace(/ 到 /g, '–');

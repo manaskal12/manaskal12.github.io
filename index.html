@@ -249,6 +249,8 @@ details.more > :not(summary) { margin-top: 8px; }
 .calinfo b { font: 700 19px/1.35 var(--face); }
 .calinfo span { font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
 .callink { display: grid; place-items: center; text-decoration: none; }
+.gmap { display: inline-flex; align-items: center; justify-self: start; min-height: 40px; font: 700 15px/1.3 var(--ui); color: var(--persimmon-ink); text-decoration: underline; text-underline-offset: 3px; }
+.gmap:focus-visible { outline: 3px solid var(--persimmon); outline-offset: 2px; }
 .lotnote { margin: -6px 0 0; font-size: 12px; color: var(--ink-soft); }
 .mapslot { display: grid; place-items: center; align-content: center; gap: 4px; min-height: 150px; margin: 2px 0; padding: 12px; text-align: center; background: var(--paper-2); border: 2px dashed var(--ink-soft); border-radius: 12px; color: var(--ink-soft); }
 .mapslot b { font: 700 17px/1.3 var(--face); color: var(--ink); }
@@ -445,7 +447,7 @@ details.more summary { font-size: 16px; }
     <div class="ticker off" id="ticker" aria-live="polite"><em id="tickerLabel">大會廣播</em><span id="tickerText"></span></div>
   </div>
 
-  <div class="fninfo infocard" id="infoCard" hidden><b>市集資訊</b><div><em>日期</em>1/9（六）</div><div><em>時間</em>12:30–20:00</div><div><em>地點</em>高雄杉林・巴楠花部落實驗高級中學 操場旁的雨豆樹下</div><small>攤位佈置和位置以現場為主</small></div>
+  <div class="fninfo infocard" id="infoCard" hidden><b>市集資訊</b><div><em>日期</em>1/9（六）</div><div><em>時間</em>12:30–20:00</div><div><em>地點</em>高雄杉林・巴楠花部落實驗高級中學 操場旁的雨豆樹下</div><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B7%B4%E6%A5%A0%E8%8A%B1%E9%83%A8%E8%90%BD%E4%B8%AD%E5%B0%8F%E5%AD%B8&amp;query_place_id=ChIJ3cnyQK1rbjQRMYgLHQKUUW4" target="_blank" rel="noopener">開啟 Google 地圖 ›</a><small>攤位佈置和位置以現場為主</small></div>
   <div class="landtitle" id="landTitle" hidden aria-hidden="true"><small>歡迎降落</small><b>Manaskal</b><span>開心相聚的市集</span></div>
   <button class="skipland" id="skipLand" hidden>跳過降落 ›</button>
   <div class="bottom" id="bottom">
@@ -569,7 +571,7 @@ details.more summary { font-size: 16px; }
   <div class="picker" id="program" role="dialog" aria-modal="true" aria-labelledby="programTitle" hidden>
     <div class="sheet finder">
       <h1 id="programTitle">1/9（六）節目單</h1>
-      <p class="proginfo"><em>市集 12:30–20:00</em>巴楠花部落實驗高級中學 操場旁的雨豆樹下</p>
+      <p class="proginfo"><em>市集 12:30–20:00</em>巴楠花部落實驗高級中學 操場旁的雨豆樹下<br><a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B7%B4%E6%A5%A0%E8%8A%B1%E9%83%A8%E8%90%BD%E4%B8%AD%E5%B0%8F%E5%AD%B8&amp;query_place_id=ChIJ3cnyQK1rbjQRMYgLHQKUUW4" target="_blank" rel="noopener">開啟 Google 地圖 ›</a></p>
       <div id="programList"></div>
       <button class="lotskip" id="programClose">關閉</button>
     </div>
@@ -3242,7 +3244,8 @@ details.more summary { font-size: 16px; }
   const calUtc = m => new Date(Date.parse(`${MARKET.date}T00:00:00+08:00`) + m * 6e4).toISOString().replace(/[-:]|\.\d+/g, '');
   const CAL_NOTE = '記得帶自己的杯子、餐具和購物袋。';
   const CAL_TIP = '選好之後，在行事曆按「儲存」才算完成。從 LINE 或 FB 打開、按了沒反應的話，請改用 Safari 或 Chrome 開啟這個網站。';
-  const calDesc = e => `${e.note || ''}${CAL_NOTE}`;
+  const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=%E5%B7%B4%E6%A5%A0%E8%8A%B1%E9%83%A8%E8%90%BD%E4%B8%AD%E5%B0%8F%E5%AD%B8&query_place_id=ChIJ3cnyQK1rbjQRMYgLHQKUUW4';
+  const calDesc = e => `${e.note || ''}${CAL_NOTE} 地圖：${MAP_URL}`;
   const calPlace = e => `${INFO.owner}${e.place ? ` ${e.place}` : ''}`;
   function openCal(it, from) {
     calEv = eventInfo(it); calFrom = from || null;

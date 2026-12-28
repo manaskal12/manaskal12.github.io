@@ -250,6 +250,10 @@ details.more > :not(summary) { margin-top: 8px; }
 .mapslot b { font: 700 17px/1.3 var(--face); color: var(--ink); }
 .mapslot span { font-size: 13px; line-height: 1.45; }
 .mapslot img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.mapslot:has(svg) { padding: 0; border: 2px solid var(--ink); overflow: hidden; }
+.mapslot svg { display: block; width: 100%; height: auto; }
+.mapslot [data-stall] { cursor: pointer; }
+.mapslot [data-stall]:hover { filter: brightness(.93); }
 .stamps button, .trees button { position: relative; }
 .stamps .heartmark, .trees .heartmark { position: absolute; top: -2px; right: 8px; color: var(--persimmon); font-size: 18px; line-height: 1; font-style: normal; text-shadow: 0 0 2px #fff; }
 .finder h2 { display: flex; align-items: baseline; gap: 8px; margin: 4px 0 0; font: 700 17px/1.3 var(--face); }
@@ -263,6 +267,19 @@ details.more > :not(summary) { margin-top: 8px; }
 .plist { list-style: none; margin: 4px 0 6px; padding: 0; }
 .plist li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--paper-2); }
 .plist li:last-child { border-bottom: 0; }
+.plist li:has(.pacts) { flex-wrap: wrap; }
+.pacts { flex: 1 0 100%; margin-top: -4px; }
+.pacts summary { list-style: none; display: inline-flex; align-items: center; min-height: 32px; cursor: pointer; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.pacts summary::-webkit-details-marker { display: none; }
+.pacts summary::before { content: '▸'; margin-right: 6px; font-size: 12px; }
+.pacts[open] summary::before { content: '▾'; }
+.plineup { margin: 2px 0 4px; padding: 8px 12px; background: var(--paper-2); border-radius: 10px; }
+.plineup h3 { margin: 8px 0 2px; font-size: 12px; font-weight: 700; color: var(--persimmon-ink); }
+.plineup h3:first-child { margin-top: 0; }
+.plineup p { margin: 0; }
+.plineup span { display: block; padding: 2px 0; line-height: 1.45; }
+.plineup b { font-size: 14px; font-weight: 700; }
+.plineup small { margin-left: 4px; font-size: 12px; color: var(--ink-soft); }
 .plist div { min-width: 0; }
 .plist time { display: block; font-size: 13px; font-weight: 700; color: var(--persimmon-ink); font-variant-numeric: tabular-nums; }
 .plist strong { display: block; font: 700 16px/1.35 var(--face); }
@@ -535,9 +552,9 @@ details.more summary { font-size: 16px; }
   <div class="picker" id="finder" role="dialog" aria-modal="true" aria-labelledby="finderTitle" hidden>
     <div class="sheet finder">
       <h1 id="finderTitle">找攤位</h1>
-      <p class="note">攤位的佈置是遊戲裡的設定，實際以現場為主；攤位位置也可能調整，正式地圖會在市集前公布。</p>
-      <!-- 市集當天的實際地圖放這裡：把下面兩行換成 <img src="地圖檔名" alt="市集地圖：…"> 即可 -->
-      <div class="mapslot" id="finderMap"><b>市集地圖</b><span>正式地圖確定後會放在這裡</span></div>
+      <p class="note">點地圖上的攤位，就能走過去。攤位的佈置是遊戲裡的設定，位置也可能微調，實際以現場為主。</p>
+      <!-- 市集當天的實際地圖放這裡：整張地圖是下面這個 SVG，data-stall 是攤位編號 -->
+      <div class="mapslot" id="finderMap"><svg id="marketMap" viewBox="0 0 1100 2070" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="市集地圖：大門在左下角，進門後沿路是諮詢服務處和 G01 到 G11 班級攤；操場左邊兩排是 A01 到 A09、B01 到 B09 市集攤位，最左邊有三處洗手槽，右上角是餐具租借區。" font-family="'LXGW WenKai TC','PingFang TC','Microsoft JhengHei','Noto Sans CJK TC',serif" font-weight="700"><rect x="0" y="0" width="1100" height="2070" rx="0" fill="#b9dc9c" /><rect x="0" y="0" width="1100" height="275" rx="0" fill="#bfe3f2" /><path d="M0 225Q280 150 560 215Q830 150 1100 215V275H0z" fill="#9fcf9a"/><rect x="376" y="284" width="80" height="950" rx="18" fill="#a5d085" /><rect x="0" y="284" width="76" height="1100" rx="0" fill="#f1e2c8" /><path d="M6 284V1384" stroke="#1d1a36" stroke-width="4"/><rect x="806" y="392" width="280" height="742" rx="140" fill="#dd8468" stroke="#1d1a36" stroke-width="4"/><rect x="828" y="414" width="236" height="698" rx="118" fill="none" stroke="#fff" stroke-width="3"/><rect x="849" y="435" width="194" height="656" rx="97" fill="none" stroke="#fff" stroke-width="3"/><rect x="870" y="456" width="152" height="614" rx="76" fill="#cde8b5" stroke="#fff" stroke-width="4"/><text x="946" y="775" font-size="40" fill="#1d1a36" text-anchor="middle" >操場</text><rect x="96" y="1256" width="366" height="108" rx="6" fill="#e3bd9b" stroke="#1d1a36" stroke-width="3" /><g fill="none" stroke="#fff" stroke-width="3"><rect x="106" y="1266" width="346" height="88"/><path d="M279 1266v88M106 1286h52v48h-52M452 1286h-52v48h52"/><circle cx="279" cy="1310" r="22"/></g><rect x="486" y="1256" width="366" height="108" rx="6" fill="#e3bd9b" stroke="#1d1a36" stroke-width="3" /><g fill="none" stroke="#fff" stroke-width="3"><rect x="496" y="1266" width="346" height="88"/><path d="M669 1266v88M496 1286h52v48h-52M842 1286h-52v48h52"/><circle cx="669" cy="1310" r="22"/></g><g stroke="#1d1a36" stroke-width="4" stroke-linejoin="round"><rect x="884" y="1222" width="204" height="142" fill="#f7ecd0"/><path d="M872 1224L900 1180H1072L1100 1224z" fill="#b5602f"/><rect x="899" y="1240" width="24" height="30" fill="#8fd0ee"/><rect x="935" y="1240" width="24" height="30" fill="#8fd0ee"/><rect x="971" y="1240" width="24" height="30" fill="#8fd0ee"/><rect x="1007" y="1240" width="24" height="30" fill="#8fd0ee"/><rect x="1043" y="1240" width="24" height="30" fill="#8fd0ee"/></g><text x="986" y="1336" font-size="38" fill="#1d1a36" text-anchor="middle" >校舍</text><rect x="232" y="226" width="22" height="60" rx="0" fill="#5b3a2a" stroke="#1d1a36" stroke-width="4" /><rect x="846" y="226" width="22" height="60" rx="0" fill="#5b3a2a" stroke="#1d1a36" stroke-width="4" /><rect x="180" y="62" width="740" height="180" rx="12" fill="#dba869" stroke="#1d1a36" stroke-width="5" /><rect x="172" y="224" width="756" height="24" rx="5" fill="#5a1420" stroke="#1d1a36" stroke-width="4" /><path d="M180.0 243l15.4 -14l15.4 14z" fill="#e9b33b"/><path d="M210.8 243l15.4 -14l15.4 14z" fill="#fff3d6"/><path d="M241.7 243l15.4 -14l15.4 14z" fill="#d9432f"/><path d="M272.5 243l15.4 -14l15.4 14z" fill="#e9b33b"/><path d="M303.3 243l15.4 -14l15.4 14z" fill="#fff3d6"/><path d="M334.2 243l15.4 -14l15.4 14z" fill="#d9432f"/><path d="M365.0 243l15.4 -14l15.4 14z" fill="#e9b33b"/><path d="M395.8 243l15.4 -14l15.4 14z" fill="#fff3d6"/><path d="M426.7 243l15.4 -14l15.4 14z" fill="#d9432f"/><path d="M457.5 243l15.4 -14l15.4 14z" fill="#e9b33b"/><path d="M488.3 243l15.4 -14l15.4 14z" fill="#fff3d6"/><path d="M519.2 243l15.4 -14l15.4 14z" fill="#d9432f"/><path d="M550.0 243l15.4 -14l15.4 14z" fill="#e9b33b"/><path d="M580.8 243l15.4 -14l15.4 14z" fill="#fff3d6"/><path d="M611.7 243l15.4 -14l15.4 14z" fill="#d9432f"/><path d="M642.5 243l15.4 -14l15.4 14z" fill="#e9b33b"/><path d="M673.3 243l15.4 -14l15.4 14z" fill="#fff3d6"/><path d="M704.2 243l15.4 -14l15.4 14z" fill="#d9432f"/><path d="M735.0 243l15.4 -14l15.4 14z" fill="#e9b33b"/><path d="M765.8 243l15.4 -14l15.4 14z" fill="#fff3d6"/><path d="M796.7 243l15.4 -14l15.4 14z" fill="#d9432f"/><path d="M827.5 243l15.4 -14l15.4 14z" fill="#e9b33b"/><path d="M858.3 243l15.4 -14l15.4 14z" fill="#fff3d6"/><path d="M889.2 243l15.4 -14l15.4 14z" fill="#d9432f"/><text x="550" y="150" font-size="74" fill="#1d1a36" text-anchor="middle" >Manaskal 市集地圖</text><text x="550" y="202" font-size="32" fill="#8f2414" text-anchor="middle" >SinisnisTa 我們敬畏</text><g transform="translate(416 352) scale(0.92)" stroke="#1d1a36" stroke-width="3"><path d="M-8 0L-6-38H6L8 0z" fill="#a07a5c"/><path d="M-30-34a20 20 0 0 1-3-36a24 24 0 0 1 34-24a23 23 0 0 1 33 25a19 19 0 0 1-5 35q-30 12-59 0z" fill="#6fb277"/></g><g transform="translate(416 520) scale(1.15)" stroke="#1d1a36" stroke-width="3"><path d="M-8 0L-6-38H6L8 0z" fill="#a07a5c"/><path d="M-30-34a20 20 0 0 1-3-36a24 24 0 0 1 34-24a23 23 0 0 1 33 25a19 19 0 0 1-5 35q-30 12-59 0z" fill="#6fb277"/></g><g transform="translate(416 690) scale(0.92)" stroke="#1d1a36" stroke-width="3"><path d="M-8 0L-6-38H6L8 0z" fill="#a07a5c"/><path d="M-30-34a20 20 0 0 1-3-36a24 24 0 0 1 34-24a23 23 0 0 1 33 25a19 19 0 0 1-5 35q-30 12-59 0z" fill="#6fb277"/></g><g transform="translate(416 866) scale(0.92)" stroke="#1d1a36" stroke-width="3"><path d="M-8 0L-6-38H6L8 0z" fill="#a07a5c"/><path d="M-30-34a20 20 0 0 1-3-36a24 24 0 0 1 34-24a23 23 0 0 1 33 25a19 19 0 0 1-5 35q-30 12-59 0z" fill="#6fb277"/></g><g transform="translate(416 1046) scale(0.92)" stroke="#1d1a36" stroke-width="3"><path d="M-8 0L-6-38H6L8 0z" fill="#a07a5c"/><path d="M-30-34a20 20 0 0 1-3-36a24 24 0 0 1 34-24a23 23 0 0 1 33 25a19 19 0 0 1-5 35q-30 12-59 0z" fill="#6fb277"/></g><g transform="translate(416 1200) scale(0.92)" stroke="#1d1a36" stroke-width="3"><path d="M-8 0L-6-38H6L8 0z" fill="#a07a5c"/><path d="M-30-34a20 20 0 0 1-3-36a24 24 0 0 1 34-24a23 23 0 0 1 33 25a19 19 0 0 1-5 35q-30 12-59 0z" fill="#6fb277"/></g><rect x="8" y="300" width="60" height="164" rx="10" fill="#fff" stroke="#1d1a36" stroke-width="4" /><rect x="8" y="300" width="60" height="40" rx="10" fill="#4fa7c9" stroke="#1d1a36" stroke-width="4" /><path d="M24 314h20q8 0 8 8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M52 327q-6 8 0 9q6-1 0-9z" fill="#fff"/><text x="38" y="374" font-size="34" fill="#1d1a36" text-anchor="middle" >洗</text><text x="38" y="411" font-size="34" fill="#1d1a36" text-anchor="middle" >手</text><text x="38" y="448" font-size="34" fill="#1d1a36" text-anchor="middle" >槽</text><rect x="8" y="552" width="60" height="164" rx="10" fill="#fff" stroke="#1d1a36" stroke-width="4" /><rect x="8" y="552" width="60" height="40" rx="10" fill="#4fa7c9" stroke="#1d1a36" stroke-width="4" /><path d="M24 566h20q8 0 8 8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M52 579q-6 8 0 9q6-1 0-9z" fill="#fff"/><text x="38" y="626" font-size="34" fill="#1d1a36" text-anchor="middle" >洗</text><text x="38" y="663" font-size="34" fill="#1d1a36" text-anchor="middle" >手</text><text x="38" y="700" font-size="34" fill="#1d1a36" text-anchor="middle" >槽</text><rect x="8" y="908" width="60" height="164" rx="10" fill="#fff" stroke="#1d1a36" stroke-width="4" /><rect x="8" y="908" width="60" height="40" rx="10" fill="#4fa7c9" stroke="#1d1a36" stroke-width="4" /><path d="M24 922h20q8 0 8 8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M52 935q-6 8 0 9q6-1 0-9z" fill="#fff"/><text x="38" y="982" font-size="34" fill="#1d1a36" text-anchor="middle" >洗</text><text x="38" y="1019" font-size="34" fill="#1d1a36" text-anchor="middle" >手</text><text x="38" y="1056" font-size="34" fill="#1d1a36" text-anchor="middle" >槽</text><rect x="836" y="300" width="244" height="72" rx="12" fill="#fff" stroke="#1d1a36" stroke-width="5" /><rect x="836" y="300" width="60" height="72" rx="12" fill="#1f8a8a" stroke="#1d1a36" stroke-width="5" /><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="translate(-14 0)"><path d="M866 334h28q0 20-14 20t-14-20zM872 324q-4-6 0-10M886 324q-4-6 0-10"/></g><text x="988" y="346" font-size="30" fill="#1d1a36" text-anchor="middle" >餐具租借區</text><rect x="80" y="310" width="302" height="72" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="B07"><rect x="87" y="319" width="288" height="48" rx="6" fill="#fffaf0" /><rect x="91" y="323" width="72" height="42" rx="8" fill="#efc66a" /><text x="128" y="354" font-size="29" fill="#1d1a36" text-anchor="middle" >B07</text><text x="171" y="356" font-size="34" fill="#1d1a36" text-anchor="start" >黃金香腸</text></g><rect x="80" y="402" width="302" height="72" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="B08"><rect x="87" y="411" width="288" height="48" rx="6" fill="#fffaf0" /><rect x="91" y="415" width="72" height="42" rx="8" fill="#4a7f52" /><text x="128" y="446" font-size="29" fill="#fff" text-anchor="middle" >B08</text><text x="171" y="448" font-size="34" fill="#1d1a36" text-anchor="start" >邊畫邊話</text></g><rect x="80" y="562" width="302" height="72" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="A02"><rect x="87" y="571" width="288" height="48" rx="6" fill="#fffaf0" /><rect x="91" y="575" width="72" height="42" rx="8" fill="#4a7f52" /><text x="128" y="606" font-size="29" fill="#fff" text-anchor="middle" >A02</text><text x="171" y="608" font-size="31" fill="#1d1a36" text-anchor="start" >麒麟貓工作室</text></g><rect x="80" y="700" width="302" height="72" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="B09"><rect x="87" y="709" width="288" height="48" rx="6" fill="#fffaf0" /><rect x="91" y="713" width="72" height="42" rx="8" fill="#4a7f52" /><text x="128" y="744" font-size="29" fill="#fff" text-anchor="middle" >B09</text><text x="171" y="746" font-size="34" fill="#1d1a36" text-anchor="start" >剪單有品</text></g><rect x="80" y="805" width="302" height="72" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="A09"><rect x="87" y="814" width="288" height="48" rx="6" fill="#fffaf0" /><rect x="91" y="818" width="72" height="42" rx="8" fill="#4f78ad" /><text x="128" y="849" font-size="29" fill="#fff" text-anchor="middle" >A09</text><text x="171" y="851" font-size="34" fill="#1d1a36" text-anchor="start" >珍康普茶</text></g><rect x="80" y="910" width="302" height="72" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="A05"><rect x="87" y="919" width="288" height="48" rx="6" fill="#fffaf0" /><rect x="91" y="923" width="72" height="42" rx="8" fill="#b0608f" /><text x="128" y="954" font-size="29" fill="#fff" text-anchor="middle" >A05</text><text x="171" y="956" font-size="34" fill="#1d1a36" text-anchor="start" >小怡飾品</text></g><rect x="80" y="1015" width="302" height="72" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="A06"><rect x="87" y="1024" width="288" height="48" rx="6" fill="#fffaf0" /><rect x="91" y="1028" width="72" height="42" rx="8" fill="#efc66a" /><text x="128" y="1059" font-size="29" fill="#1d1a36" text-anchor="middle" >A06</text><text x="171" y="1061" font-size="34" fill="#1d1a36" text-anchor="start" >梅你不行</text></g><rect x="80" y="1120" width="302" height="72" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="B04"><rect x="87" y="1129" width="288" height="48" rx="6" fill="#fffaf0" /><rect x="91" y="1133" width="72" height="42" rx="8" fill="#b0608f" /><text x="128" y="1164" font-size="29" fill="#fff" text-anchor="middle" >B04</text><text x="171" y="1166" font-size="34" fill="#1d1a36" text-anchor="start" >種子與陶</text></g><rect x="452" y="310" width="344" height="72" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="B02"><rect x="459" y="319" width="330" height="48" rx="6" fill="#fffaf0" /><rect x="463" y="323" width="72" height="42" rx="8" fill="#4f78ad" /><text x="500" y="354" font-size="29" fill="#fff" text-anchor="middle" >B02</text><text x="543" y="356" font-size="34" fill="#1d1a36" text-anchor="start" >花酵</text></g><rect x="452" y="402" width="344" height="72" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="B06"><rect x="459" y="411" width="330" height="48" rx="6" fill="#fffaf0" /><rect x="463" y="415" width="72" height="42" rx="8" fill="#4a7f52" /><text x="500" y="446" font-size="29" fill="#fff" text-anchor="middle" >B06</text><text x="543" y="448" font-size="34" fill="#1d1a36" text-anchor="start" >拾物 ShiWood</text></g><rect x="452" y="534" width="344" height="128" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="A04"><rect x="459" y="543" width="330" height="48" rx="6" fill="#fffaf0" /><rect x="463" y="547" width="72" height="42" rx="8" fill="#4f78ad" /><text x="500" y="578" font-size="29" fill="#fff" text-anchor="middle" >A04</text><text x="543" y="580" font-size="34" fill="#1d1a36" text-anchor="start" >椰樓</text></g><g data-stall="A03"><rect x="459" y="599" width="330" height="48" rx="6" fill="#fffaf0" /><rect x="463" y="603" width="72" height="42" rx="8" fill="#4f78ad" /><text x="500" y="634" font-size="29" fill="#fff" text-anchor="middle" >A03</text><text x="543" y="636" font-size="34" fill="#1d1a36" text-anchor="start" >水邊坐坐 Cafe</text></g><rect x="452" y="700" width="344" height="72" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="B03"><rect x="459" y="709" width="330" height="48" rx="6" fill="#fffaf0" /><rect x="463" y="713" width="72" height="42" rx="8" fill="#efc66a" /><text x="500" y="744" font-size="29" fill="#1d1a36" text-anchor="middle" >B03</text><text x="543" y="746" font-size="31" fill="#1d1a36" text-anchor="start" >芋見米好cinavu</text></g><rect x="452" y="792" width="344" height="72" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="A01"><rect x="459" y="801" width="330" height="48" rx="6" fill="#fffaf0" /><rect x="463" y="805" width="72" height="42" rx="8" fill="#efc66a" /><text x="500" y="836" font-size="29" fill="#1d1a36" text-anchor="middle" >A01</text><text x="543" y="838" font-size="34" fill="#1d1a36" text-anchor="start" >小森時光</text></g><rect x="452" y="884" width="344" height="72" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="A07"><rect x="459" y="893" width="330" height="48" rx="6" fill="#fffaf0" /><rect x="463" y="897" width="72" height="42" rx="8" fill="#efc66a" /><text x="500" y="928" font-size="29" fill="#1d1a36" text-anchor="middle" >A07</text><text x="543" y="930" font-size="34" fill="#1d1a36" text-anchor="start" >芷渝手作甜點</text></g><rect x="452" y="976" width="344" height="72" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="B05"><rect x="459" y="985" width="330" height="48" rx="6" fill="#fffaf0" /><rect x="463" y="989" width="72" height="42" rx="8" fill="#4f78ad" /><text x="500" y="1020" font-size="29" fill="#fff" text-anchor="middle" >B05</text><text x="543" y="1022" font-size="31" fill="#1d1a36" text-anchor="start" >小露吃 GELATO</text></g><rect x="452" y="1068" width="344" height="72" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="B01"><rect x="459" y="1077" width="330" height="48" rx="6" fill="#fffaf0" /><rect x="463" y="1081" width="72" height="42" rx="8" fill="#b0608f" /><text x="500" y="1112" font-size="29" fill="#fff" text-anchor="middle" >B01</text><text x="543" y="1114" font-size="34" fill="#1d1a36" text-anchor="start" >糸糸縫</text></g><rect x="452" y="1160" width="344" height="72" rx="10" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><g data-stall="A08"><rect x="459" y="1169" width="330" height="48" rx="6" fill="#fffaf0" /><rect x="463" y="1173" width="72" height="42" rx="8" fill="#b0608f" /><text x="500" y="1204" font-size="29" fill="#fff" text-anchor="middle" >A08</text><text x="543" y="1206" font-size="34" fill="#1d1a36" text-anchor="start" >Jolie's手作</text></g><rect x="0" y="1384" width="1100" height="486" rx="0" fill="#f1e2c8" /><g><rect x="216.0" y="1402" width="64" height="452" rx="9" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><circle cx="248.0" cy="1449" r="19" fill="#1f8a8a"/><text x="248.0" y="1459" font-size="30" fill="#fff" text-anchor="middle" >i</text><text x="248.0" y="1480" font-size="35" fill="#1d1a36" style="writing-mode:vertical-rl;text-orientation:mixed" dominant-baseline="central">巴楠花 諮詢服務處</text></g><g data-stall="G01"><rect x="289.4" y="1402" width="64" height="452" rx="9" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><rect x="294.4" y="1430" width="54" height="38" rx="7" fill="#cf5a35" /><text x="321.4" y="1458" font-size="26" fill="#fff" text-anchor="middle" >G01</text><text x="321.4" y="1480" font-size="35" fill="#1d1a36" style="writing-mode:vertical-rl;text-orientation:mixed" dominant-baseline="central">小萌種子舖</text></g><g data-stall="G02"><rect x="362.8" y="1402" width="64" height="452" rx="9" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><rect x="367.8" y="1430" width="54" height="38" rx="7" fill="#cf5a35" /><text x="394.8" y="1458" font-size="26" fill="#fff" text-anchor="middle" >G02</text><text x="394.8" y="1480" font-size="35" fill="#1d1a36" style="writing-mode:vertical-rl;text-orientation:mixed" dominant-baseline="central">搓出杉林的愛</text></g><g data-stall="G03"><rect x="436.20000000000005" y="1402" width="64" height="452" rx="9" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><rect x="441.20000000000005" y="1430" width="54" height="38" rx="7" fill="#cf5a35" /><text x="468.20000000000005" y="1458" font-size="26" fill="#fff" text-anchor="middle" >G03</text><text x="468.2" y="1480" font-size="35" fill="#1d1a36" style="writing-mode:vertical-rl;text-orientation:mixed" dominant-baseline="central">寧好，歡迎光臨</text></g><g data-stall="G04"><rect x="509.6" y="1402" width="64" height="452" rx="9" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><rect x="514.6" y="1430" width="54" height="38" rx="7" fill="#cf5a35" /><text x="541.6" y="1458" font-size="26" fill="#fff" text-anchor="middle" >G04</text><text x="541.6" y="1480" font-size="35" fill="#1d1a36" style="writing-mode:vertical-rl;text-orientation:mixed" dominant-baseline="central">要不要飯我們這一糰？</text></g><g data-stall="G05"><rect x="583.0" y="1402" width="64" height="452" rx="9" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><rect x="588.0" y="1430" width="54" height="38" rx="7" fill="#cf5a35" /><text x="615.0" y="1458" font-size="26" fill="#fff" text-anchor="middle" >G05</text><text x="615.0" y="1480" font-size="35" fill="#1d1a36" style="writing-mode:vertical-rl;text-orientation:mixed" dominant-baseline="central">土生土長Maun Haisin</text></g><g data-stall="G06"><rect x="656.4000000000001" y="1402" width="64" height="452" rx="9" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><rect x="661.4000000000001" y="1430" width="54" height="38" rx="7" fill="#cf5a35" /><text x="688.4000000000001" y="1458" font-size="26" fill="#fff" text-anchor="middle" >G06</text><text x="688.4" y="1480" font-size="35" fill="#1d1a36" style="writing-mode:vertical-rl;text-orientation:mixed" dominant-baseline="central">Halus讓你心動</text></g><g data-stall="G07"><rect x="729.8000000000001" y="1402" width="64" height="452" rx="9" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><rect x="734.8000000000001" y="1430" width="54" height="38" rx="7" fill="#cf5a35" /><text x="761.8000000000001" y="1458" font-size="26" fill="#fff" text-anchor="middle" >G07</text><text x="761.8" y="1480" font-size="35" fill="#1d1a36" style="writing-mode:vertical-rl;text-orientation:mixed" dominant-baseline="central">六六大順</text></g><g data-stall="G08"><rect x="803.2" y="1402" width="64" height="452" rx="9" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><rect x="808.2" y="1430" width="54" height="38" rx="7" fill="#cf5a35" /><text x="835.2" y="1458" font-size="26" fill="#fff" text-anchor="middle" >G08</text><text x="835.2" y="1480" font-size="35" fill="#1d1a36" style="writing-mode:vertical-rl;text-orientation:mixed" dominant-baseline="central">Min Uvaz</text></g><g data-stall="G09"><rect x="876.6" y="1402" width="64" height="452" rx="9" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><rect x="881.6" y="1430" width="54" height="38" rx="7" fill="#cf5a35" /><text x="908.6" y="1458" font-size="26" fill="#fff" text-anchor="middle" >G09</text><text x="908.6" y="1480" font-size="35" fill="#1d1a36" style="writing-mode:vertical-rl;text-orientation:mixed" dominant-baseline="central">檜來買包</text></g><g data-stall="G10"><rect x="950.0" y="1402" width="64" height="452" rx="9" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><rect x="955.0" y="1430" width="54" height="38" rx="7" fill="#cf5a35" /><text x="982.0" y="1458" font-size="26" fill="#fff" text-anchor="middle" >G10</text><text x="982.0" y="1480" font-size="35" fill="#1d1a36" style="writing-mode:vertical-rl;text-orientation:mixed" dominant-baseline="central">九柏飲室</text></g><g data-stall="G11"><rect x="1023.4000000000001" y="1402" width="64" height="452" rx="9" fill="#fffaf0" stroke="#1d1a36" stroke-width="3" /><rect x="1028.4" y="1430" width="54" height="38" rx="7" fill="#cf5a35" /><text x="1055.4" y="1458" font-size="26" fill="#fff" text-anchor="middle" >G11</text><text x="1055.4" y="1480" font-size="35" fill="#1d1a36" style="writing-mode:vertical-rl;text-orientation:mixed" dominant-baseline="central">剛好Lum過</text></g><g transform="translate(106 1535) scale(1.1)" stroke="#1d1a36" stroke-width="3"><path d="M-8 0L-6-38H6L8 0z" fill="#a07a5c"/><path d="M-30-34a20 20 0 0 1-3-36a24 24 0 0 1 34-24a23 23 0 0 1 33 25a19 19 0 0 1-5 35q-30 12-59 0z" fill="#6fb277"/></g><rect x="26" y="1640" width="24" height="222" rx="3" fill="#5b3a2a" stroke="#1d1a36" stroke-width="4" /><rect x="162" y="1640" width="24" height="222" rx="3" fill="#5b3a2a" stroke="#1d1a36" stroke-width="4" /><rect x="10" y="1570" width="192" height="96" rx="8" fill="#dba869" stroke="#1d1a36" stroke-width="5" /><rect x="6" y="1652" width="200" height="20" rx="5" fill="#5a1420" stroke="#1d1a36" stroke-width="4" /><path d="M14.0 1667l11.5 -10l11.5 10z" fill="#e9b33b"/><path d="M37.0 1667l11.5 -10l11.5 10z" fill="#fff3d6"/><path d="M60.0 1667l11.5 -10l11.5 10z" fill="#d9432f"/><path d="M83.0 1667l11.5 -10l11.5 10z" fill="#e9b33b"/><path d="M106.0 1667l11.5 -10l11.5 10z" fill="#fff3d6"/><path d="M129.0 1667l11.5 -10l11.5 10z" fill="#d9432f"/><path d="M152.0 1667l11.5 -10l11.5 10z" fill="#e9b33b"/><path d="M175.0 1667l11.5 -10l11.5 10z" fill="#fff3d6"/><text x="106" y="1635" font-size="50" fill="#1d1a36" text-anchor="middle" >大門</text><rect x="0" y="1870" width="1100" height="84" rx="0" fill="#a9a6b5" /><path d="M0 1870H1100M0 1954H1100" stroke="#1d1a36" stroke-width="4"/><path d="M14 1912H1100" stroke="#fff" stroke-width="6" stroke-dasharray="46 32"/><rect x="0" y="1956" width="1100" height="114" rx="0" fill="#fff3d6" /><rect x="34" y="1974" width="34" height="34" rx="8" fill="#cf5a35" stroke="#1d1a36" stroke-width="3" /><text x="78" y="2003" font-size="34" fill="#1d1a36" text-anchor="start" >班級攤</text><rect x="218" y="1974" width="34" height="34" rx="8" fill="#efc66a" stroke="#1d1a36" stroke-width="3" /><text x="262" y="2003" font-size="34" fill="#1d1a36" text-anchor="start" >吃的</text><rect x="368" y="1974" width="34" height="34" rx="8" fill="#4f78ad" stroke="#1d1a36" stroke-width="3" /><text x="412" y="2003" font-size="34" fill="#1d1a36" text-anchor="start" >喝的・冰品</text><rect x="620" y="1974" width="34" height="34" rx="8" fill="#b0608f" stroke="#1d1a36" stroke-width="3" /><text x="664" y="2003" font-size="34" fill="#1d1a36" text-anchor="start" >手作・文創</text><rect x="872" y="1974" width="34" height="34" rx="8" fill="#4a7f52" stroke="#1d1a36" stroke-width="3" /><text x="916" y="2003" font-size="34" fill="#1d1a36" text-anchor="start" >生活體驗</text><text x="34" y="2052" font-size="31" fill="#a93a15" text-anchor="start" >1/9（六）12:30–20:00　請自備杯子、餐具和購物袋</text></svg></div>
       <div class="chips wrap" id="finderCats" role="group" aria-label="依類別篩選"></div>
       <div id="finderList"></div>
       <button class="lotskip" id="finderClose">關閉</button>
@@ -545,8 +562,8 @@ details.more summary { font-size: 16px; }
   </div>
   <div class="picker" id="program" role="dialog" aria-modal="true" aria-labelledby="programTitle" hidden>
     <div class="sheet finder">
-      <h1 id="programTitle">今日節目單</h1>
-      <p class="proginfo"><em>1/9（六）12:30–20:00</em>巴楠花部落實驗高級中學 操場旁的雨豆樹下</p>
+      <h1 id="programTitle">1/9（六）節目單</h1>
+      <p class="proginfo"><em>市集 12:30–20:00</em>巴楠花部落實驗高級中學 操場旁的雨豆樹下</p>
       <div id="programList"></div>
       <button class="lotskip" id="programClose">關閉</button>
     </div>
@@ -697,8 +714,8 @@ details.more summary { font-size: 16px; }
       items: [{ n: '各式創意別針', d: '$200', c: 0 }, { n: '手作吊飾', d: LATER, c: 0 }, { n: '手作束口袋', d: LATER, c: 0 }] }],
     ['drink', '花酵', '俊英姐', '仙草', 3, { look: lk('long', 'flower', 'none', 0, 4, 0),
       hello: '來一碗仙草，消暑又解渴！',
-      lines: ['歡迎來到「花酵」！我是俊英姐。', '花酵在美濃的花樹下，以發酵為主體。', '我們結合客庄的漬物和發酵工藝，食材取之於自然、用之於土地，一切都回歸地方。', '用時間醞釀出最好的味道，用味覺感受自然的奧妙。', '今天帶來仙草和仙草凍，晚上的月光晚會我們也還在喔！', CUP_LINE],
-      items: [{ n: '仙草', d: '$60', c: 0, a: '想吃' }, { n: '仙草凍', d: '$60', c: 0, a: '想吃' }] }],
+      lines: ['歡迎來到「花酵」！我是俊英姐。', '花酵在美濃的花樹下，以發酵為主體。', '我們結合客庄的漬物和發酵工藝，食材取之於自然、用之於土地，一切都回歸地方。', '用時間醞釀出最好的味道，用味覺感受自然的奧妙。', '今天帶來杉林的仙草、仙草凍，還有無酒精氣泡飲，晚上的月光晚會我們也還在喔！', CUP_LINE],
+      items: [{ n: '仙草', d: '$60', c: 0, a: '想吃' }, { n: '仙草凍', d: '$60', c: 0, a: '想吃' }, { n: '無酒精氣泡飲', d: LATER, c: 0, a: '想喝' }] }],
     ['meal', '芋見米好cinavu', '雅玲', '小米吉拿富', 7, { deco: ['cinavu'], look: lk('pony', 'band', 'none', 0, 0, 3), tip: '嚐嚐部落美食吉拿富',
       hello: '來嚐嚐小米吉拿富！',
       lines: ['歡迎來到「芋見米好 cinavu」！我是雅玲。', '我們傳承部落美食「吉拿富」。', '今天有小米豬肉粽和芋頭豬肉粽，兩種口味都可以嚐嚐！', '晚上的月光晚會，我們也還在這裡喔。', CUP_LINE],
@@ -746,16 +763,18 @@ details.more summary { font-size: 16px; }
     { kind: 'stage', id: '舞台', short: '舞台', name: '主舞台', owner: '主持人小光', role: '今日節目',
       dot: '#5d5170', statusText: '今日節目',
       hello: '歡迎來到主舞台！',
-      lines: ['歡迎來到市集正中間的主舞台！我是主持人小光。', '晚上 18:00 到 20:30，這裡是月光晚會，大家一起在星空下聽部落故事。', '按下面的「提醒我」，快開始時會通知你。'],
+      lines: ['歡迎來到市集正中間的主舞台！我是主持人小光。', '晚上 18:00 到 20:40，這裡是月光晚會：麥克、和承音樂、全世煌等 10 組輪流登場，完整順序在節目單。', '按下面的「提醒我」，快開始時會通知你。'],
       thanks: '好，開始前提醒你！', action: '提醒我', actionOn: '已提醒',
-      // 主舞台只放月光晚會（照 116.01.09 邀請卡）；其他學生演出先不放
-      items: [{ n: '月光晚會：星空下的部落故事', d: '18:00 到 20:30', c: 31, start: 1080, end: 1230 }] },
-    { kind: 'lawn', id: '草地', short: '草地', name: '草地音樂會：山林共聲', owner: '草地音樂會', role: '山林共聲・16:00–17:20',
+      // 主舞台只放月光晚會（照月光晚會節目表）；acts 是演出順序：[開始時間, 名稱, 一句介紹]
+      items: [{ n: '月光晚會：星空下的部落故事', d: '18:00 到 20:40', c: 31, start: 1080, end: 1240, acts: [['18:00', '療癒歌手 麥克', '拉阿魯哇族創作歌手'], ['18:20', '籃球隊', ''], ['18:30', '阿布思 Abus', '卓溪布農族，母語創作'], ['18:50', '家長會', ''], ['19:00', 'Abus Tanapima 阿布絲', ''], ['19:25', '和承音樂', '原住民兄弟雙人合唱'], ['19:45', '米古卡卡', ''], ['19:55', '全世煌', '信義布農族創作歌手'], ['20:15', '校友組', ''], ['20:20', '馬詠恩', '']] }] },
+    { kind: 'lawn', id: '草地', short: '草地', name: '草地音樂會：山林共聲', owner: '草地音樂會', role: '山林共聲・14:30–17:00',
       dot: '#4c9a55', statusText: '草地音樂會：山林共聲',
       hello: '走累了嗎？來草地聽首歌吧！',
-      lines: ['歡迎來到市集最後面的大草地！這裡是「山林共聲」草地音樂會，16:00 到 17:20。', '這裡沒有舞台，大家直接坐在草地上聽就好，帶著野餐墊來最舒服。', '演出的節目內容還沒公布，市集前會更新，記得來聽！'],
+      lines: ['歡迎來到市集最後面的大草地！這裡是「山林共聲」草地音樂會，14:30 到 17:00。', '這裡沒有舞台，大家直接坐在草地上聽就好，帶著野餐墊來最舒服。', '有桃源國中、民生國小的族語歌謠，學生樂團，最後還有老師開唱卡拉 OK！完整順序在節目單。'],
       thanks: '好，快開始的時候提醒你！', action: '提醒我', actionOn: '已提醒',
-      items: [{ n: '音樂會演出', d: '16:00 到 17:20', c: 24 }] },
+      items: [{ n: '音樂會演出', d: '14:30 到 17:00', c: 24, acts: ['第一階段・族語歌謠和舞蹈', ['14:30', '「布、童」凡響', '桃源國中合唱團，布農古調'], ['14:45', '山林之聲 民生傳唱', '民生國小，卡那卡那富族歌謠'], ['15:00', '巴楠花合唱團', '〈綠色的風兒〉、新布農族曲'], ['15:15', '大滿舞團', ''], ['15:30', 'INA的話，我們的歌', '集穡室 family'],
+        '第二階段・學生樂團', ['15:45', '弦樂隊', '大提琴、小提琴合奏'], ['16:00', '輕鬆－七松', '七年松班'], ['16:15', '上巴與下巴音樂股份有限公司', '八年檜班'], ['16:30', '九柏', '九年柏班'],
+        '第三階段・老師開唱', ['16:40', '教師組卡拉 OK', '']] }] },
   ];
   const STAGE = RAW.find(s => s.kind === 'stage'), LAWN = RAW.find(s => s.kind === 'lawn');
   // 大人攤：照 SHOP_LIST 的順序排，前一半在主舞台前、後一半在主舞台後
@@ -794,7 +813,7 @@ details.more summary { font-size: 16px; }
       items: [['愛玉淋上洛神蜜', '$50'], ['冰淇淋加愛玉洛神蜜', '冰淇淋一球 $40']], sell: '愛玉淋上洛神蜜，還有冰淇淋加愛玉洛神蜜' },
     { cls: '二年忠班', tone: 1, look: lk('short', 'headband', 'none', 0, 3, 2), flag: '二年級', name: '寧好，歡迎光臨', kind: 'drink', trees: [1], game: 2, color: '#e9b33b',
       items: [['檸檬紅茶', '$20・300ml'], ['遊戲', '一次 $30', '想玩']], sell: '檸檬紅茶，還有好玩的遊戲' },
-    { cls: '二年孝班', tone: 7, look: lk('bob', 'none', 'none', 2, 4, 0), flag: '二年級', name: '要不要飯我們這一團？', kind: 'meal', trees: [1], game: 2, color: '#d9832f',
+    { cls: '二年孝班', tone: 7, look: lk('bob', 'none', 'none', 2, 4, 0), flag: '二年級', name: '要不要飯我們這一糰？', kind: 'meal', trees: [1], game: 2, color: '#d9832f',
       items: [['海苔飯糰', LATER]], sell: '海苔飯糰' },
     { cls: '中年級', tone: 5, look: lk('buzz', 'headband', 'none', 0, 1, 3), flag: '中年級', name: '土生土長Maun Haisin', nameNote: '「Maun Haisin」是布農語「請用餐」的意思。', kind: 'fried', trees: [2, 3], game: 'ring', color: '#4f9c5a',
       items: [['搖搖薯條紅綠燈', LATER], ['Babu（叭噗）烤香腸', LATER], ['青蛙下蛋清涼飲', LATER, '想喝']],
@@ -870,12 +889,12 @@ details.more summary { font-size: 16px; }
       '市集沿著操場排開：一進來是幼兒園到高中的班級攤，主舞台在市集中間，走到最後面是大草地音樂會。',
       '今天還有「萬物有靈藝術祭」靜態展，展區開放時間是 13:00–16:00，歡迎去逛逛。',
       '這是無菸、無塑的市集，記得帶自己的餐具和杯子來喔！',
-      '街上的攤位佈置和位置都是遊戲設定，實際以現場為主，正式地圖市集前公布。',
+      '街上的攤位佈置和位置都是遊戲設定，實際位置請按「找攤位」看市集地圖，並以現場為主。',
       '往前走，就可以認識我們的學校。',
     ],
     items: [] };
   // 學校裡的「草地音樂會」提醒和草地上的三場演出是同一份：這裡按了，三場都會提醒
-  const LAWN_ALL = { n: '草地音樂會：山林共聲', d: '16:00–17:20', c: 24, group: true,
+  const LAWN_ALL = { n: '草地音樂會：山林共聲', d: '14:30–17:00', c: 24, group: true,
     get on() { return LAWN.items.every(x => x.on); },
     set on(v) { for (const x of LAWN.items) if (!!x.on !== !!v) { x.on = !!v; x.c += v ? 1 : -1; } } };
   const INFO = { kind: 'info', zone: 'info', x: 40, id: '學校', short: '學校', name: '認識我們的學校', owner: '巴楠花部落實驗高級中學', role: '示範內容，正式版由學校審稿',
@@ -887,10 +906,12 @@ details.more summary { font-size: 16px; }
       '「花」代表學校從山上的布農小學搬到山下，成為多族群的學校，希望每個孩子都像百花一樣綻放。',
       '我們的課程叫「四祭四學力」，跟著小米的生長和祭儀，一年四季在山林和部落裡學習。',
       '從 115 學年度開始，學校也有高中部了，可以從小學一路讀到高中。',
-      '市集當天還有藝術祭、國小籃球邀請賽、草地音樂會和月光晚會，下面可以設定提醒。',
+      '市集當天上午在後草皮有「星光點影」才藝表演，還有藝術祭、國小籃球邀請賽、草地音樂會和月光晚會，下面可以設定提醒。',
     ],
     thanks: '好，時間到了會提醒你！', action: '提醒我', actionOn: '已提醒',
     items: [
+      { n: '星光點影才藝表演', d: '09:00–11:20・各班的傳統、現代表演', place: '後草皮', c: 15, acts: ['傳統組', ['09:00', '八八八八八泥', '八年檜班'], ['09:06', '汎札萊 今天', '中年級'], ['09:13', '上山下海 ludun mas-ningav', '低年級'], ['09:19', '潮向南島', '九年柏班'], ['09:23', '億起相聚', '高年級'], ['09:29', '那魯 ONE 情歌', '米乎咪尚幼文健站＋幼兒園'], ['09:35', '中場休息', ''],
+        '現代組', ['09:40', '新鮮的肝', '新進教師組'], ['09:46', 'Sadu 我們活力全開', '南沙魯文健站＋幼兒園'], ['09:52', '後宮真煩傳', '七年松班'], ['10:08', 'six-seven', '六年級'], ['10:14', '迎春豐盈－新年好', '三年忠班'], ['10:19', '八塊的翅膀', '八年檜班'], ['10:25', '全員失控中', '五年忠班'], ['10:31', "We're All In This Together", '四年忠班'], ['10:36', '太不簡單', 'Dalah 達拉赫樂團'], ['10:42', '他很壞嘟嘟嘟', '九年柏班'], ['10:46', '劇場舞集', '十年土班'], ['10:57', '不想被二一', '低年級'], ['11:09', '頒獎', '']] },
       { n: '國小籃球邀請賽', d: '11:10–15:30・社區組排球、龍球同時進行', c: 9 },
       { n: '萬物有靈藝術祭', d: '靜態展・13:00–16:00 開放', c: 18 },
       LAWN_ALL,
@@ -908,7 +929,7 @@ details.more summary { font-size: 16px; }
   const BROADCASTS = [
     '無塑市集提醒：記得帶自己的杯子、餐具和購物袋喔！',
     '還沒公布品項的攤位，市集前會陸續更新。',
-    '攤位佈置和位置以現場為主，正式地圖市集前公布。',
+    '市集地圖公布了！按「找攤位」就能看，實際位置以現場為主。',
     '不知道先逛哪一攤？按「試手氣」讓手氣幫你挑。',
     '走進攤位就能蓋章，集章護照在下方的「護照」。',
   ];
@@ -1706,7 +1727,7 @@ details.more summary { font-size: 16px; }
       ctx.restore();
     }
     label('Manaskal', x, 200, `700 30px ${FACE}`, TITLE);
-    label('我們敬畏 min SAPUZ', x, 221, `700 11px ${UI}`, SUBC);
+    label('SinisnisTa 我們敬畏', x, 221, `700 11px ${UI}`, SUBC);
     for (const d of [-112, -56, 56, 112]) {
       const sway = reduced ? 0 : Math.sin(t * 1.4 + d) * 2;
       rr(x + d - 7 + sway, 244, 14, 34, 2); fs('#8a1f1b', INK, 2);
@@ -3170,16 +3191,15 @@ details.more summary { font-size: 16px; }
   $('goStage').onclick = () => walkTo(STAGE);
   // ---------- 今日節目單：主舞台、草地音樂會和校園活動放在一起，提醒和攤位裡的是同一份
   let programOpen = false;
-  // 節目單：照邀請卡的時間表，全部依開始時間排成一張表（市集本身也是一列）；萬物有靈藝術祭是靜態展，放在最下面另外註明
-  const MARKET_ROW = { n: '藝術文化無塑市集', d: '12:30 到 20:00', sortAt: 750 };
+  // 節目單：照邀請卡的時間表，依開始時間分成上午、下午、晚上三段；市集 12:30 開市，是下午的第一列
+  const MARKET_ROW = { n: '藝術文化無塑市集', d: '12:30 開市・一路逛到 20:00', sortAt: 750 };
   const toMin = it => { const m = /(\d{1,2}):(\d{2})/.exec(it.d || ''); return it.start != null ? it.start : it.sortAt != null ? it.sortAt : m ? m[1] * 60 + +m[2] : 9999; };
-  const isArt = it => it.n.startsWith('萬物有靈');
   const programRows = () => {
     const rows = [
       { it: MARKET_ROW, place: '操場旁的雨豆樹下', go: null, hl: true },
-      ...STAGE.items.map(it => ({ it, place: '主舞台・市集中間', go: STAGE })),
-      ...LAWN.items.map(it => ({ it, name: LAWN.name, place: '市集最後面的大草地', go: LAWN })),
-      ...INFO.items.filter(x => !x.group && !STAGE.items.includes(x) && !isArt(x)).map(it => ({ it, place: '', go: null })),
+      ...STAGE.items.map(it => ({ it, place: '主舞台', go: STAGE })),
+      ...LAWN.items.map(it => ({ it, name: LAWN.name, place: '操場大草皮', go: LAWN })),
+      ...INFO.items.filter(x => !x.group && !STAGE.items.includes(x)).map(it => ({ it, place: it.place || '', go: null })),
     ];
     return rows.sort((p, q) => toMin(p.it) - toMin(q.it));
   };
@@ -3194,6 +3214,22 @@ details.more summary { font-size: 16px; }
     d.append(tm, nm);
     if (extra) { const ex = document.createElement('span'); ex.className = 'note'; ex.textContent = extra; d.append(ex); }
     if (row.go) { const g = document.createElement('button'); g.className = 'pgo'; g.textContent = '走過去 ›'; g.setAttribute('aria-label', `走到${row.go.name}`); g.onclick = () => { closeProgram(); walkTo(row.go); }; d.append(g); }
+    if (it.acts) {
+      // 演出陣容：像演唱會節目單一樣，照出場順序一行一組，不編號、不寫每組時間
+      // （時間留在資料裡，給主舞台「現在演出」用）；分段標題是字串，中場休息、頒獎不列
+      const det = document.createElement('details'), sm = document.createElement('summary'), box = document.createElement('div');
+      const acts = it.acts.filter(a => !Array.isArray(a) || !/^(中場休息|頒獎)$/.test(a[1]));
+      det.className = 'pacts'; sm.textContent = `演出陣容（${acts.filter(a => Array.isArray(a)).length} 組）`; box.className = 'plineup';
+      let p = null;
+      for (const a of acts) {
+        if (!Array.isArray(a)) { const h = document.createElement('h3'); h.textContent = a; box.append(h); p = null; continue; }
+        if (!p) { p = document.createElement('p'); box.append(p); }
+        const sp = document.createElement('span'), b = document.createElement('b'); b.textContent = a[1]; sp.append(b);
+        if (a[2]) { const n = document.createElement('small'); n.textContent = a[2]; sp.append(n); }
+        p.append(sp);
+      }
+      det.append(sm, box); li.pactsEl = det;
+    }
     li.append(d);
     if (it.start != null) {
       const b = document.createElement('button'); b.className = 'want';
@@ -3202,19 +3238,19 @@ details.more summary { font-size: 16px; }
       b.onclick = () => { it.on = !it.on; it.c = (it.c || 0) + (it.on ? 1 : -1); paint(); sbKey = ''; };
       li.append(b);
     }
+    if (li.pactsEl) li.append(li.pactsEl);
     return li;
   }
   function renderProgram() {
     const host = $('programList'); host.textContent = '';
     const head = (title, sub) => { const hd = document.createElement('div'); hd.className = 'phead'; const h = document.createElement('h2'); h.textContent = title; if (sub) { const sm = document.createElement('small'); sm.textContent = sub; h.append(sm); } hd.append(h); return hd; };
-    const ul = document.createElement('ul'); ul.className = 'plist';
-    for (const row of programRows()) ul.append(programRow(row));
-    host.append(head('時間表', '1/9（六）'), ul);
-    const art = INFO.items.filter(isArt);
-    if (art.length) {
-      const ul2 = document.createElement('ul'); ul2.className = 'plist';
-      for (const it of art) ul2.append(programRow({ it, place: '', go: null }));
-      host.append(head('另外：靜態展覽', ''), ul2);
+    const rows = programRows();
+    for (const [title, from, to] of [['上午', 0, 720], ['下午', 720, 1080], ['晚上', 1080, 1e5]]) {
+      const part = rows.filter(row => { const t = toMin(row.it); return t >= from && t < to; });
+      if (!part.length) continue;
+      const ul = document.createElement('ul'); ul.className = 'plist';
+      for (const row of part) ul.append(programRow(row));
+      host.append(head(title, ''), ul);
     }
   }
   function openProgram() { setFn(false); setShow(false); menu.hidden = true; if (inside) closeStop(); renderProgram(); programOpen = true; $('program').hidden = false; $('programClose').focus({ preventScroll: true }); }
@@ -3261,6 +3297,8 @@ details.more summary { font-size: 16px; }
   function closeFinder() { finderOpen = false; $('finder').hidden = true; canvas.focus({ preventScroll: true }); }
   findBtn.onclick = openFinder;
   $('finderClose').onclick = closeFinder;
+  // 點地圖上的攤位，跟點下面的清單一樣：關掉視窗、走過去
+  $('finderMap').addEventListener('click', e => { const g = e.target.closest('[data-stall]'), s = g && STALLS.find(x => x.id === g.dataset.stall); if (s) { closeFinder(); walkTo(s); } });
   $('finder').addEventListener('click', e => { if (e.target.id === 'finder') closeFinder(); });
   $('goLawn').onclick = () => walkTo(LAWN);
   routeEl.append(passBtn, fnBtn);
@@ -5054,10 +5092,11 @@ details.more summary { font-size: 16px; }
   }
 
   // ---------- main stage programme. Demo clock: 1 market minute passes every 3 seconds.
-  const PROGRAMME = STAGE.items.filter(x => x.start != null), DAY_START = 735, DAY_END = 1231, MIN_PER_SEC = 1 / 3;
+  const PROGRAMME = STAGE.items.filter(x => x.start != null), DAY_START = 735, DAY_END = 1241, MIN_PER_SEC = 1 / 3;
   // 市集當天（台灣時間 MARKET.date）改用真正的時間，提醒會照實際時刻跳出；其他日子用示範快轉
   const taipeiNow = () => { const d = new Date(Date.now() + 8 * 3600e3); return { day: d.toISOString().slice(0, 10), min: d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60 }; };
   const realDay = () => !!MARKET.date && taipeiNow().day === MARKET.date;
+  const toMinHM = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
   const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
   let sbUntil = 0, marketMin = DAY_START, stageLive = false, stageBoard = '晚上 18:00 月光晚會', sbKey = '', hotUntil = 0;
   const sb = $('stagebar'), autoDusk = { on: false, done: false, prev: 1 };
@@ -5108,9 +5147,10 @@ details.more summary { font-size: 16px; }
     const left = Math.ceil(live ? e.end - marketMin : e.start - marketMin);
     stageBoard = live ? `現在：${e.n}` : `下一場 ${hhmm(e.start)} ${e.n}`;
     if (hotUntil && clock > hotUntil) { hotUntil = 0; sb.classList.remove('hot'); sbKey = ''; }
-    const key = `${e.n}|${live}|${left}|${!!e.on}|${hotUntil ? 1 : 0}`;
+    const key = `${e.n}|${live}|${left}|${!!e.on}|${hotUntil ? 1 : 0}|${live && e.acts ? Math.floor(marketMin) : ''}`;
     if (key !== sbKey) {
-      if (!hotUntil) $('sbText').textContent = live ? e.n : `${hhmm(e.start)} ${e.n}`;
+      const act = live && e.acts ? [...e.acts].reverse().find(a => Array.isArray(a) && toMinHM(a[0]) <= marketMin) : null;
+      if (!hotUntil) $('sbText').textContent = live ? (act ? `現在演出：${act[1]}` : e.n) : `${hhmm(e.start)} ${e.n}`;
       if (!hotUntil) { $('sbTag').textContent = live ? '主舞台進行中' : '主舞台'; $('sbGo').textContent = '走去舞台'; alertGo = null; }
       $('sbMeta').textContent = `${clockTag}・${live ? `再 ${left} 分鐘結束` : `還有 ${left} 分鐘`}`;
       const b = $('sbRemind'); b.hidden = live || !!(hotUntil && alertGo && alertGo !== STAGE); b.textContent = e.on ? '已提醒' : '提醒我'; b.setAttribute('aria-pressed', e.on ? 'true' : 'false');

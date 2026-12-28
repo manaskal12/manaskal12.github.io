@@ -245,6 +245,10 @@ details.more > :not(summary) { margin-top: 8px; }
 .lotagain { min-height: 46px; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 3px 0 var(--ink); font: 700 17px/1.3 var(--face); }
 .lotagain:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 .lotskip { min-height: 42px; background: none; border: 0; font-size: 15px; font-weight: 700; text-decoration: underline; color: var(--ink-soft); }
+.calinfo { display: grid; gap: 2px; padding: 10px 14px; background: var(--paper-2); border-radius: 10px; }
+.calinfo b { font: 700 19px/1.35 var(--face); }
+.calinfo span { font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+.callink { display: grid; place-items: center; text-decoration: none; }
 .lotnote { margin: -6px 0 0; font-size: 12px; color: var(--ink-soft); }
 .mapslot { display: grid; place-items: center; align-content: center; gap: 4px; min-height: 150px; margin: 2px 0; padding: 12px; text-align: center; background: var(--paper-2); border: 2px dashed var(--ink-soft); border-radius: 12px; color: var(--ink-soft); }
 .mapslot b { font: 700 17px/1.3 var(--face); color: var(--ink); }
@@ -281,6 +285,8 @@ details.more > :not(summary) { margin-top: 8px; }
 .plineup b { font-size: 14px; font-weight: 700; }
 .plineup small { margin-left: 4px; font-size: 12px; color: var(--ink-soft); }
 .plist div { min-width: 0; }
+.plist li > div:first-child { flex: 1 1 0; }
+.plist li > .want { padding: 3px 8px; }
 .plist time { display: block; font-size: 13px; font-weight: 700; color: var(--persimmon-ink); font-variant-numeric: tabular-nums; }
 .plist strong { display: block; font: 700 16px/1.35 var(--face); }
 .phead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
@@ -615,6 +621,16 @@ details.more summary { font-size: 16px; }
       <button class="lotskip" id="gameClose">不玩了</button>
     </div>
   </div>
+  <div class="picker" id="cal" role="dialog" aria-modal="true" aria-labelledby="calTitle" hidden>
+    <div class="sheet lotsheet">
+      <h1 id="calTitle">加入行事曆</h1>
+      <div class="calinfo"><b id="calName"></b><span id="calWhen"></span></div>
+      <a class="go callink" id="calGoogle" target="_blank" rel="noopener">Google 日曆</a>
+      <button class="lotagain" id="calIcs">iPhone／其他行事曆</button>
+      <p class="note" id="calNote" aria-live="polite"></p>
+      <button class="lotskip" id="calClose">關閉</button>
+    </div>
+  </div>
   <div class="picker" id="share" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
     <div class="sheet lotsheet">
       <h1 id="shareTitle">你的市集分享卡</h1>
@@ -763,7 +779,7 @@ details.more summary { font-size: 16px; }
     { kind: 'stage', id: '舞台', short: '舞台', name: '主舞台', owner: '主持人小光', role: '今日節目',
       dot: '#5d5170', statusText: '今日節目',
       hello: '歡迎來到主舞台！',
-      lines: ['歡迎來到市集正中間的主舞台！我是主持人小光。', '晚上 18:00 到 20:40，這裡是月光晚會：麥克、和承音樂、全世煌等 10 組輪流登場，完整順序在節目單。', '按下面的「提醒我」，快開始時會通知你。'],
+      lines: ['歡迎來到市集正中間的主舞台！我是主持人小光。', '晚上 18:00 到 20:40，這裡是月光晚會：麥克、和承音樂、全世煌等 10 組輪流登場，完整順序在節目單。', '按下面的按鈕先記下來，才不會錯過。'],
       thanks: '好，開始前提醒你！', action: '提醒我', actionOn: '已提醒',
       // 主舞台只放月光晚會（照月光晚會節目表）；acts 是演出順序：[開始時間, 名稱, 一句介紹]
       items: [{ n: '月光晚會：星空下的部落故事', d: '18:00 到 20:40', c: 31, start: 1080, end: 1240, acts: [['18:00', '療癒歌手 麥克', '拉阿魯哇族創作歌手'], ['18:20', '籃球隊', ''], ['18:30', '阿布思 Abus', '卓溪布農族，母語創作'], ['18:50', '家長會', ''], ['19:00', 'Abus Tanapima 阿布絲', ''], ['19:25', '和承音樂', '原住民兄弟雙人合唱'], ['19:45', '米古卡卡', ''], ['19:55', '全世煌', '信義布農族創作歌手'], ['20:15', '校友組', ''], ['20:20', '馬詠恩', '']] }] },
@@ -906,7 +922,7 @@ details.more summary { font-size: 16px; }
       '「花」代表學校從山上的布農小學搬到山下，成為多族群的學校，希望每個孩子都像百花一樣綻放。',
       '我們的課程叫「四祭四學力」，跟著小米的生長和祭儀，一年四季在山林和部落裡學習。',
       '從 115 學年度開始，學校也有高中部了，可以從小學一路讀到高中。',
-      '市集當天上午在後草皮有「星光點影」才藝表演，還有藝術祭、國小籃球邀請賽、草地音樂會和月光晚會，下面可以設定提醒。',
+      '市集當天上午在後草皮有「星光點影」才藝表演，還有藝術祭、國小籃球邀請賽、草地音樂會和月光晚會，按下面的按鈕可以先記下來。',
     ],
     thanks: '好，時間到了會提醒你！', action: '提醒我', actionOn: '已提醒',
     items: [
@@ -1152,7 +1168,10 @@ details.more summary { font-size: 16px; }
     }
     P = out; lightK = .12 + .88 * (1 - dayT);
   }
-  try { if (localStorage.getItem('market-time-v1') === 'dusk') { dayT = dayTarget = 0; } } catch (e) {}
+  // 天色跟著台灣時間走：06:00–17:30 是白天，其他時間是傍晚。用「切到傍晚／白天」自己換過，就維持到下一次天亮或天黑
+  const SKY_DAY = [360, 1050];
+  const skyNow = () => { const m = Math.floor(Date.now() / 6e4 + 480) % 1440; return m >= SKY_DAY[0] && m < SKY_DAY[1] ? 1 : 0; };
+  let skyLast = skyNow(); dayT = dayTarget = skyLast;
   buildPalette();
 
   let seed = 7;
@@ -3088,15 +3107,10 @@ details.more summary { font-size: 16px; }
         b.onclick = () => { const on = !hearts.has(key); on ? hearts.add(key) : hearts.delete(key); saveHearts(); paint(); if (on) { extraLine = true; speak(st.thanks); } };
         li.append(b);
       } else if (item.start != null || item.group) {
-        // 節目：有時間的才能按提醒
+        // 節目：市集前是「加入行事曆」，當天是「提醒我」
         const b = document.createElement('button'); b.className = 'want';
-        const paint = () => { b.textContent = `${item.on ? (st.actionOn || '已想買') : st.action} ${item.c}`; b.setAttribute('aria-pressed', item.on ? 'true' : 'false'); };
-        paint();
-        b.onclick = () => {
-          item.on = !item.on; item.c += item.on ? 1 : -1; paint();
-          if (item.on) { extraLine = true; speak(st.thanks); }
-        };
-        li.append(b);
+        planButton(b, item, () => { extraLine = true; speak(st.thanks); });
+        if (dayPhase() !== 'after') li.append(b);
       }
       ul.append(li);
     });
@@ -3192,7 +3206,7 @@ details.more summary { font-size: 16px; }
   // ---------- 今日節目單：主舞台、草地音樂會和校園活動放在一起，提醒和攤位裡的是同一份
   let programOpen = false;
   // 節目單：照邀請卡的時間表，依開始時間分成上午、下午、晚上三段；市集 12:30 開市，是下午的第一列
-  const MARKET_ROW = { n: '藝術文化無塑市集', d: '12:30 開市・一路逛到 20:00', sortAt: 750 };
+  const MARKET_ROW = { n: '藝術文化無塑市集', d: '12:30 開市', sortAt: 750 };
   const toMin = it => { const m = /(\d{1,2}):(\d{2})/.exec(it.d || ''); return it.start != null ? it.start : it.sortAt != null ? it.sortAt : m ? m[1] * 60 + +m[2] : 9999; };
   const programRows = () => {
     const rows = [
@@ -3202,6 +3216,63 @@ details.more summary { font-size: 16px; }
       ...INFO.items.filter(x => !x.group && !STAGE.items.includes(x)).map(it => ({ it, place: it.place || '', go: null })),
     ];
     return rows.sort((p, q) => toMin(p.it) - toMin(q.it));
+  };
+  // ---------- 記下節目：市集前「加入行事曆」（手機行事曆會提醒），市集當天「提醒我」（網頁開著時，開始前 10 分鐘在畫面上提醒）
+  const dayPhase = () => { const d = taipeiNow().day; return d < MARKET.date ? 'before' : d === MARKET.date ? 'day' : 'after'; };
+  const REMIND_STORE = 'market-remind-v1';
+  function toggleRemind(it) {
+    it.on = !it.on; sbKey = '';
+    try { localStorage.setItem(REMIND_STORE, JSON.stringify(EVENTS.filter(e => e.on).map(e => e.n))); } catch (e) {}
+  }
+  try { const a = JSON.parse(localStorage.getItem(REMIND_STORE) || '[]'); if (Array.isArray(a)) for (const e of EVENTS) if (a.includes(e.n)) e.on = true; } catch (e) {}
+  function planButton(b, it, done) {
+    const name = eventInfo(it).title;
+    if (dayPhase() === 'before') { b.textContent = '加入行事曆'; b.setAttribute('aria-label', `加入行事曆：${name}`); b.onclick = () => openCal(it, b); return; }
+    const paint = () => { b.textContent = it.on ? '已提醒' : '提醒我'; b.setAttribute('aria-pressed', it.on ? 'true' : 'false'); b.setAttribute('aria-label', `${it.on ? '已提醒' : '提醒我'}：${name}`); };
+    paint();
+    b.onclick = () => { toggleRemind(it); paint(); if (it.on && done) done(); };
+  }
+  // 節目在行事曆上的名稱、地點和時間（分鐘）
+  function eventInfo(it) {
+    if (it === MARKET_ROW) return { title: 'Manaskal 藝術文化無塑市集', place: '操場旁的雨豆樹下', start: 750, end: 1200 };
+    if (it === LAWN_ALL || LAWN.items.includes(it)) return { title: LAWN.name, place: '操場大草皮', start: LAWN.items[0].start, end: LAWN.items[0].end };
+    return { title: it.n, place: STAGE.items.includes(it) ? '主舞台' : it.place || '', start: it.start, end: it.end };
+  }
+  let calOpen = false, calEv = null, calFrom = null;
+  const calUtc = m => new Date(Date.parse(`${MARKET.date}T00:00:00+08:00`) + m * 6e4).toISOString().replace(/[-:]|\.\d+/g, '');
+  const CAL_NOTE = '記得帶自己的杯子、餐具和購物袋。';
+  const CAL_TIP = '選好之後，在行事曆按「儲存」才算完成。從 LINE 或 FB 打開、按了沒反應的話，請改用 Safari 或 Chrome 開啟這個網站。';
+  const calDesc = e => `${e.note || ''}${CAL_NOTE}`;
+  const calPlace = e => `${INFO.owner}${e.place ? ` ${e.place}` : ''}`;
+  function openCal(it, from) {
+    calEv = eventInfo(it); calFrom = from || null;
+    $('calName').textContent = calEv.title;
+    $('calWhen').textContent = `${MARKET.day}${hhmm(calEv.start)}–${hhmm(calEv.end)}${calEv.place ? `・${calEv.place}` : ''}`;
+    const q = new URLSearchParams({ action: 'TEMPLATE', text: calEv.title, dates: `${calUtc(calEv.start)}/${calUtc(calEv.end)}`, details: calDesc(calEv), location: calPlace(calEv), ctz: 'Asia/Taipei' });
+    $('calGoogle').href = `https://calendar.google.com/calendar/render?${q}`;
+    $('calNote').textContent = CAL_TIP;
+    calOpen = true; $('cal').hidden = false; $('calGoogle').focus({ preventScroll: true });
+  }
+  function closeCal() { calOpen = false; $('cal').hidden = true; (calFrom && calFrom.isConnected ? calFrom : canvas).focus({ preventScroll: true }); }
+  $('calClose').onclick = closeCal;
+  $('cal').addEventListener('click', e => { if (e.target.id === 'cal') closeCal(); });
+  // .ics 檔：一行最多 75 個位元組，中文一個字 3 個，太長要折行；內建開始前 30 分鐘提醒
+  function icsText(e) {
+    const esc = t => t.replace(/([\\,;])/g, '\\$1');
+    const fold = line => { let out = '', n = 0; for (const ch of line) { const k = new TextEncoder().encode(ch).length; if (n + k > 74) { out += '\r\n '; n = 1; } out += ch; n += k; } return out; };
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Manaskal//Market//ZH', 'BEGIN:VEVENT', `UID:manaskal-${MARKET.date}-${e.start}@manaskal12.github.io`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,
+      `DTSTART:${calUtc(e.start)}`, `DTEND:${calUtc(e.end)}`, `SUMMARY:${esc(e.title)}`, `LOCATION:${esc(calPlace(e))}`, `DESCRIPTION:${esc(calDesc(e))}`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(e.title)}`, 'TRIGGER:-PT30M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
+  }
+  $('calIcs').onclick = async () => {
+    const blob = new Blob([icsText(calEv)], { type: 'text/calendar;charset=utf-8' }), filename = `manaskal-${hhmm(calEv.start).replace(':', '')}.ics`;
+    try {
+      const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+      if (dl) { await dl.save({ filename, data: blob }); $('calNote').textContent = '行事曆檔案下載好了，打開它，再按「加入」或「儲存」。'; return; }
+    } catch (e) { $('calNote').textContent = '沒有下載成功，請改用上面的 Google 日曆。'; return; }
+    const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    $('calNote').textContent = `打開下載的行事曆檔案，再按「加入」或「儲存」。${CAL_TIP.slice(CAL_TIP.indexOf('從 LINE'))}`;
   };
   function programRow(row) {
     const it = row.it, li = document.createElement('li'), d = document.createElement('div');
@@ -3231,13 +3302,8 @@ details.more summary { font-size: 16px; }
       det.append(sm, box); li.pactsEl = det;
     }
     li.append(d);
-    if (it.start != null) {
-      const b = document.createElement('button'); b.className = 'want';
-      const paint = () => { b.textContent = it.on ? '已提醒' : '提醒我'; b.setAttribute('aria-pressed', it.on ? 'true' : 'false'); b.setAttribute('aria-label', `${it.on ? '已提醒' : '提醒我'}：${it.n}`); };
-      paint();
-      b.onclick = () => { it.on = !it.on; it.c = (it.c || 0) + (it.on ? 1 : -1); paint(); sbKey = ''; };
-      li.append(b);
-    }
+    const phase = dayPhase();
+    if (phase === 'before' || (phase === 'day' && it.start != null)) { const b = document.createElement('button'); b.className = 'want'; planButton(b, it); li.append(b); }
     if (li.pactsEl) li.append(li.pactsEl);
     return li;
   }
@@ -3616,8 +3682,7 @@ details.more summary { font-size: 16px; }
   const timeBtn = $('timeBtn');
   const paintTime = () => { timeBtn.textContent = dayTarget ? '切到傍晚' : '切到白天'; };
   timeBtn.onclick = () => {
-    dayTarget = dayTarget ? 0 : 1; paintTime(); if (typeof autoDusk === 'object') autoDusk.on = false;
-    try { localStorage.setItem('market-time-v1', dayTarget ? 'day' : 'dusk'); } catch (e) {}
+    dayTarget = dayTarget ? 0 : 1; paintTime();
     if (reduced) { dayT = dayTarget; buildPalette(); }
   };
   paintTime();
@@ -5091,15 +5156,14 @@ details.more summary { font-size: 16px; }
     castEnd = clock + 6; nextCast = clock + 25 + Math.random() * 25;
   }
 
-  // ---------- main stage programme. Demo clock: 1 market minute passes every 3 seconds.
-  const PROGRAMME = STAGE.items.filter(x => x.start != null), DAY_START = 735, DAY_END = 1241, MIN_PER_SEC = 1 / 3;
-  // 市集當天（台灣時間 MARKET.date）改用真正的時間，提醒會照實際時刻跳出；其他日子用示範快轉
+  // ---------- main stage programme. 市集當天照台灣的實際時間；其他日子不跑時鐘，只輪流預告節目
+  const PROGRAMME = STAGE.items.filter(x => x.start != null), DAY_END = 1241;
   const taipeiNow = () => { const d = new Date(Date.now() + 8 * 3600e3); return { day: d.toISOString().slice(0, 10), min: d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60 }; };
   const realDay = () => !!MARKET.date && taipeiNow().day === MARKET.date;
   const toMinHM = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
   const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
-  let sbUntil = 0, marketMin = DAY_START, stageLive = false, stageBoard = '晚上 18:00 月光晚會', sbKey = '', hotUntil = 0;
-  const sb = $('stagebar'), autoDusk = { on: false, done: false, prev: 1 };
+  let sbUntil = 0, marketMin = 0, pvIdx = -1, stageLive = false, stageBoard = '晚上 18:00 月光晚會', sbKey = '', hotUntil = 0;
+  const sb = $('stagebar');
   const focusEvent = () => PROGRAMME.find(e => marketMin < e.end) || PROGRAMME[0];
   let alertGo = null;
   function stageAlert(text, go) {
@@ -5112,29 +5176,34 @@ details.more summary { font-size: 16px; }
   }
   function showStage(sec) {
     $('ticker').classList.add('off');
-    sb.hidden = false; sbUntil = clock + sec; broadcasting = true; castEnd = clock + sec;
+    pvIdx++; sb.hidden = false; sbUntil = clock + sec; broadcasting = true; castEnd = clock + sec;
     nextCast = clock + 25 + Math.random() * 25;
   }
-    function stageTick(dt) {
+  const previewEvent = () => EVENTS[Math.max(0, pvIdx) % EVENTS.length];
+  // 不是市集當天：市集前輪流預告節目，市集後謝謝大家；不倒數幾分鐘，也不會說「開始了」
+  function previewTick() {
+    const over = dayPhase() === 'after', e = previewEvent(), info = eventInfo(e), cd = countdownText(), key = `pv|${over}|${e.n}|${cd}`;
+    stageBoard = over ? '謝謝大家來逛市集！' : `${MARKET.day}18:00 月光晚會`;
+    if (key === sbKey) return;
+    sbKey = key; sb.classList.remove('live', 'hot'); stageLive = false;
+    alertGo = over ? STAGE : e.go;
+    $('sbTag').textContent = over ? '市集已經結束' : '節目預告';
+    $('sbText').textContent = over ? '謝謝大家來逛市集！' : `${hhmm(info.start)} ${info.title}`;
+    $('sbMeta').textContent = over ? '' : `${MARKET.day}${cd ? `・${cd}` : ''}${info.place ? `・${info.place}` : ''}`;
+    $('sbGo').textContent = alertGo === LAWN ? '走去草地' : alertGo === INFO ? '走去學校' : '走去舞台';
+    const b = $('sbRemind'); b.hidden = over; b.textContent = '加入行事曆'; b.removeAttribute('aria-pressed');
+  }
+  function stageTick(dt) {
     if (pickerOpen) return;
-    const real = realDay();
-    if (real) marketMin = taipeiNow().min;
-    else {
-      marketMin += dt * MIN_PER_SEC;
-      // 兩場之間空檔太長（例如下午到月光晚會）就直接快轉到開演前 15 分鐘
-      const nx = EVENTS.find(e => marketMin < e.start), cur = EVENTS.find(e => e.go !== INFO && marketMin >= e.start && marketMin < e.end);
-      if (!cur && nx && nx.start - marketMin > 20) marketMin = nx.start - 15;
-    }
-    // 18:00 之後自動切到傍晚（月光晚會），回到下午時恢復原本的設定；中途自己切換就以你的選擇為準
-    if (marketMin >= 1080 && marketMin < DAY_END && !autoDusk.on && !autoDusk.done) { autoDusk.on = true; autoDusk.done = true; autoDusk.prev = dayTarget; dayTarget = 0; paintTime(); }
-    if (!real && marketMin >= DAY_END) { if (autoDusk.on) { dayTarget = autoDusk.prev; paintTime(); } autoDusk.on = autoDusk.done = false; marketMin = DAY_START; for (const e of EVENTS) e.soon = e.began = false; }
+    if (!realDay()) { previewTick(); return; }
+    marketMin = taipeiNow().min;
     for (const e of EVENTS) {
       if (!e.soon && marketMin >= e.start - 10 && marketMin < e.start) { e.soon = true; if (e.on) stageAlert(`你的提醒：${e.n} 10 分鐘後開始`, e.go); }
-      if (!e.began && marketMin >= e.start && marketMin < e.end) { e.began = e.soon = true; stageAlert(`${e.go === LAWN ? '草地音樂會・' : ''}${e.n} 開始了！`, e.go); }
+      if (!e.began && marketMin >= e.start && marketMin < e.end) { e.began = e.soon = true; if (marketMin < e.start + 5) stageAlert(`${e.go === LAWN ? '草地音樂會・' : ''}${e.n} 開始了！`, e.go); }
     }
-    const clockTag = `${real ? '現在' : '示範快轉'} ${hhmm(marketMin)}`;
+    const clockTag = `現在 ${hhmm(marketMin)}`;
     // 市集當天節目都演完了：舞台寫謝謝光臨，不再倒數下一場
-    if (real && PROGRAMME.every(x => marketMin >= x.end)) {
+    if (PROGRAMME.every(x => marketMin >= x.end)) {
       if (stageLive) { stageLive = false; sb.classList.remove('live'); }
       stageBoard = '今天的節目都結束了，謝謝光臨！';
       if (hotUntil && clock > hotUntil) { hotUntil = 0; sb.classList.remove('hot'); }
@@ -5152,15 +5221,16 @@ details.more summary { font-size: 16px; }
       const act = live && e.acts ? [...e.acts].reverse().find(a => Array.isArray(a) && toMinHM(a[0]) <= marketMin) : null;
       if (!hotUntil) $('sbText').textContent = live ? (act ? `現在演出：${act[1]}` : e.n) : `${hhmm(e.start)} ${e.n}`;
       if (!hotUntil) { $('sbTag').textContent = live ? '主舞台進行中' : '主舞台'; $('sbGo').textContent = '走去舞台'; alertGo = null; }
-      $('sbMeta').textContent = `${clockTag}・${live ? `再 ${left} 分鐘結束` : `還有 ${left} 分鐘`}`;
+      $('sbMeta').textContent = hotUntil && alertGo !== STAGE ? clockTag : `${clockTag}・${live ? `再 ${left} 分鐘結束` : `還有 ${left} 分鐘`}`;
       const b = $('sbRemind'); b.hidden = live || !!(hotUntil && alertGo && alertGo !== STAGE); b.textContent = e.on ? '已提醒' : '提醒我'; b.setAttribute('aria-pressed', e.on ? 'true' : 'false');
       sbKey = hotUntil ? key : key;
     } else if (!hotUntil && $('sbMeta').textContent.indexOf(hhmm(marketMin)) < 0) {
-      $('sbMeta').textContent = `${clockTag}・${live ? `再 ${left} 分鐘結束` : `還有 ${left} 分鐘`}`;
+      $('sbMeta').textContent = hotUntil && alertGo !== STAGE ? clockTag : `${clockTag}・${live ? `再 ${left} 分鐘結束` : `還有 ${left} 分鐘`}`;
     }
   }
   $('sbRemind').onclick = () => {
-    const e = focusEvent(); e.on = !e.on; e.c += e.on ? 1 : -1; sbKey = '';
+    if (!realDay()) { openCal(previewEvent(), $('sbRemind')); return; }
+    toggleRemind(focusEvent());
     if (inside === STAGE) renderGoods(STAGE);
   };
   $('sbGo').onclick = () => { if (inside) closeStop(); auto = (alertGo || STAGE).x; autoEnter = null; vel = 0; };
@@ -5208,6 +5278,7 @@ details.more summary { font-size: 16px; }
   addEventListener('keydown', e => {
     if (landing || intro) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('skipLand').onclick(); } return; }
     if (gameOpen) { if (e.key === 'Escape') closeGame(); else if (gm && gm.playing && gm.def.key && gm.def.key(gm, e.key)) e.preventDefault(); else if (gm && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { gm.kd = e.key === 'ArrowLeft' ? -1 : 1; e.preventDefault(); } else if (gm && gm.playing && gm.def.press && (e.key === ' ' || e.key === 'Enter') && document.activeElement !== $('gameGo')) { gm.def.press(gm); e.preventDefault(); } return; }
+    if (calOpen) { if (e.key === 'Escape') closeCal(); return; }
     if (passOpen || ringOpen || shareOpen) { if (e.key === 'Escape') (passOpen ? closePass : ringOpen ? closeRing : closeShare)(); return; }
     if (pactOpen) { if (e.key === 'Escape') closePact(); return; }
     if (finderOpen) { if (e.key === 'Escape') closeFinder(); return; }
@@ -5271,6 +5342,7 @@ details.more summary { font-size: 16px; }
     }
     if (sbUntil && t > sbUntil) { sb.hidden = true; sbUntil = 0; hotUntil = 0; sb.classList.remove('hot'); sbKey = ''; }
     if (broadcasting && t > castEnd) { $('ticker').classList.add('off'); broadcasting = false; }
+    const sky = skyNow(); if (sky !== skyLast) { skyLast = dayTarget = sky; paintTime(); }
     if (Math.abs(dayT - dayTarget) > .002) { dayT += (dayTarget - dayT) * Math.min(1, dt * 2.6); if (Math.abs(dayT - dayTarget) <= .002) dayT = dayTarget; buildPalette(); }
     $('app').classList.toggle('dusk', dayT < .5);
     stageTick(dt);
